@@ -1,0 +1,72 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "FD007",
+  "slug": "colour-only-errors",
+  "title": "Explain errors in words",
+  "summary": "A red border can be easy to miss. Add a written message that identifies the problem and explains how to fix it.",
+  "alt": "The first email field relies on its border. The second gives a written correction.",
+  "categories": [
+    "Accessibility",
+    "Validation"
+  ],
+  "topic": "Errors",
+  "formTypes": [],
+  "keywords": [
+    "color",
+    "red",
+    "border",
+    "contrast"
+  ],
+  "related": [
+    "FD006",
+    "FD010"
+  ],
+  "sources": [
+    {
+      "title": "W3C on error notifications",
+      "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "WCAG requires errors to be identified and described in text, and forbids colour as the only way to convey information.",
+    "references": [
+      {
+        "name": "WCAG 2.2, 3.3.1 Error Identification (Level A)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
+      },
+      {
+        "name": "WCAG 2.2, 1.4.1 Use of Color (Level A)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+      }
+    ]
+  },
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "error-state"
+    ],
+    "applies": "Field marked invalid",
+    "observe": "Compare the valid and invalid states, including error summaries, icons and text.",
+    "fact": "errorCues",
+    "values": {
+      "colour-only": {
+        "means": "Colour is the only difference between the valid and the invalid state.",
+        "outcome": "fail"
+      },
+      "written": {
+        "means": "Text that is easy to find names the field and describes the problem.",
+        "outcome": "pass"
+      },
+      "not-error": {
+        "means": "The field is not in an error state.",
+        "outcome": "na"
+      }
+    },
+    "issue": "The observed error is conveyed by colour alone.",
+    "procedure": "Compare the valid and invalid states in a test fixture. Look for visible text, linked summaries and programmatic descriptions. A red border alone does not prove that an error occurred.",
+    "decision": "Return na for fields not marked aria-invalid and for fields that are not in error. Fail colour-only and pass written. With no evidence, review an invalid field that has no linked message and leave one with a linked message untested."
+  }
+}

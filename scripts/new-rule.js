@@ -1,0 +1,80 @@
+// Creates one rule folder. Every TODO has to be replaced before validation passes.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { ROOT, vocabulary } from '@form-data-dev/catalog';
+
+const { values: o, positionals: [slug] } = parseArgs({
+  allowPositionals: true,
+  options: {
+    title: { type: 'string', default: 'TODO Write a direct instruction' },
+    target: { type: 'string', default: 'Field' },
+    mode: { type: 'string', default: 'context' },
+    dir: { type: 'string', default: join(ROOT, 'rules') },
+  },
+});
+const stop = (message) => { console.error(message); process.exit(1); };
+if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug || ''))
+  stop('Usage: yarn new-rule <slug> [--title "Use an instruction"] [--target Field] [--mode context]\nThe slug uses lowercase words joined by hyphens.');
+if (!(o.target in vocabulary.targets)) stop(`Unknown target ${o.target}. Use ${Object.keys(vocabulary.targets).join(', ')}.`);
+if (!(o.mode in vocabulary.modes)) stop(`Unknown mode ${o.mode}. Use ${Object.keys(vocabulary.modes).join(', ')}.`);
+const dir = join(o.dir, slug);
+if (existsSync(dir)) stop(`${dir} already exists.`);
+
+const numbers = readdirSync(o.dir)
+  .map((f) => join(o.dir, f, 'rule.json'))
+  .filter(existsSync)
+  .map((f) => Number(JSON.parse(readFileSync(f, 'utf8')).id.slice(2)));
+const id = `FD${String(Math.max(0, ...numbers) + 1).padStart(3, '0')}`;
+const isStatic = o.mode === 'static';
+const outcome = (value) => (o.mode === 'manual' ? { outcome: value } : {});
+
+const rule = {
+  $schema: '../../spec/schemas/rule.schema.json',
+  id, slug, title: o.title,
+  summary: 'TODO Describe the problem, then the change, in one or two short sentences.',
+  alt: 'TODO Describe what differs between the two examples.',
+  categories: ['Usability'], topic: 'TODO', formTypes: [], keywords: ['TODO'], related: [],
+  sources: [{ title: 'TODO', url: 'https://example.com/TODO' }],
+  guidance: { type: 'recommendation', note: 'TODO Say what this advice rests on and where it stops.', references: [] },
+  check: {
+    target: o.target, mode: o.mode, capabilities: [isStatic ? 'markup' : 'owner-context'],
+    applies: 'TODO Which elements are in scope',
+    observe: 'TODO How to find out what is true for one element',
+    ...(isStatic ? {} : {
+      fact: 'TODO',
+      values: {
+        mistake: { means: 'TODO', ...outcome('fail') },
+        fine: { means: 'TODO', ...outcome('pass') },
+        excluded: { means: 'TODO', outcome: 'na' },
+      },
+    }),
+    issue: 'TODO State the confirmed problem.',
+    procedure: 'TODO Describe how a person or tool collects the evidence.',
+    decision: 'TODO Say when to return na, untested, fail, pass and review.',
+  },
+};
+const headings = (list) => list.map((h) => `## ${h}\n\nTODO\n`).join('\n');
+const fact = (value) => (isStatic || !value ? {} : { TODO: value });
+const cases = [
+  ['bad', 'mistake', 'fail'], ['good', 'fine', 'pass'], ['exception', 'excluded', 'na'],
+  ...(isStatic ? [] : [['unknown', null, 'untested']]),
+].map(([name, value, expected]) => ({ file: `tests/${name}.html`, selector: 'TODO', facts: fact(value), expected }));
+
+const files = {
+  'rule.json': JSON.stringify(rule, null, 2),
+  'guide.md': headings(['Why', 'How to fix it', 'Exception', 'Quick test']),
+  'agent.md': headings(['Test', 'Evidence', 'Repair', 'Preserve', 'Verify', 'Escalate']),
+  'visual/bad.html': '<form><label for="a">TODO</label><input id="a"></form>',
+  'visual/good.html': '<form><label for="a">TODO</label><input id="a"></form>',
+  'tests/cases.json': JSON.stringify(cases, null, 2),
+  ...Object.fromEntries(cases.map((c) => [c.file, '<form><!-- TODO --></form>'])),
+  ...(o.mode === 'manual' ? {} : {
+    'check.js': `export function visit${o.target}(node${isStatic ? '' : ', { fact }'}) {\n  // TODO Follow the decision in rule.json.\n  ${isStatic ? "return 'na';" : "return fact ? 'review' : 'untested';"}\n}`,
+  }),
+};
+for (const [name, content] of Object.entries(files)) {
+  mkdirSync(join(dir, name, '..'), { recursive: true });
+  writeFileSync(join(dir, name), content.trimEnd() + '\n');
+}
+console.log(`Created ${id} in ${dir}\nReplace every TODO, then run: yarn validate`);

@@ -1,0 +1,52 @@
+{
+  "categories": {
+    "Accessibility": "Make forms usable with a keyboard, assistive technology or limited vision.",
+    "Usability": "Reduce effort, unnecessary decisions and repeated work.",
+    "Validation": "Explain requirements, catch mistakes and help people correct them.",
+    "Layout & visual design": "Use spacing, alignment and typography to make relationships clear.",
+    "Web standards": "Choose the right HTML controls, labels and form attributes.",
+    "Performance": "Keep forms quick to load and responsive during input.",
+    "Privacy": "Limit data collection and explain why sensitive information is needed.",
+    "Security": "Protect credentials, submissions and sensitive actions.",
+    "AI readiness": "Make field meanings, constraints and action outcomes clear to authorised assistants.",
+    "Content & clarity": "Write labels, instructions and buttons that explain what to do and what happens next.",
+    "Internationalization": "Support different languages, writing directions and local formats.",
+    "Reliability & recovery": "Preserve progress and help people recover from interruptions or failed submissions."
+  },
+  "formTypes": ["E-commerce", "Registration", "Login", "Contact", "Booking", "Survey", "Lead generation"],
+  "targets": {
+    "Page": "The document.",
+    "Element": "Every element in the light DOM.",
+    "Form": "A native form element.",
+    "Group": "A fieldset, an element with role group or radiogroup, or two or more same-name choices with one form owner and no group element. The first choice stands in for the group in that last case.",
+    "Field": "A native input, textarea or select, excluding hidden inputs and buttons.",
+    "Button": "A button element or an input of type button, submit, reset or image."
+  },
+  "statuses": {
+    "pass": "The observed target satisfies the tested criterion.",
+    "fail": "The necessary evidence confirms the mistake.",
+    "review": "A plausible signal needs interpretation by a person or an agent.",
+    "untested": "Evidence, a capability or an observation is missing.",
+    "na": "A known exclusion applies, or the target is outside the scope of the rule."
+  },
+  "modes": {
+    "static": "Markup alone can confirm the mistake.",
+    "context": "Markup plus a fact about intent or behavior, supplied by someone who knows the form.",
+    "observation": "Someone or something has to observe the rendered form or flow.",
+    "manual": "No reference detector. The supplied evidence decides the outcome."
+  },
+  "capabilities": {
+    "markup": "Read the HTML.",
+    "owner-context": "Ask the form owner, or read the product requirements.",
+    "source-code": "Read the handler, validation or configuration code.",
+    "rendered-state": "See the form as rendered, including after it is filled.",
+    "keyboard-interaction": "Move real keyboard focus and compare what changes.",
+    "error-state": "Show the form in an error state inside a safe test environment.",
+    "multi-step-flow": "Follow an authorized test flow across more than one step."
+  },
+  "guidance": {
+    "standard": "A documented requirement in a published standard covers this mistake.",
+    "standard-related": "A published standard is relevant, but following this rule does not establish conformance.",
+    "recommendation": "Good practice. No formal standard requires it."
+  }
+}

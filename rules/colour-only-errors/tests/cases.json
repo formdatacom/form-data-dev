@@ -1,0 +1,54 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "input",
+    "facts": {
+      "errorCues": "colour-only"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "input",
+    "facts": {
+      "errorCues": "written"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "input",
+    "facts": {
+      "errorCues": "not-error"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "review"
+  },
+  {
+    "note": "A clear error summary can supply the words.",
+    "file": "tests/error-summary.html",
+    "selector": "#email",
+    "facts": {
+      "errorCues": "written"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/valid-field.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "note": "Linked text exists in the markup. Its visibility is unknown.",
+    "file": "tests/linked-message.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "untested"
+  }
+]

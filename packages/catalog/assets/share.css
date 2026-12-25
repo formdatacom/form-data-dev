@@ -1,0 +1,32 @@
+/* Three reflowed layouts. Each is a full composition for its size, not a crop. */
+* { box-sizing: border-box; }
+body { margin: 0; }
+.sh { display: flex; flex-direction: column; background: #fff; color: #141414; overflow: hidden; font-family: 'Geist Variable', Geist, system-ui, sans-serif; letter-spacing: -.02em; }
+.sh-top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.sh-brand { display: flex; align-items: center; gap: .45em; }
+.sh-brand svg { height: .8em; width: auto; }
+.sh h1 { margin: 0; font-weight: 600; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+.sh p { margin: 0; line-height: 1.35; text-wrap: pretty; }
+.sh .fx-pair { flex: 1; min-height: 0; border-top: 2px solid #141414; }
+.sh .fx-tag { font-size: 26px; letter-spacing: -.01em; }
+.sh .fx-stage { padding: 14px 40px 24px; }
+.sh-og { display: grid; grid-template-columns: 416px 1fr; width: 1200px; height: 630px; }
+.sh-og header { display: flex; flex-direction: column; padding: 40px 32px 40px 44px; }
+.sh-og .sh-top { font-size: 23px; margin-bottom: auto; }
+.sh-og h1 { font-size: 53px; }
+.sh-og header p { font-size: 24px; margin-top: 18px; color: #3d3d3d; }
+.sh-og .fx-pair { border-top: 0; border-left: 2px solid #141414; }
+.sh-og .fx-tag { padding: 38px 0 0 28px; }
+.sh-og .fx-stage { padding: 14px 26px 44px; }
+.sh-og .fx { font-size: 21px; padding: 1.1em; }
+.sh-tall header { padding: 52px 60px 44px; }
+.sh-tall .sh-top { font-size: 30px; margin-bottom: 44px; }
+.sh-tall h1 { font-size: 86px; }
+.sh-tall header p { font-size: 35px; margin-top: 24px; color: #3d3d3d; }
+.sh-tall .fx-tag { padding: 34px 0 0 36px; font-size: 34px; }
+.sh-tall .fx-stage { padding: 20px 34px 60px; }
+.sh-tall .fx { font-size: 28px; max-width: none; padding: 1.1em; }
+.sh-tall footer { padding: 38px 60px 44px; display: grid; gap: 22px; font-size: 30px; border-top: 2px solid #141414; }
+.sh-tall footer b { display: block; margin-bottom: 4px; font-weight: 600; }
+.sh-instagram { width: 1080px; height: 1350px; }
+.sh-pinterest { width: 1000px; height: 1500px; }

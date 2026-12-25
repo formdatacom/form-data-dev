@@ -1,0 +1,15 @@
+name: Correct a rule
+description: Something in a rule is wrong, unclear or out of date.
+labels: [correction]
+body:
+  - type: input
+    id: rule
+    attributes: { label: Rule ID, description: "For example, FD009" }
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes: { label: What is wrong?, description: Quote the sentence, or describe the result you got. }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Source or example, description: A link or a small HTML example. Do not include real personal data. }

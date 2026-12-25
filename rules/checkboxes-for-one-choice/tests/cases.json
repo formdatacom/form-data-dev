@@ -1,0 +1,54 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "fieldset",
+    "facts": {
+      "cardinality": "one"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "fieldset",
+    "facts": {
+      "cardinality": "one"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "fieldset",
+    "facts": {
+      "cardinality": "many"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "fieldset",
+    "facts": {},
+    "expected": "review"
+  },
+  {
+    "note": "Same-name choices without a fieldset are one group. The first control stands in for it.",
+    "file": "tests/ungrouped.html",
+    "selector": "#am",
+    "facts": {
+      "cardinality": "one"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/single-consent.html",
+    "selector": "fieldset",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "note": "The phrase check is limited to English.",
+    "file": "tests/translated.html",
+    "selector": "fieldset",
+    "facts": {},
+    "expected": "untested"
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "input",
+    "facts": {
+      "dateOrder": "ambiguous"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "input",
+    "facts": {
+      "dateOrder": "explained"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "input",
+    "facts": {
+      "dateOrder": "picker"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "review"
+  },
+  {
+    "note": "A hint exists in the markup. Someone still has to confirm that it is visible and correct.",
+    "file": "tests/linked-hint.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "note": "The autocomplete token works in every language.",
+    "file": "tests/translated-birthday.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "review"
+  },
+  {
+    "note": "not-applicable is accepted by every rule.",
+    "file": "tests/not-a-date.html",
+    "selector": "input",
+    "facts": {
+      "dateOrder": "not-applicable"
+    },
+    "expected": "na"
+  }
+]

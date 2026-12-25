@@ -1,0 +1,29 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "FD011",
+  "slug": "duplicate-field-ids",
+  "title": "Give every field its own ID",
+  "summary": "When two fields share an ID, both labels point to the first one. Use a different ID for each field.",
+  "alt": "With a shared ID, selecting “Work phone” moves focus to the home phone field. With separate IDs, it moves to the work phone field.",
+  "categories": ["Accessibility", "Web standards"],
+  "topic": "Labels",
+  "formTypes": [],
+  "keywords": ["duplicate id", "label for", "unique"],
+  "related": ["FD002"],
+  "sources": [{ "title": "HTML Standard: the id attribute", "url": "https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute" }],
+  "guidance": {
+    "type": "standard",
+    "note": "HTML requires each ID to be unique in its tree.",
+    "references": [{ "name": "HTML Standard: the id attribute", "url": "https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute" }]
+  },
+  "check": {
+    "target": "Field",
+    "mode": "static",
+    "capabilities": ["markup"],
+    "applies": "Fields with an ID",
+    "observe": "Look for another element with the same ID in the document.",
+    "issue": "Another element uses this field’s ID.",
+    "procedure": "Collect every ID in the rendered document and compare them exactly, including upper and lower case.",
+    "decision": "Return na for a field without an ID. Fail a field when another element in the same tree has exactly the same ID. Otherwise pass."
+  }
+}

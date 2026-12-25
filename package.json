@@ -1,0 +1,37 @@
+{
+  "name": "form-data-dev",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT AND CC-BY-4.0",
+  "description": "An open specification, reference linter and visual directory of rules for better web forms.",
+  "workspaces": [
+    "packages/*",
+    "site"
+  ],
+  "engines": {
+    "node": "^22.22.3 || >=24.15.0"
+  },
+  "scripts": {
+    "new-rule": "node scripts/new-rule.js",
+    "validate": "node scripts/validate.js",
+    "generate": "node scripts/generate.js",
+    "dev": "yarn workspace @form-data-dev/site dev",
+    "build": "yarn workspace @form-data-dev/linter build && yarn workspace @form-data-dev/site build",
+    "preview": "node scripts/serve.js",
+    "lint:form": "node packages/linter/bin/form-data-lint.js",
+    "test": "node --test packages/*/test/*.test.js tests/*.test.js",
+    "test:python": "node scripts/generate.js && python3 examples/python/order_button.py",
+    "test:e2e": "node --test --test-concurrency=4 tests/e2e/*.test.js",
+    "preview:share": "node scripts/render-share.js",
+    "prove:one-folder": "node scripts/prove-one-folder.js",
+    "lockfile": "node scripts/lockfile.js",
+    "check:public": "node scripts/lockfile.js --check"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.56.1"
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+}

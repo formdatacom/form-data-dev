@@ -1,0 +1,53 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "[type=email]",
+    "facts": {
+      "focusComparison": "identical"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "[type=email]",
+    "facts": {
+      "focusComparison": "clear-indicator"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "[type=email]",
+    "facts": {
+      "focusComparison": "unreachable"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "[type=email]",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/changed.html",
+    "selector": "input",
+    "facts": {
+      "focusComparison": "changed"
+    },
+    "expected": "review"
+  },
+  {
+    "file": "tests/disabled.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "note": "Removing the outline proves nothing. The wrapper draws the indicator.",
+    "file": "tests/wrapper-indicator.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "untested"
+  }
+]

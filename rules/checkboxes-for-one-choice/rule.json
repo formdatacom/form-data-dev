@@ -1,0 +1,57 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "FD004",
+  "slug": "checkboxes-for-one-choice",
+  "title": "Use radio buttons for a single choice",
+  "summary": "Checkboxes suggest that people can select several answers. Use radio buttons when only one answer is allowed.",
+  "alt": "Checkboxes suggest both slots can be selected. Radio buttons communicate a single choice.",
+  "categories": [
+    "Web standards",
+    "Usability"
+  ],
+  "topic": "Choice controls",
+  "formTypes": [],
+  "keywords": [
+    "checkbox",
+    "radio",
+    "slot",
+    "one choice"
+  ],
+  "related": [
+    "FD005"
+  ],
+  "sources": [
+    {
+      "title": "GOV.UK on radio buttons",
+      "url": "https://design-system.service.gov.uk/components/radios/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Matches the native meaning of checkboxes and radio buttons in HTML. No accessibility standard names this mistake.",
+    "references": []
+  },
+  "check": {
+    "target": "Group",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Group of at least two checkbox or radio choices",
+    "observe": "Confirm with the form owner or the validation code how many answers are allowed.",
+    "fact": "cardinality",
+    "values": {
+      "one": {
+        "means": "Exactly one answer is allowed."
+      },
+      "many": {
+        "means": "People may choose several answers.",
+        "outcome": "na"
+      }
+    },
+    "issue": "Multiple checkboxes represent a single allowed choice.",
+    "procedure": "Review groups of checkboxes with wording that asks for one choice. Confirm the business rule in code or with the owner before recommending a change.",
+    "decision": "Return na for fewer than two choices or when several answers are allowed. For one answer, fail a set made only of checkboxes, and pass radios that share one non-empty name and one form owner. Leave mixed or differently named controls untested. With no evidence, review a checkbox set with an English prompt that says choose one or select one."
+  }
+}

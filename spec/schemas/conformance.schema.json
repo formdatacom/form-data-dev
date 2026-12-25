@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://form-data.dev/schemas/conformance.schema.json",
+  "title": "Conformance pack",
+  "description": "Self-contained cases. A scanner parses html, attaches facts to the selected target and compares its result.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "caseId",
+      "id",
+      "checkId",
+      "kind",
+      "mode",
+      "name",
+      "file",
+      "html",
+      "selector",
+      "facts",
+      "expected"
+    ],
+    "properties": {
+      "caseId": {
+        "type": "string",
+        "pattern": "^FD[0-9]{3,}/[a-z0-9-]+$"
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^FD[0-9]{3,}$"
+      },
+      "checkId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "kind": {
+        "enum": [
+          "Page",
+          "Element",
+          "Form",
+          "Group",
+          "Field",
+          "Button"
+        ]
+      },
+      "mode": {
+        "enum": [
+          "static",
+          "context",
+          "observation",
+          "manual"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "note": {
+        "type": "string",
+        "minLength": 1
+      },
+      "file": {
+        "type": "string",
+        "minLength": 1
+      },
+      "html": {
+        "type": "string",
+        "minLength": 1
+      },
+      "selector": {
+        "type": "string",
+        "minLength": 1
+      },
+      "facts": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+      },
+      "expected": {
+        "enum": [
+          "pass",
+          "fail",
+          "review",
+          "untested",
+          "na"
+        ]
+      },
+      "also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "selector",
+            "facts",
+            "expected"
+          ],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              }
+            },
+            "expected": {
+              "enum": [
+                "pass",
+                "fail",
+                "review",
+                "untested",
+                "na"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "description": "Other targets in the same document. Any target not listed must not fail."
+      }
+    },
+    "additionalProperties": false
+  }
+}

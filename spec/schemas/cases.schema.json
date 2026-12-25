@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://form-data.dev/schemas/cases.schema.json",
+  "title": "Rule cases",
+  "description": "Portable expectations in rules/<slug>/tests/cases.json.",
+  "type": "array",
+  "minItems": 3,
+  "items": {
+    "type": "object",
+    "required": [
+      "file",
+      "selector",
+      "facts",
+      "expected"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "description": "Identifies the case within its rule. Defaults to the file name."
+      },
+      "note": {
+        "type": "string",
+        "minLength": 1
+      },
+      "file": {
+        "type": "string",
+        "pattern": "^tests/[a-z0-9-]+\\.html$"
+      },
+      "selector": {
+        "type": "string",
+        "minLength": 1
+      },
+      "facts": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+      },
+      "expected": {
+        "enum": [
+          "pass",
+          "fail",
+          "review",
+          "untested",
+          "na"
+        ]
+      },
+      "also": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "selector",
+            "facts",
+            "expected"
+          ],
+          "properties": {
+            "selector": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              }
+            },
+            "expected": {
+              "enum": [
+                "pass",
+                "fail",
+                "review",
+                "untested",
+                "na"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "description": "Other targets in the same document. Any target not listed must not fail."
+      }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "FD008",
+  "slug": "repeat-address-entry",
+  "title": "Let people reuse their delivery address",
+  "summary": "Offer to copy the delivery address into the billing details. Let shoppers enter a different address when needed.",
+  "alt": "The second checkout lets customers reuse the delivery address for billing.",
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Addresses",
+  "formTypes": [
+    "E-commerce"
+  ],
+  "keywords": [
+    "checkout",
+    "shipping",
+    "billing",
+    "delivery"
+  ],
+  "related": [
+    "FD009"
+  ],
+  "sources": [
+    {
+      "title": "W3C on redundant entry and exceptions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "WCAG requires information entered earlier in the same process to be filled in or offered again, with listed exceptions.",
+    "references": [
+      {
+        "name": "WCAG 2.2, 3.3.7 Redundant Entry (Level A)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html"
+      }
+    ]
+  },
+  "check": {
+    "target": "Group",
+    "mode": "observation",
+    "capabilities": [
+      "multi-step-flow"
+    ],
+    "applies": "Billing address step",
+    "observe": "Follow one order through an authorized test flow and look for every way to reuse the earlier address.",
+    "fact": "reuse",
+    "values": {
+      "repeat-required": {
+        "means": "The same address has to be typed again in the same process.",
+        "outcome": "fail"
+      },
+      "offered": {
+        "means": "People can reuse the earlier address, or it is already filled in.",
+        "outcome": "pass"
+      },
+      "distinct": {
+        "means": "This group asks for a different address, such as another recipient.",
+        "outcome": "na"
+      }
+    },
+    "issue": "The same address has to be entered again.",
+    "procedure": "Review repeated address groups across authorized steps. Report a failure only when no reuse option is visible. Keep different recipients apart.",
+    "decision": "Fail repeat-required and pass offered. Return na when the group asks for a different address, or when it has fewer than two text-entry fields and no evidence was supplied. Otherwise leave the group untested."
+  }
+}

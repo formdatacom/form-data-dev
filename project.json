@@ -1,0 +1,9 @@
+{
+  "name": "form-data.dev",
+  "siteUrl": "https://form-data.dev",
+  "repositoryUrl": null,
+  "defaultBranch": "main",
+  "tagline": "Form design rules you can see, test and fix",
+  "description": "A free visual directory of web form mistakes, with an open specification, a linter and tests for each rule.",
+  "featured": "FD009"
+}

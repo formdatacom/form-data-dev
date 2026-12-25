@@ -1,0 +1,59 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "FD005",
+  "slug": "preselected-radio-answer",
+  "title": "Avoid preselecting personal answers",
+  "summary": "A preselected answer can turn a skipped question into a decision. Let people choose for themselves.",
+  "alt": "One form assumes the visitor does not need step-free access. The other waits for an answer.",
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Choice controls",
+  "formTypes": [],
+  "keywords": [
+    "default",
+    "prefilled",
+    "radio"
+  ],
+  "related": [
+    "FD004",
+    "FD009"
+  ],
+  "sources": [
+    {
+      "title": "GOV.UK on radio buttons",
+      "url": "https://design-system.service.gov.uk/components/radios/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Follows public-sector design guidance on radio buttons. No formal standard requires it.",
+    "references": []
+  },
+  "check": {
+    "target": "Group",
+    "mode": "context",
+    "capabilities": [
+      "owner-context"
+    ],
+    "applies": "Question with radio choices",
+    "observe": "Open the form in a clean session and find out whether the question needs a deliberate decision.",
+    "fact": "session",
+    "values": {
+      "fresh-decision": {
+        "means": "The person has not answered this before and the organisation needs a deliberate answer."
+      },
+      "saved": {
+        "means": "The checked option is an answer this person gave earlier.",
+        "outcome": "na"
+      },
+      "meaningful-default": {
+        "means": "The question is a preference with a harmless, sensible default.",
+        "outcome": "na"
+      }
+    },
+    "issue": "A fresh decision has a preselected answer.",
+    "procedure": "Check the initial state in a clean session. Exclude saved answers and preferences with a meaningful default.",
+    "decision": "Return na for fewer than two radios, saved answers and meaningful defaults. For a fresh decision, fail a same-name radio group with any option checked and pass one with none checked. Leave groups that mix several radio names untested."
+  }
+}

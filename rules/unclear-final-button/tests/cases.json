@@ -1,0 +1,70 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "button",
+    "facts": {
+      "effect": "order"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "button",
+    "facts": {
+      "effect": "order"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "button",
+    "facts": {
+      "effect": "next-step"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "button",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "note": "Submit is vague, but the contract does not name it. Someone has to judge it.",
+    "file": "tests/other-caption.html",
+    "selector": "button",
+    "facts": {
+      "effect": "order"
+    },
+    "expected": "review"
+  },
+  {
+    "file": "tests/translated.html",
+    "selector": "button",
+    "facts": {
+      "effect": "order"
+    },
+    "expected": "review"
+  },
+  {
+    "file": "tests/not-a-submit.html",
+    "selector": "button",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "also": [
+      {
+        "selector": "#save",
+        "facts": {},
+        "expected": "untested"
+      }
+    ],
+    "file": "tests/two-buttons.html",
+    "selector": "#buy",
+    "facts": {
+      "effect": "order"
+    },
+    "expected": "fail"
+  }
+]

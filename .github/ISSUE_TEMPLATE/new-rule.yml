@@ -1,0 +1,20 @@
+name: Propose a rule
+description: Suggest one mistake the project should cover.
+labels: [new rule]
+body:
+  - type: input
+    id: title
+    attributes: { label: Instruction, description: "For example, Keep field labels visible" }
+    validations: { required: true }
+  - type: textarea
+    id: mistake
+    attributes: { label: What goes wrong for people? }
+    validations: { required: true }
+  - type: textarea
+    id: exception
+    attributes: { label: When does the advice not apply? }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Sources }
+    validations: { required: true }

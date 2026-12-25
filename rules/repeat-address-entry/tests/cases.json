@@ -1,0 +1,55 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "fieldset",
+    "facts": {
+      "reuse": "repeat-required"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "fieldset",
+    "facts": {
+      "reuse": "offered"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "fieldset",
+    "facts": {
+      "reuse": "distinct"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "fieldset",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/choices-only.html",
+    "selector": "fieldset",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "also": [
+      {
+        "selector": "#gift",
+        "facts": {
+          "reuse": "distinct"
+        },
+        "expected": "na"
+      }
+    ],
+    "file": "tests/two-recipients.html",
+    "selector": "#billing",
+    "facts": {
+      "reuse": "repeat-required"
+    },
+    "expected": "fail"
+  }
+]

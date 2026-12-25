@@ -1,0 +1,5 @@
+[
+  { "file": "tests/bad.html", "selector": "[name=work]", "facts": {}, "expected": "fail", "also": [{ "selector": "[name=home]", "facts": {}, "expected": "fail" }] },
+  { "file": "tests/good.html", "selector": "[name=work]", "facts": {}, "expected": "pass" },
+  { "file": "tests/wrapped.html", "selector": "input", "facts": {}, "expected": "na" }
+]
