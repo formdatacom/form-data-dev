@@ -1,6 +1,6 @@
 // Runs portable cases against the reference linter, one rule at a time.
-import { scan, locator } from '@form-data-dev/linter';
-import { parseHtml } from '@form-data-dev/linter/node';
+import { scan, locator } from 'fddlint';
+import { parseHtml } from 'fddlint/node';
 
 export function runCases(entry) {
   const { rule } = entry;

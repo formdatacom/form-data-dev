@@ -3,9 +3,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { defaultRules, lintHtml } from '@form-data-dev/linter/node';
-import { collectFocusEvidence } from '@form-data-dev/linter/playwright';
-import { parseHtml } from '@form-data-dev/linter/node';
+import { defaultRules, lintHtml } from 'fddlint/node';
+import { collectFocusEvidence } from 'fddlint/playwright';
+import { parseHtml } from 'fddlint/node';
 import { DIST, open } from './setup.js';
 
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');

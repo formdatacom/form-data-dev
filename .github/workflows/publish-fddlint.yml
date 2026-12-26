@@ -1,0 +1,86 @@
+# Publishes the linter to npm as "fddlint". Run it by hand from the Actions tab, on main.
+#
+# A dry run (the default) builds, tests and tries the package without publishing.
+# Otherwise the package is *staged*: nobody can install it until a maintainer approves it
+# on npmjs.com with two-factor authentication.
+#
+# Authentication: the first time, add an npm granular access token that can stage, as the
+# NPM_TOKEN secret. Once the package exists, set this workflow as its trusted publisher on
+# npmjs.com and delete the secret.
+#
+# To publish again, raise "version" in packages/linter/package.json first.
+name: Publish fddlint
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and test only, publish nothing
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: publish-fddlint
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn validate
+      - run: yarn test
+      - name: Check that this version is not on npm yet
+        working-directory: packages/linter
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          echo "Maintainers of fddlint on npm, if the name is taken:"
+          npm view fddlint maintainers || echo "none: the name is not registered"
+          if [ "$(npm view "fddlint@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "fddlint@$version is already published. Raise the version."
+            exit 1
+          fi
+      - name: Pack
+        working-directory: packages/linter
+        run: npm pack --pack-destination "$RUNNER_TEMP/package"
+      - name: Install the package in an empty folder and run it
+        run: |
+          mkdir "$RUNNER_TEMP/try" && cd "$RUNNER_TEMP/try"
+          npm init -y > /dev/null
+          npm install "$RUNNER_TEMP"/package/*.tgz
+          echo '<form><label for="m">Message</label><input id="m" name="message"></form>' > page.html
+          status=0
+          npx --no-install fddlint page.html || status=$?
+          test "$status" = 1
+          node -e 'import("fddlint/node").then((m) => { if (!m.lintHtml) process.exit(1) })'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fddlint
+          path: ${{ runner.temp }}/package/*.tgz
+          if-no-files-found: error
+  stage:
+    needs: pack
+    if: ${{ !inputs.dry_run && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only this job can ask GitHub for a publishing identity. It runs no project code.
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fddlint
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Stage for approval
+        run: npx -y npm@^11.15.0 stage publish ./*.tgz --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
