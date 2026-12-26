@@ -1,0 +1,70 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-contradictory-constraints",
+  "title": "Make numeric ranges possible to satisfy",
+  "summary": "When a number input’s minimum is above its maximum, no number can satisfy both. Set a consistent range.",
+  "alt": "A quantity of 3 is rejected by conflicting limits of 10 and 5; a consistent range accepts the same quantity.",
+  "priority": 16,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Validation",
+    "Web standards"
+  ],
+  "topic": "Constraints",
+  "formTypes": [],
+  "keywords": [
+    "min",
+    "max",
+    "range validation",
+    "number input"
+  ],
+  "related": [
+    "avoid-number-type-for-identifiers"
+  ],
+  "sources": [
+    {
+      "title": "HTML Living Standard: minimum and maximum attributes",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#the-min-and-max-attributes"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "For a non-periodic input domain, the maximum must not be below the minimum. This rule checks number inputs only.",
+    "references": [
+      {
+        "name": "HTML Living Standard",
+        "url": "https://html.spec.whatwg.org/multipage/input.html#the-min-and-max-attributes"
+      }
+    ]
+  },
+  "exceptions": [
+    "A number field that is disabled or read-only while a dependent value loads is outside this check until it becomes editable.",
+    "An overnight time range is not a numeric quantity and is outside this rule."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "static",
+    "capabilities": [
+      "markup"
+    ],
+    "applies": "Editable native number inputs with both a valid finite min and max.",
+    "observe": "Compare the two parsed numeric attributes, not the current field value.",
+    "issue": "The number input has a minimum greater than its maximum.",
+    "decision": "Return na for non-number inputs, disabled or read-only controls, and absent or invalid numeric limits. Parse both valid finite HTML floating-point attributes, then fail when min exceeds max and pass otherwise, including equality. This check does not assess step or business validation."
+  },
+  "verification": {
+    "source": {
+      "support": "full",
+      "note": "Read the explicit numeric bounds in complete markup."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect the active input’s effective constraints."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect active markup and test the intended boundaries in a safe copy."
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "use-password-input-type",
+  "title": "Mask passwords by default",
+  "summary": "A visible password can be read by people nearby. Use a password input in the initial state, with an optional reveal control.",
+  "alt": "The same fictional password is visible in a text field on the left and masked in a password field on the right.",
+  "priority": 18,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Security",
+    "Privacy",
+    "Web standards"
+  ],
+  "topic": "Passwords",
+  "formTypes": [
+    "Login",
+    "Registration"
+  ],
+  "keywords": [
+    "password",
+    "masking",
+    "type=password",
+    "show password"
+  ],
+  "related": [
+    "non-submit-button-type"
+  ],
+  "sources": [
+    {
+      "title": "HTML Living Standard: password state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#password-state-(type=password)"
+    },
+    {
+      "title": "GOV.UK Design System: password input",
+      "url": "https://design-system.service.gov.uk/components/password-input/"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "The HTML password state obscures the value. GOV.UK recommends the password input for password entry while allowing the user to reveal it.",
+    "references": [
+      {
+        "name": "HTML Living Standard",
+        "url": "https://html.spec.whatwg.org/multipage/input.html#password-state-(type=password)"
+      }
+    ]
+  },
+  "exceptions": [
+    "A password that the user has intentionally revealed may temporarily use type=text.",
+    "Public identifiers, recovery codes and verification codes can have different visibility requirements."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Editable native password inputs and text-entry inputs that are confirmed or clearly indicated to be password fields.",
+    "observe": "Determine whether a plaintext field is the initial password entry state or a different purpose or intentional reveal.",
+    "issue": "The initial secret password entry is a plaintext input.",
+    "decision": "Return na for non-inputs, disabled or read-only inputs, types other than text or password, and confirmed other or revealed states. Without confirmed initial-password evidence, return na for autocomplete one-time-code. Pass a password input unless excluded. For text inputs, fail only with evidence that it is the initial password entry. Without evidence, leave a text input untested only if its autocomplete field is current-password or new-password or its English or undeclared plain label exactly matches Password, Current password, New password, Confirm password or Repeat password. Otherwise return na. No failure is inferred from wording alone.",
+    "fact": "passwordEntryState",
+    "values": {
+      "initial-password": {
+        "means": "The field accepts a secret account password and this is its initial entry state."
+      },
+      "other-or-revealed": {
+        "means": "The field is not initial secret password entry, including a user-requested reveal.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the initial template, reveal handler and input type."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Inspect the initial rendered state; a plaintext password candidate may already be intentionally revealed."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm the initial state and verify a fictional password is hidden until deliberate reveal."
+    }
+  }
+}

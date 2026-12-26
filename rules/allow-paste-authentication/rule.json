@@ -1,0 +1,99 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "allow-paste-authentication",
+  "title": "Allow pasting passwords and verification codes",
+  "summary": "Blocking paste makes authentication harder and frustrates password-manager workflows. Let users paste a valid password or complete verification code.",
+  "alt": "After pasting a fictional password, one password input remains empty while the other contains masked characters.",
+  "priority": 20,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility",
+    "Usability",
+    "Security"
+  ],
+  "topic": "Authentication",
+  "formTypes": [
+    "Login",
+    "Registration"
+  ],
+  "keywords": [
+    "clipboard",
+    "paste",
+    "password manager",
+    "one-time-code",
+    "OTP"
+  ],
+  "related": [
+    "use-password-input-type"
+  ],
+  "sources": [
+    {
+      "title": "W3C technique H100: marked-up login inputs",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H100"
+    },
+    {
+      "title": "WCAG: Understanding Accessible Authentication (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"
+    },
+    {
+      "title": "GOV.UK Design System: password input",
+      "url": "https://design-system.service.gov.uk/components/password-input/"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "WCAG 3.3.8 permits alternative accessible authentication methods; allowing paste is a supported technique, not by itself a guarantee of WCAG conformance.",
+    "references": [
+      {
+        "name": "WCAG 2.2: accessible authentication",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Cleaning harmless surrounding whitespace from a verification code is acceptable if the valid complete code is retained.",
+    "Segmented verification-code interfaces are outside this single-field detector; test the complete code across the widget separately."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Enabled, editable native password inputs, text inputs with current-password or new-password autocomplete, and single-input verification codes identified by autocomplete one-time-code.",
+    "observe": "In a safe local copy, paste a valid fictional complete credential with a real clipboard action. Check the resulting value without submitting it.",
+    "issue": "Pasting a valid complete credential is blocked or loses necessary characters.",
+    "decision": "Return na for non-inputs, disabled or read-only fields and unrelated controls. A password candidate is type=password or a text input with autocomplete current-password or new-password; a code candidate is a text, tel, number or password input with autocomplete one-time-code. Exclude one-time-code inputs with maxlength=1, including masked ones, because segmented widgets need group testing. For candidates, fail blocked-or-truncated, pass accepted, and return na for out-of-scope. With no evidence leave only these candidates untested. Do not infer paste behavior from markup or labels.",
+    "fact": "authenticationPasteResult",
+    "values": {
+      "blocked-or-truncated": {
+        "means": "A valid fictional complete credential was pasted; it was blocked or necessary characters were lost.",
+        "outcome": "fail"
+      },
+      "accepted": {
+        "means": "The whole valid fictional credential was accepted, allowing harmless normalization of code formatting.",
+        "outcome": "pass"
+      },
+      "out-of-scope": {
+        "means": "The field is not an applicable single credential entry.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "detection",
+      "note": "Inspect handlers for likely paste restrictions; markup cannot prove actual clipboard behavior."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Use a real paste action with a synthetic valid credential on a safe copy."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Run the scenario using synthetic data; inspect the field and avoid submission."
+    }
+  }
+}
