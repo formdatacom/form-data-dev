@@ -1,0 +1,76 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "describe-final-button-action",
+  "title": "Name the action on the final button",
+  "summary": "If the button places an order, say “Place order”. “Continue” suggests there’s another step before payment.",
+  "priority": 3,
+  "impact": "high",
+  "weight": 5,
+  "alt": "The second button makes it clear that pressing it places the order.",
+  "categories": [
+    "Content & clarity",
+    "Usability"
+  ],
+  "topic": "Buttons",
+  "formTypes": [
+    "E-commerce"
+  ],
+  "keywords": [
+    "purchase",
+    "submit",
+    "payment"
+  ],
+  "sources": [
+    {
+      "title": "GOV.UK on button wording",
+      "url": "https://design-system.service.gov.uk/components/button/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Good practice for button wording. Local consumer law may set its own requirements for order buttons.",
+    "references": []
+  },
+  "related": [
+    "reuse-delivery-address",
+    "avoid-preselected-personal-answers"
+  ],
+  "check": {
+    "target": "Button",
+    "mode": "context",
+    "capabilities": [
+      "source-code",
+      "owner-context"
+    ],
+    "applies": "Submit action",
+    "observe": "Read the handler code or the owner’s documentation to learn what the button does. Never press it to find out.",
+    "fact": "effect",
+    "values": {
+      "order": {
+        "means": "Pressing the button places an order or commits to a purchase."
+      },
+      "next-step": {
+        "means": "The button moves to another step and commits nothing.",
+        "outcome": "na"
+      }
+    },
+    "issue": "The button places an order, but its caption suggests another step.",
+    "procedure": "Verify the outcome in code or documentation. A caption or a submit type alone cannot show that an action is final. Never trigger a transaction to find out.",
+    "decision": "Return na for buttons that do not submit and for navigation to another step. For a button that places an order, compare the visible caption after trimming, collapsing spaces and ignoring case. In English or undeclared content, fail Continue or Next and pass Place order or Place your order. Review every other caption. With no evidence, review with low confidence a Continue or Next button in a form that asks for card details, and otherwise leave it untested.",
+    "fix": "Name what the button does, such as “Place order” or “Pay £48”."
+  },
+  "verification": {
+    "source": {
+      "support": "detection",
+      "note": "Finds submit buttons. What they do needs the handler or the owner."
+    },
+    "browser": {
+      "support": "detection",
+      "note": "Reads captions without pressing a live button."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Reads the submit handler to learn the effect."
+    }
+  }
+}

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "license": "MIT AND CC-BY-4.0",
+  "license": "MIT",
   "description": "An open specification, reference linter and visual directory of rules for better web forms.",
   "workspaces": [
     "packages/*",
@@ -19,7 +19,7 @@
     "dev": "yarn workspace @form-data-dev/site dev",
     "build": "yarn workspace @form-data-dev/linter build && yarn workspace @form-data-dev/site build",
     "preview": "node scripts/serve.js",
-    "lint:form": "node packages/linter/bin/form-data-lint.js",
+    "fddlint": "node packages/linter/bin/fddlint.js",
     "test": "node --test packages/*/test/*.test.js tests/*.test.js",
     "test:python": "node scripts/generate.js && python3 examples/python/order_button.py",
     "test:e2e": "node --test --test-concurrency=4 tests/e2e/*.test.js",

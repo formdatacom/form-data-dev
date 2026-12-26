@@ -6,7 +6,7 @@ const total = (page, name) => page.locator('.totals li', { hasText: name }).loca
 
 test('checks pasted HTML, and an answer changes the result', async () => {
   const requests = [];
-  const page = await open('/check/');
+  const page = await open('/playground/');
   page.on('request', (r) => requests.push(r.url()));
   await page.getByLabel('Form HTML').fill('<form><button id="pay">Continue</button></form><img src="https://tracker.test/x.png"><script>window.ran = true</script>');
   await page.getByRole('button', { name: 'Check this HTML' }).click();
@@ -25,7 +25,7 @@ test('checks pasted HTML, and an answer changes the result', async () => {
 });
 
 test('explains an empty submission', async () => {
-  const page = await open('/check/');
+  const page = await open('/playground/');
   await page.getByRole('button', { name: 'Check this HTML' }).click();
   const field = page.getByLabel('Form HTML');
   assert.equal(await field.getAttribute('aria-invalid'), 'true');
@@ -35,15 +35,32 @@ test('explains an empty submission', async () => {
 });
 
 test('opens a test case from a lesson', async () => {
-  const page = await open('/rules/vague-error-messages/');
-  await page.getByRole('link', { name: 'Try the test form' }).click();
+  const page = await open('/rules/make-error-messages-specific/');
+  await page.getByText('Files and playground').click();
+  await page.getByRole('link', { name: 'Open this rule’s test form' }).click();
   await page.getByRole('heading', { name: 'Results' }).waitFor();
   assert.match(await page.getByLabel('Form HTML').inputValue(), /aria-invalid/);
 });
 
 test('copies the agent prompt', async () => {
-  const page = await open('/rules/unclear-final-button/', { permissions: ['clipboard-read', 'clipboard-write'] });
-  await page.getByRole('button', { name: 'Copy agent prompt' }).click();
+  const page = await open('/rules/describe-final-button-action/', { permissions: ['clipboard-read', 'clipboard-write'] });
+  await page.getByRole('button', { name: 'Copy fix prompt' }).click();
   await page.getByText('Copied', { exact: true }).waitFor();
-  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^# FD009: Name the action/);
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^# Name the action[^\n]*\n\nRule: describe-final-button-action\n/);
+});
+
+test('text that is not a form is not reported as a clean result', async () => {
+  const page = await open('/playground/');
+  await page.getByLabel('Form HTML').fill('just some words');
+  await page.getByRole('button', { name: 'Check this HTML' }).click();
+  await page.getByText('That is not form HTML.').first().waitFor();
+  assert.equal(await page.locator('.totals').count(), 0);
+});
+
+test('a suppression comment is shown and counted apart from passes', async () => {
+  const page = await open('/playground/');
+  await page.getByLabel('Form HTML').fill('<form><!-- fddlint-disable-next keep-labels-visible --><input placeholder="Email" type="email"></form>');
+  await page.getByRole('button', { name: 'Check this HTML' }).click();
+  await page.getByText('Suppressed by a comment: 1.').waitFor();
+  assert.equal(await total(page, 'Passes'), '0');
 });

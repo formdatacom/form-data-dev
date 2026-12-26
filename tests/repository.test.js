@@ -31,6 +31,6 @@ test('documented commands and paths exist', () => {
 test('licences are present, declared and published with the package', () => {
   assert.match(text('LICENSE'), /^MIT License\n/);
   assert.match(text('LICENSE-CONTENT'), /^Attribution 4\.0 International\n/);
-  for (const f of ['package.json', 'packages/linter/package.json']) assert.equal(JSON.parse(text(f)).license, 'MIT AND CC-BY-4.0');
+  for (const f of ['package.json', 'packages/linter/package.json']) assert.equal(JSON.parse(text(f)).license, 'MIT');
   for (const f of ['site/package.json', 'packages/catalog/package.json']) assert.equal(JSON.parse(text(f)).license, 'MIT');
 });

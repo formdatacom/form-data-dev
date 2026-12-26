@@ -21,19 +21,22 @@ if (!(o.mode in vocabulary.modes)) stop(`Unknown mode ${o.mode}. Use ${Object.ke
 const dir = join(o.dir, slug);
 if (existsSync(dir)) stop(`${dir} already exists.`);
 
-const numbers = readdirSync(o.dir)
-  .map((f) => join(o.dir, f, 'rule.json'))
-  .filter(existsSync)
-  .map((f) => Number(JSON.parse(readFileSync(f, 'utf8')).id.slice(2)));
-const id = `FD${String(Math.max(0, ...numbers) + 1).padStart(3, '0')}`;
+// The slug is the rule ID, so no other rule may have it.
+for (const folder of readdirSync(o.dir)) {
+  const file = join(o.dir, folder, 'rule.json');
+  if (!existsSync(file)) continue;
+  const other = JSON.parse(readFileSync(file, 'utf8'));
+  if (other.id === slug) stop(`${slug} is already used by ${other.id}.`);
+}
 const isStatic = o.mode === 'static';
 const outcome = (value) => (o.mode === 'manual' ? { outcome: value } : {});
 
 const rule = {
   $schema: '../../spec/schemas/rule.schema.json',
-  id, slug, title: o.title,
+  id: slug, title: o.title,
   summary: 'TODO Describe the problem, then the change, in one or two short sentences.',
   alt: 'TODO Describe what differs between the two examples.',
+  priority: 100, impact: 'medium', weight: 3,
   categories: ['Usability'], topic: 'TODO', formTypes: [], keywords: ['TODO'], related: [],
   sources: [{ title: 'TODO', url: 'https://example.com/TODO' }],
   guidance: { type: 'recommendation', note: 'TODO Say what this advice rests on and where it stops.', references: [] },
@@ -52,7 +55,9 @@ const rule = {
     issue: 'TODO State the confirmed problem.',
     procedure: 'TODO Describe how a person or tool collects the evidence.',
     decision: 'TODO Say when to return na, untested, fail, pass and review.',
+    fix: 'TODO State the recommended repair.',
   },
+  verification: Object.fromEntries(['source', 'browser', 'agent'].map((m) => [m, { support: 'partial', note: 'TODO What this method can establish.' }])),
 };
 const headings = (list) => list.map((h) => `## ${h}\n\nTODO\n`).join('\n');
 const fact = (value) => (isStatic || !value ? {} : { TODO: value });
@@ -77,4 +82,4 @@ for (const [name, content] of Object.entries(files)) {
   mkdirSync(join(dir, name, '..'), { recursive: true });
   writeFileSync(join(dir, name), content.trimEnd() + '\n');
 }
-console.log(`Created ${id} in ${dir}\nReplace every TODO, then run: yarn validate`);
+console.log(`Created ${slug} in ${dir}\nReplace every TODO, then run: yarn validate`);

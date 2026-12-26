@@ -2,6 +2,7 @@
 // one result per rule, target kind and target. It never collects evidence itself.
 import * as dom from './dom.js';
 import { bindEvidence, NOT_APPLICABLE } from './evidence.js';
+import { applyComments, summarize } from './policy.js';
 
 export const STATUSES = ['pass', 'fail', 'review', 'untested', 'na'];
 export const KINDS = ['Page', 'Element', 'Form', 'Group', 'Field', 'Button'];
@@ -57,16 +58,22 @@ export function scan({ document: doc, rules, evidence = [], snapshot = null, loc
   function record(rule, kind, node, index, status, extra = {}) {
     const [code, message] = REASONS[status];
     const c = rule.check;
+    const basis = extra.evidence ? 'evidence' : extra.inferred ? 'inference' : status === 'review' ? 'heuristic' : 'markup';
     const result = {
       ruleId: rule.id,
       checkId: `${rule.id}.${kind.toLowerCase()}`,
       status,
-      basis: extra.evidence ? 'evidence' : status === 'review' ? 'heuristic' : 'markup',
+      basis,
+      // How sure the scanner is about this target, separate from how much the mistake matters.
+      confidence: extra.confidence ?? (basis === 'heuristic' ? 'low' : 'high'),
+      ...(extra.inferred ? { inferred: extra.inferred } : {}),
+      ...(rule.impact ? { severity: rule.impact } : {}),
+      ...((status === 'fail' || status === 'review') && c.fix ? { fix: c.fix } : {}),
       target: { kind, index, locator: dom.locator(node), ...(locate?.(node) ?? {}) },
       reason: { code: extra.code ?? code, message: extra.message ?? message(c) },
       evidence: extra.evidence ?? null,
       capabilities: c.capabilities,
-      url: `https://form-data.dev/rules/${rule.slug}/`,
+      url: `https://form-data.dev/rules/${rule.id}/`,
     };
     if ((status === 'untested' || status === 'review') && c.fact)
       result.needs = {
@@ -90,16 +97,20 @@ export function scan({ document: doc, rules, evidence = [], snapshot = null, loc
       if (supplied?.value === NOT_APPLICABLE) status = 'na';
       else
         try {
-          status = visit(node, {
+          const verdict = visit(node, {
             ...helpers,
             fact: supplied?.value,
             form: dom.form(node),
             group: dom.group(node),
             implicit: implicit.has(node) && kind === 'Group',
           });
+          // A detector answers with a status, or with a judgement that says what it inferred.
+          const judged = typeof verdict === 'object' && verdict !== null ? verdict : { status: verdict };
+          status = judged.status;
           if (!STATUSES.includes(status)) throw new Error(`returned ${JSON.stringify(status)}`);
-          if (status === 'fail' && !supplied && rule.check.mode !== 'static')
-            throw new Error('returned fail without the evidence its contract requires');
+          if (judged.inferred) Object.assign(extra, { inferred: judged.inferred, confidence: judged.confidence ?? 'medium' });
+          if (status === 'fail' && !supplied && !judged.inferred && rule.check.mode !== 'static')
+            throw new Error('returned fail without evidence or a stated inference');
         } catch (error) {
           status = 'untested';
           extra.code = 'visitor-error';
@@ -140,24 +151,15 @@ export function scan({ document: doc, rules, evidence = [], snapshot = null, loc
             : `No loaded rule defines the fact ${fact}.`,
         });
 
-  return {
-    tool: { name: '@form-data-dev/linter' },
+  const report = {
+    tool: { name: 'fddlint' },
     scope: 'One light-DOM snapshot. Scripts were not executed.',
     snapshot,
     results,
-    coverage: summarize(ordered, results, gaps),
+    coverage: { gaps },
     diagnostics,
   };
-}
-
-function summarize(rules, results, gaps) {
-  const count = (list) => Object.fromEntries(STATUSES.map((s) => [s, list.filter((r) => r.status === s).length]));
-  return {
-    totals: count(results),
-    rules: rules.map(({ rule }) => {
-      const own = results.filter((r) => r.ruleId === rule.id);
-      return { ruleId: rule.id, targets: own.length, ...count(own) };
-    }),
-    gaps,
-  };
+  applyComments(report, doc, ordered);
+  report.coverage = summarize(ordered, results, gaps);
+  return report;
 }

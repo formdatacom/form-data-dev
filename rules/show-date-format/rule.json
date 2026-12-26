@@ -1,0 +1,85 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "show-date-format",
+  "title": "Show the expected date format",
+  "summary": "Readers can interpret 04/05 as 4 May or April 5. Show the order of day, month and year before they type.",
+  "priority": 8,
+  "impact": "medium",
+  "weight": 3,
+  "alt": "The second date field specifies that the day comes first.",
+  "categories": [
+    "Content & clarity",
+    "Internationalization",
+    "Validation"
+  ],
+  "topic": "Dates",
+  "formTypes": [],
+  "keywords": [
+    "birthday",
+    "locale",
+    "dd/mm"
+  ],
+  "sources": [
+    {
+      "title": "W3C on instructions",
+      "url": "https://www.w3.org/WAI/tutorials/forms/instructions/"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "Showing the expected format is one way to meet the WCAG criterion on instructions. Other ways exist.",
+    "references": [
+      {
+        "name": "WCAG 2.2, 3.3.2 Labels or Instructions (Level A)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+      }
+    ]
+  },
+  "related": [
+    "keep-labels-visible",
+    "make-error-messages-specific"
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "source-code"
+    ],
+    "applies": "Free-text date entry",
+    "observe": "Read the visible hints, the page language and any summary that spells out the date.",
+    "fact": "dateOrder",
+    "values": {
+      "ambiguous": {
+        "means": "Nothing visible tells people the order of day, month and year.",
+        "outcome": "fail"
+      },
+      "explained": {
+        "means": "A visible hint or a written-out month makes the order clear before people type.",
+        "outcome": "pass"
+      },
+      "picker": {
+        "means": "People choose the date from a control that shows the month in words.",
+        "outcome": "na"
+      }
+    },
+    "issue": "Date order remains ambiguous in context.",
+    "procedure": "Review free-text date fields with no visible format hint. Check the parser, the page language and the surrounding instructions. Never infer the required order from the label or the sample value alone.",
+    "decision": "Return na for controls that are not free text and for pickers. Fail ambiguous and pass explained. With no evidence, fail with medium confidence a field that has autocomplete bday or an English label with the word date or birthday, unless the label or linked description already gives a day and month order. Return na for an English-labelled field with no date word and no date-like example. Anything else is untested.",
+    "fix": "State the order next to the label, such as “Day/month/year”, or use a date picker."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Judges English date labels and birthday autocomplete with no stated order."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Sees whether a picker or a hint is shown."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Reads the parser to state the right order."
+    }
+  }
+}

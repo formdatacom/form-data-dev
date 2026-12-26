@@ -4,7 +4,7 @@ labels: [correction]
 body:
   - type: input
     id: rule
-    attributes: { label: Rule ID, description: "For example, FD009" }
+    attributes: { label: Rule ID, description: "For example, describe-final-button-action" }
     validations: { required: true }
   - type: textarea
     id: problem

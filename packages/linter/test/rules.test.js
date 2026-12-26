@@ -32,6 +32,6 @@ test('the bundle matches the rule folders', async () => {
 test('English phrase checks stay out of other languages', () => {
   const html = (lang) => `<html lang="${lang}"><form><button>Continue</button></form>`;
   const e = [{ selector: 'button', facts: { effect: 'order' } }];
-  assert.deepEqual(statuses(html('en-GB'), 'FD009', e), ['fail']);
-  assert.deepEqual(statuses(html('fr'), 'FD009', e), ['review']);
+  assert.deepEqual(statuses(html('en-GB'), 'describe-final-button-action', e), ['fail']);
+  assert.deepEqual(statuses(html('fr'), 'describe-final-button-action', e), ['review']);
 });

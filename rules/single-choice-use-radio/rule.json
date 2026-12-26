@@ -1,0 +1,74 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "single-choice-use-radio",
+  "title": "Use radio buttons for a single choice",
+  "summary": "Checkboxes suggest that people can select several answers. Use radio buttons when only one answer is allowed.",
+  "priority": 4,
+  "impact": "medium",
+  "weight": 3,
+  "alt": "Checkboxes suggest both slots can be selected. Radio buttons communicate a single choice.",
+  "categories": [
+    "Web standards",
+    "Usability"
+  ],
+  "topic": "Choice controls",
+  "formTypes": [],
+  "keywords": [
+    "checkbox",
+    "radio",
+    "slot",
+    "one choice"
+  ],
+  "sources": [
+    {
+      "title": "GOV.UK on radio buttons",
+      "url": "https://design-system.service.gov.uk/components/radios/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Matches the native meaning of checkboxes and radio buttons in HTML. No accessibility standard names this mistake.",
+    "references": []
+  },
+  "related": [
+    "avoid-preselected-personal-answers"
+  ],
+  "check": {
+    "target": "Group",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Group of at least two checkbox or radio choices",
+    "observe": "Confirm with the form owner or the validation code how many answers are allowed.",
+    "fact": "cardinality",
+    "values": {
+      "one": {
+        "means": "Exactly one answer is allowed."
+      },
+      "many": {
+        "means": "People may choose several answers.",
+        "outcome": "na"
+      }
+    },
+    "issue": "Multiple checkboxes represent a single allowed choice.",
+    "procedure": "Review groups of checkboxes with wording that asks for one choice. Confirm the business rule in code or with the owner before recommending a change.",
+    "decision": "Return na for fewer than two choices or when several answers are allowed. For one answer, fail a set made only of checkboxes, and pass radios that share one non-empty name and one form owner. Leave mixed or differently named controls untested. With no evidence, fail with medium confidence a checkbox set whose English prompt says choose one, select one or pick one, but not one or more. Anything else is untested.",
+    "fix": "Use radio buttons that share one name, inside a fieldset with the question as its legend."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Judges checkbox groups whose English prompt asks for one answer."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Can try selecting two answers in a safe copy."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Reads validation code for the number of answers allowed."
+    }
+  }
+}

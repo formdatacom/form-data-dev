@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "license": "MIT AND CC-BY-4.0",
+  "license": "MIT",
   "description": "Reference linter for the form-data.dev rule specification.",
-  "bin": { "form-data-lint": "bin/form-data-lint.js" },
+  "bin": { "fddlint": "bin/fddlint.js" },
   "exports": {
     ".": { "types": "./index.d.ts", "default": "./src/index.js" },
     "./node": "./src/node.js",

@@ -22,8 +22,8 @@ async function broken(change) {
   cpSync(example, join(dir, 'duplicate-field-ids'), { recursive: true });
   const at = (f) => join(dir, 'duplicate-field-ids', f);
   const edit = (f, fn) => writeFileSync(at(f), fn(readFileSync(at(f), 'utf8')));
-  // A copy in its own directory has no FD002 to relate to.
-  edit('rule.json', (s) => s.replace('["FD002"]', '[]'));
+  // A copy in its own directory has no keep-labels-visible to relate to.
+  edit('rule.json', (s) => JSON.stringify({ ...JSON.parse(s), related: [] }));
   change({ dir, at, edit, rule: (fn) => edit('rule.json', (s) => { const r = JSON.parse(s); fn(r); return JSON.stringify(r); }) });
   return (await loadCatalog(dir)).problems.map((p) => `${p.file} ${p.field} ${p.message}`).join('\n');
 }
@@ -37,9 +37,9 @@ const RULES = {
   'invalid JSON': [({ edit }) => edit('rule.json', () => '{'), /Invalid JSON/],
   'an unknown property': [({ rule }) => rule((r) => { r.score = 1; }), /score/],
   'an unknown category': [({ rule }) => rule((r) => { r.categories = ['Fun']; }), /Unknown category Fun|allowed/],
-  'a slug that differs from the folder': [({ rule }) => rule((r) => { r.slug = 'other'; }), /Must match the folder name/],
+  'a slug that differs from the folder': [({ rule }) => rule((r) => { r.id = 'other'; }), /Must match the folder name/],
   'a question as a title': [({ rule }) => rule((r) => { r.title = 'Is every ID unique?'; }), /not a question/],
-  'an unknown related rule': [({ rule }) => rule((r) => { r.related = ['FD777']; }), /Unknown rule FD777/],
+  'an unknown related rule': [({ rule }) => rule((r) => { r.related = ['no-such-rule']; }), /Unknown rule no-such-rule/],
   'a rule version': [({ rule }) => rule((r) => { r.version = '0.2.0'; }), /additional properties \(version\)/],
   'a review status': [({ rule }) => rule((r) => { r.review = { status: 'reviewed' }; }), /additional properties \(review\)/],
   'a visitor for the wrong target': [({ edit }) => edit('check.js', (s) => s.replace('visitField', 'visitForm')), /Export visitField/],
@@ -58,7 +58,7 @@ for (const [name, [change, expected]] of Object.entries(RULES))
   test(`rejects ${name}`, async () => assert.match(await broken(change), expected));
 
 test('public files match their schemas', () => {
-  for (const [file, schema] of [['catalog.json', 'catalog'], ['conformance.json', 'conformance'], ['reference-report.json', 'conformance-report']]) {
+  for (const [file, schema] of [['api/catalog.json', 'catalog'], ['api/conformance.json', 'conformance'], ['reference-report.json', 'conformance-report']]) {
     const validate = validator(schema);
     assert.ok(validate(json(`public/${file}`)), JSON.stringify(validate.errors?.slice(0, 3)));
   }
@@ -71,39 +71,39 @@ test('the reference report matches every case', () => {
 });
 
 test('the catalog has the fields that consumers read', () => {
-  for (const r of json('public/catalog.json').rules) {
+  for (const r of json('public/api/catalog.json').rules) {
     assert.ok(Array.isArray(r.check.values));
-    for (const key of ['id', 'slug', 'title', 'summary', 'guide', 'agent', 'referenceVisitor', 'url']) assert.ok(key in r, key);
+    for (const key of ['id', 'title', 'summary', 'guide', 'agent', 'referenceVisitor', 'url']) assert.ok(key in r, key);
     for (const key of ['alt', 'template', 'width', 'height']) assert.ok(key in r.share, key);
   }
 });
 
 test('renderer credentials never reach public data files', () => {
-  for (const f of ['catalog.json', 'conformance.json', 'llms.txt', ...result.rules.map((r) => `rules/${r.slug}/rule.json`), ...result.rules.map((r) => `share/${r.slug}/index.html`)])
+  for (const f of ['api/catalog.json', 'api/conformance.json', 'llms.txt', ...result.rules.map((r) => `rules/${r.id}/rule.json`), ...result.rules.map((r) => `share/${r.id}/index.html`)])
     assert.ok(!read(`public/${f}`).includes('demo-key'), f);
 });
 
 test('share images use the configured account and a content revision', () => {
-  const { share } = json('data/rules/unclear-final-button.json');
+  const { share } = json('data/rules/describe-final-button-action.json');
   assert.deepEqual(Object.keys(share.formats), Object.keys(FORMATS));
   const url = new URL(share.formats.og.image);
-  assert.equal(url.pathname, '/img/demo/demo-key/unclear-final-button-og.png');
+  assert.equal(url.pathname, '/img/demo/demo-key/describe-final-button-action-og.png');
   assert.equal(url.searchParams.get('templateId'), 'og');
-  assert.match(url.searchParams.get('url'), /\/share\/unclear-final-button\/\?v=[0-9a-f]{12}$/);
+  assert.match(url.searchParams.get('url'), /\/share\/describe-final-button-action\/\?v=[0-9a-f]{12}$/);
 });
 
 test('without credentials there is no image URL, and a copy change gives a new revision', async () => {
   const dir = join(temp, 'plain');
   const rules = join(temp, 'plain-rules');
   cpSync(join(ROOT, 'rules'), rules, { recursive: true });
-  const file = join(rules, 'unclear-final-button/rule.json');
+  const file = join(rules, 'describe-final-button-action/rule.json');
   writeFileSync(file, readFileSync(file, 'utf8').replace('Name the action on the final button', 'Name the action on the last button'));
   await generate({ outDir: dir, rulesDir: rules, project: loadProject({}) });
-  const before = json('data/rules/unclear-final-button.json').share.formats.og;
-  const after = json('data/rules/unclear-final-button.json', dir).share.formats.og;
+  const before = json('data/rules/describe-final-button-action.json').share.formats.og;
+  const after = json('data/rules/describe-final-button-action.json', dir).share.formats.og;
   assert.equal(after.image, null);
   assert.notEqual(after.template, before.template);
-  assert.equal(json('data/rules/vague-error-messages.json', dir).share.formats.og.template, json('data/rules/vague-error-messages.json').share.formats.og.template);
+  assert.equal(json('data/rules/make-error-messages-specific.json', dir).share.formats.og.template, json('data/rules/make-error-messages-specific.json').share.formats.og.template);
 });
 
 test('generation is repeatable', async () => {
@@ -122,8 +122,8 @@ test('one new folder reaches every generated output', async () => {
   cpSync(example, join(rules, 'duplicate-field-ids'), { recursive: true });
   const { routes } = await generate({ outDir: dir, rulesDir: rules, project: loadProject({}) });
   assert.ok(routes.includes('/rules/duplicate-field-ids/'));
-  for (const f of ['public/catalog.json', 'public/conformance.json', 'public/llms.txt', 'public/agents/SKILL.md', 'public/_redirects', 'data/rules.json', 'data/docs/specification.json'])
-    assert.ok(read(f, dir).includes('FD011') || read(f, dir).includes('duplicate-field-ids'), f);
+  for (const f of ['public/api/catalog.json', 'public/api/conformance.json', 'public/llms.txt', 'public/agents/form-design-review/SKILL.md', 'public/_redirects', 'data/rules.json', 'data/docs/specification.json'])
+    assert.ok(read(f, dir).includes('duplicate-field-ids'), f);
   for (const f of ['public/sitemap.xml']) assert.ok(read(f, dir).includes('duplicate-field-ids'), f);
   for (const f of ['share/duplicate-field-ids/index.html', 'rules/duplicate-field-ids/prompt.md', 'rules/duplicate-field-ids/conformance.json']) assert.ok(existsSync(join(dir, 'public', f)), f);
 });
@@ -133,7 +133,7 @@ test('the scaffolder creates a folder that validation rejects until it is finish
   for (const mode of ['static', 'context', 'observation', 'manual']) {
     cpSync(join(ROOT, 'rules'), join(rules, mode), { recursive: true });
     const text = execFileSync(process.execPath, ['scripts/new-rule.js', 'my-new-rule', '--mode', mode, '--dir', join(rules, mode)], { cwd: ROOT, encoding: 'utf8' });
-    assert.match(text, /Created FD011/);
+    assert.match(text, /Created my-new-rule/);
     const { problems } = await loadCatalog(join(rules, mode));
     assert.ok(problems.length && problems.every((p) => p.rule === 'my-new-rule'), JSON.stringify(problems));
   }

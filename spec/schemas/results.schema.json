@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://form-data.dev/schemas/results.schema.json",
   "title": "Scanner results",
-  "description": "The document a scanner writes. A heuristic basis is only valid with the review status.",
+  "description": "The document a scanner writes. A finding without evidence that is inferred or heuristic must say what it inferred.",
   "type": "object",
   "required": [
     "reports"
@@ -70,16 +70,17 @@
                 "reason",
                 "evidence",
                 "capabilities",
-                "url"
+                "url",
+                "confidence"
               ],
               "properties": {
                 "ruleId": {
                   "type": "string",
-                  "pattern": "^FD[0-9]{3,}$"
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
                 },
                 "checkId": {
                   "type": "string",
-                  "pattern": "^FD[0-9]{3,}\\.(page|element|form|group|field|button)$"
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.(page|element|form|group|field|button)$"
                 },
                 "status": {
                   "enum": [
@@ -94,6 +95,7 @@
                   "enum": [
                     "markup",
                     "evidence",
+                    "inference",
                     "heuristic"
                   ]
                 },
@@ -230,10 +232,16 @@
                 "suppressed": {
                   "type": "object",
                   "required": [
-                    "reason",
-                    "expires"
+                    "source"
                   ],
+                  "additionalProperties": false,
                   "properties": {
+                    "source": {
+                      "enum": [
+                        "comment",
+                        "config"
+                      ]
+                    },
                     "reason": {
                       "type": "string",
                       "minLength": 1
@@ -242,8 +250,36 @@
                       "type": "string",
                       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
                     }
-                  },
-                  "additionalProperties": false
+                  }
+                },
+                "confidence": {
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                  ]
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "high",
+                    "medium",
+                    "low"
+                  ]
+                },
+                "level": {
+                  "enum": [
+                    "error",
+                    "warn"
+                  ]
+                },
+                "inferred": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fix": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "additionalProperties": false,
@@ -278,7 +314,8 @@
                   "fail",
                   "review",
                   "untested",
-                  "na"
+                  "na",
+                  "suppressed"
                 ],
                 "properties": {
                   "pass": {
@@ -298,6 +335,10 @@
                     "minimum": 0
                   },
                   "na": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "suppressed": {
                     "type": "integer",
                     "minimum": 0
                   }
@@ -320,7 +361,7 @@
                   "properties": {
                     "ruleId": {
                       "type": "string",
-                      "pattern": "^FD[0-9]{3,}$"
+                      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
                     },
                     "targets": {
                       "type": "integer",
@@ -343,6 +384,10 @@
                       "minimum": 0
                     },
                     "na": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "suppressed": {
                       "type": "integer",
                       "minimum": 0
                     }
@@ -385,6 +430,13 @@
                   },
                   "additionalProperties": false
                 }
+              },
+              "disabled": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                }
               }
             },
             "additionalProperties": false
@@ -411,7 +463,7 @@
                 },
                 "ruleId": {
                   "type": "string",
-                  "pattern": "^FD[0-9]{3,}$"
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
                 },
                 "locator": {
                   "type": [

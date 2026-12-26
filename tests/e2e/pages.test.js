@@ -11,7 +11,7 @@ import { DIST, open } from './setup.js';
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const routes = [...readFileSync(join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]);
 const html = Object.fromEntries(routes.map((r) => [r, readFileSync(join(DIST, r, 'index.html'), 'utf8')]));
-const SAMPLE = ['/', '/rules/', '/rules/single-line-comments/', '/rules/unclear-final-button/', '/check/?case=FD008/bad', '/docs/', '/docs/specification/', '/docs/linter/'];
+const SAMPLE = ['/', '/rules/', '/rules/long-answer-use-textarea/', '/rules/describe-final-button-action/', '/agents/', '/tools/', '/playground/?case=reuse-delivery-address/bad', '/docs/', '/docs/specification/', '/docs/linter/'];
 
 test('every page has its own title, description and canonical address', () => {
   const seen = new Set();
@@ -54,7 +54,7 @@ test('the header stays on one line on a phone', async () => {
 });
 
 test('render-only pages are not indexed, and unknown addresses return 404', async () => {
-  assert.match(readFileSync(join(DIST, 'share/unclear-final-button/index.html'), 'utf8'), /name="robots" content="noindex"/);
+  assert.match(readFileSync(join(DIST, 'share/describe-final-button-action/index.html'), 'utf8'), /name="robots" content="noindex"/);
   assert.ok(!routes.some((r) => r.startsWith('/share/')));
   const page = await open('/rules/no-such-rule/');
   assert.equal(await page.locator('h1').textContent(), 'Page not found');
@@ -74,14 +74,14 @@ for (const path of SAMPLE)
   });
 
 test('lessons can be read without JavaScript', async () => {
-  const page = await open('/rules/unclear-final-button/', { javaScriptEnabled: false });
+  const page = await open('/rules/describe-final-button-action/', { javaScriptEnabled: false });
   for (const name of ['Why', 'How to fix it', 'Exception', 'Quick test', 'Sources']) assert.ok(await page.getByRole('heading', { name, exact: true }).isVisible(), name);
   assert.equal(await page.locator('.fx').count(), 2);
 });
 
 test('the site follows its own rules', async () => {
   const rules = await defaultRules();
-  for (const path of ['/rules/', '/check/']) {
+  for (const path of ['/rules/', '/playground/']) {
     const page = await open(path);
     // The example pictures show mistakes on purpose, so only the real controls are checked.
     await page.evaluate(() => document.querySelectorAll('.cards').forEach((n) => n.remove()));

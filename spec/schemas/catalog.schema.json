@@ -5,12 +5,16 @@
   "description": "Every rule with its prose, contract and links.",
   "type": "object",
   "required": [
+    "schemaVersion",
     "categories",
     "formTypes",
     "vocabulary",
     "rules"
   ],
   "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
     "categories": {
       "type": "object",
       "additionalProperties": {
@@ -34,7 +38,6 @@
         "type": "object",
         "required": [
           "id",
-          "slug",
           "title",
           "summary",
           "alt",
@@ -53,16 +56,17 @@
           "prompt",
           "referenceVisitor",
           "share",
-          "conformance"
+          "conformance",
+          "priority",
+          "impact",
+          "weight",
+          "verification"
         ],
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^FD[0-9]{3,}$"
-          },
-          "slug": {
-            "type": "string",
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "The canonical rule ID and folder name. Never change it because a title changes."
           },
           "status": {
             "enum": [
@@ -75,19 +79,10 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^FD[0-9]{3,}$"
-            },
-            "uniqueItems": true,
-            "description": "Rules that took over from a deprecated rule."
-          },
-          "aliases": {
-            "type": "array",
-            "items": {
-              "type": "string",
               "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
             },
             "uniqueItems": true,
-            "description": "Former slugs. The site redirects them."
+            "description": "Rules that took over from a deprecated rule."
           },
           "title": {
             "type": "string",
@@ -145,7 +140,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^FD[0-9]{3,}$"
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
             },
             "uniqueItems": true,
             "maxItems": 2
@@ -184,6 +179,7 @@
                 "enum": [
                   "standard",
                   "standard-related",
+                  "research",
                   "recommendation"
                 ]
               },
@@ -228,7 +224,8 @@
               "decision",
               "values",
               "exclude",
-              "evidence"
+              "evidence",
+              "fix"
             ],
             "properties": {
               "target": {
@@ -306,6 +303,12 @@
               },
               "evidence": {
                 "type": "object"
+              },
+              "fix": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "description": "The recommended repair, in one or two sentences."
               }
             },
             "additionalProperties": false
@@ -334,9 +337,158 @@
           },
           "conformance": {
             "type": "object"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Curated order in directories. Lower numbers are mistakes people meet more often."
+          },
+          "impact": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ],
+            "description": "Default consequence when the rule is broken. Independent of the evidence behind it."
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Suggested default weight for scoring profiles. No score formula is defined yet."
+          },
+          "verification": {
+            "type": "object",
+            "required": [
+              "source",
+              "browser",
+              "agent"
+            ],
+            "additionalProperties": false,
+            "description": "What each kind of method can establish for this rule. It describes the method, not a particular tool.",
+            "properties": {
+              "source": {
+                "type": "object",
+                "required": [
+                  "support",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "support": {
+                    "enum": [
+                      "full",
+                      "partial",
+                      "detection",
+                      "none"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "browser": {
+                "type": "object",
+                "required": [
+                  "support",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "support": {
+                    "enum": [
+                      "full",
+                      "partial",
+                      "detection",
+                      "none"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "agent": {
+                "type": "object",
+                "required": [
+                  "support",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "support": {
+                    "enum": [
+                      "full",
+                      "partial",
+                      "detection",
+                      "none"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "behavioural": {
+                "type": "object",
+                "required": [
+                  "support",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "support": {
+                    "enum": [
+                      "full",
+                      "partial",
+                      "detection",
+                      "none"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "manual": {
+                "type": "object",
+                "required": [
+                  "support",
+                  "note"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "support": {
+                    "enum": [
+                      "full",
+                      "partial",
+                      "detection",
+                      "none"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
           }
         }
       }
+    },
+    "license": {
+      "const": "MIT"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8,64}$"
     }
   },
   "additionalProperties": false

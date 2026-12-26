@@ -1,0 +1,57 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "fieldset",
+    "facts": {
+      "session": "fresh-decision"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "fieldset",
+    "facts": {
+      "session": "fresh-decision"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "fieldset",
+    "facts": {
+      "session": "saved"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "fieldset",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/ungrouped.html",
+    "selector": "#yes",
+    "facts": {
+      "session": "fresh-decision"
+    },
+    "expected": "fail"
+  },
+  {
+    "note": "Two questions share one group, so the evidence does not say which one it describes.",
+    "file": "tests/two-questions.html",
+    "selector": "fieldset",
+    "facts": {
+      "session": "fresh-decision"
+    },
+    "expected": "untested"
+  },
+  {
+    "file": "tests/sort-order.html",
+    "selector": "fieldset",
+    "facts": {
+      "session": "meaningful-default"
+    },
+    "expected": "na"
+  }
+]

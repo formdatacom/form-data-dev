@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), 'form-data-'));
 after(() => rmSync(dir, { recursive: true }));
-const bad = 'rules/unclear-final-button/tests/bad.html';
+const bad = 'rules/describe-final-button-action/tests/bad.html';
 const cli = (args, input) => {
-  const r = spawnSync(process.execPath, ['packages/linter/bin/form-data-lint.js', ...args], { cwd: root, encoding: 'utf8', input });
+  const r = spawnSync(process.execPath, ['packages/linter/bin/fddlint.js', ...args], { cwd: root, encoding: 'utf8', input });
   return { code: r.status, out: r.stdout, err: r.stderr };
 };
 const file = (name, data) => {
@@ -31,7 +31,7 @@ test('exit codes: 0 not blocked, 1 blocked, 2 could not finish', () => {
 });
 
 test('the documented workflow: list questions, answer, lint again', () => {
-  const template = JSON.parse(cli(['evidence', bad, '--rule', 'FD009']).out);
+  const template = JSON.parse(cli(['evidence', bad, '--rule', 'describe-final-button-action']).out);
   template.observer.name = 'test'; template.observedAt = '2027-01-01T00:00:00Z';
   template.observations[0].facts.effect = 'order';
   const evidence = file('e.json', template);
@@ -44,19 +44,19 @@ test('the documented workflow: list questions, answer, lint again', () => {
 
 test('a detector error makes the run incomplete', () => {
   const rules = join(dir, 'rules');
-  const source = join(root, 'rules/unclear-final-button');
+  const source = join(root, 'rules/describe-final-button-action');
   spawnSync('mkdir', ['-p', rules]);
   spawnSync('cp', ['-R', source, rules]);
-  writeFileSync(join(rules, 'unclear-final-button/check.js'), "export const visitButton = () => { throw new Error('x') }");
+  writeFileSync(join(rules, 'describe-final-button-action/check.js'), "export const visitButton = () => { throw new Error('x') }");
   assert.equal(cli([bad, '--rules-dir', rules]).code, 2);
 });
 
 test('formats, standard input, config and explain', () => {
   const json = JSON.parse(cli([bad, '--format', 'json']).out);
   assert.equal(json.reports[0].input, bad);
-  assert.match(cli([bad, '--format', 'github', '--unbound-evidence', '--evidence', 'examples/order.json']).out, /^::error file=.*line=\d+,col=\d+,title=FD009::/m);
+  assert.match(cli([bad, '--format', 'github', '--unbound-evidence', '--evidence', 'examples/order.json']).out, /^::error file=.*line=\d+,col=\d+,title=describe-final-button-action::/m);
   assert.equal(JSON.parse(cli(['-', '--format', 'json'], '<form></form>').out).reports[0].input, '-');
-  const config = file('c.json', { failOn: ['untested'], rules: ['FD009'] });
+  const config = file('c.json', { failOn: ['untested'], rules: ['describe-final-button-action'] });
   assert.equal(cli([bad, '--config', config]).code, 1);
-  assert.match(cli(['explain', 'fd009']).out, /## Repair/);
+  assert.match(cli(['explain', 'describe-final-button-action']).out, /## Repair/);
 });

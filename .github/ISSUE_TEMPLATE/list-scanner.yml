@@ -1,0 +1,12 @@
+name: List a scanner
+description: Ask for an independent commercial or open-source tool to be listed. A pull request is even better.
+labels: [scanner listing]
+body:
+  - type: input
+    id: url
+    attributes: { label: Tool address }
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes: { label: How do its results use the rules?, description: "Implemented, mapped or linked. Include a sample report or screenshot link." }
+    validations: { required: true }

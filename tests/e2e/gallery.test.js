@@ -2,15 +2,16 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { open } from './setup.js';
 
-const cards = (page) => page.locator('.card .mono').allTextContents();
+const cards = (page) => page.locator('.card').evaluateAll((all) => all.map((n) => n.dataset.rule));
+const moreFilters = (page) => page.getByText('More filters').click();
 const settle = (page) => page.waitForTimeout(350);
 
 test('search finds a rule by instruction, synonym, ID, topic and category', async () => {
   const page = await open('/rules/');
   const all = await cards(page);
   assert.equal(new Set(all).size, all.length, 'each rule is listed once');
-  for (const [text, id] of [['textarea', 'FD001'], ['feedback', 'FD001'], ['message', 'FD001'], ['comments', 'FD001'], ['fd009', 'FD009'], ['Buttons', 'FD009'], ['Internationalization', 'FD003'], ['keep field labels', 'FD002']]) {
-    await page.getByLabel('Search').fill(text);
+  for (const [text, id] of [['textarea', 'long-answer-use-textarea'], ['feedback', 'long-answer-use-textarea'], ['message', 'long-answer-use-textarea'], ['comments', 'long-answer-use-textarea'], ['describe-final', 'describe-final-button-action'], ['Buttons', 'describe-final-button-action'], ['Internationalization', 'show-date-format'], ['keep field labels', 'keep-labels-visible']]) {
+    await page.getByLabel('Search rules').fill(text);
     assert.ok((await cards(page)).includes(id), text);
   }
   assert.deepEqual(page.problems, []);
@@ -19,14 +20,15 @@ test('search finds a rule by instruction, synonym, ID, topic and category', asyn
 test('filters combine, are announced, can be shared and can be cleared', async () => {
   const page = await open('/rules/');
   await page.getByRole('radio', { name: /Usability/ }).check();
+  await moreFilters(page);
   await page.getByLabel('Topic').selectOption('Buttons');
   await settle(page);
-  assert.deepEqual(await cards(page), ['FD009']);
+  assert.deepEqual(await cards(page), ['describe-final-button-action']);
   assert.match(await page.locator('.result-bar [role=status]').textContent(), /^1 of \d+ rules$/);
   const url = new URL(page.url());
   assert.deepEqual(Object.fromEntries(url.searchParams), { category: 'Usability', topic: 'Buttons' });
   const shared = await open(url.pathname + url.search);
-  assert.deepEqual(await cards(shared), ['FD009']);
+  assert.deepEqual(await cards(shared), ['describe-final-button-action']);
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await settle(page);
   assert.ok((await cards(page)).length > 1);
@@ -37,7 +39,7 @@ test('filters combine, are announced, can be shared and can be cleared', async (
 test('empty categories are hidden and no results explains what to do', async () => {
   const page = await open('/rules/');
   assert.equal(await page.getByRole('radio', { name: /Performance/ }).count(), 0);
-  await page.getByLabel('Search').fill('zzzz');
+  await page.getByLabel('Search rules').fill('zzzz');
   await page.getByRole('heading', { name: 'No rules match' }).waitFor();
 });
 
@@ -68,7 +70,7 @@ test('works with the keyboard alone', async () => {
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'q');
   await page.keyboard.type('radio');
-  for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.name), 'category');
   await page.keyboard.press('ArrowRight');
   assert.notEqual(await page.evaluate(() => document.activeElement.value), '');
@@ -83,4 +85,17 @@ test('lists every rule without JavaScript', async () => {
   const page = await open('/rules/', { javaScriptEnabled: false });
   assert.ok((await cards(page)).length >= 10);
   assert.equal(await page.locator('.filters').isVisible(), false);
+});
+
+test('authority and method filters are in the address and open with it', async () => {
+  const page = await open('/rules/?authority=standard-related&method=browser');
+  await settle(page);
+  assert.ok(await page.getByLabel('Evidence behind the rule').isVisible());
+  assert.equal(await page.getByLabel('Can be checked from').inputValue(), 'browser');
+});
+
+test('the whole card opens the rule', async () => {
+  const page = await open('/rules/');
+  await page.locator('.card .fx-pair').first().click({ force: true });
+  await page.waitForURL(/\/rules\/[a-z-]+\/$/);
 });

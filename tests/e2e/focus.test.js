@@ -7,7 +7,7 @@ import { defaultRules, lintHtml } from '@form-data-dev/linter/node';
 import { collectFocusEvidence } from '@form-data-dev/linter/playwright';
 import { browser } from './setup.js';
 
-const rules = (await defaultRules()).filter(({ rule }) => rule.id === 'FD010');
+const rules = (await defaultRules()).filter(({ rule }) => rule.id === 'visible-keyboard-focus');
 async function check(source) {
   const page = await browser.newPage();
   await (source.startsWith('/') ? page.goto(pathToFileURL(source).href) : page.setContent(source));
@@ -17,7 +17,7 @@ async function check(source) {
 }
 
 test('real Tab presses find a field without a focus indicator', async () => {
-  const { results } = await check(join(ROOT, 'rules/invisible-keyboard-focus/tests/bad.html'));
+  const { results } = await check(join(ROOT, 'rules/visible-keyboard-focus/tests/bad.html'));
   assert.ok(results.some((r) => r.status === 'fail' && r.basis === 'evidence' && r.evidence.origin.observer.type === 'browser'));
 });
 

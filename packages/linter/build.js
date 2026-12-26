@@ -16,14 +16,14 @@ export async function bundleRules(root = process.env.RULES_DIR || join(here, '..
   const list = slugs.map((_, i) => `{ rule: r${i}, detector: d${i}, agent: a${i} }`).join(', ');
   await build({
     stdin: {
-      contents: `${imports.join('\n')}\nexport const rules = [${list}].sort((a, b) => a.rule.id.localeCompare(b.rule.id, 'en', { numeric: true }));\n`,
+      contents: `${imports.join('\n')}\nexport const rules = [${list}].sort((a, b) => a.rule.id.localeCompare(b.rule.id, 'en'));\n`,
       resolveDir: root,
     },
     bundle: true, format: 'esm', platform: 'neutral', loader: { '.md': 'text' },
     outfile: join(here, 'dist/rules.js'), logLevel: 'warning',
   });
-  // The bundle holds rule text, so the package carries both licences.
-  for (const f of ['LICENSE', 'LICENSE-CONTENT']) copyFileSync(join(here, '../..', f), join(here, 'dist', f));
+  // Rule data and prompts are MIT, like the code.
+  copyFileSync(join(here, '../../LICENSE'), join(here, 'dist/LICENSE'));
   return slugs.length;
 }
 

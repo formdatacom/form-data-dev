@@ -50,6 +50,9 @@ function fixtureProblems(html) {
   return out;
 }
 
+/** A closed window is freed only on the next turn of the event loop. Without this, a few hundred rules run out of memory. */
+export const release = () => new Promise((resolve) => setImmediate(resolve));
+
 /**
  * Load and validate a directory of rules.
  * @returns {Promise<{entries: object[], problems: {rule: string, file: string, field: string, message: string}[]}>}
@@ -101,14 +104,10 @@ export async function loadCatalog(dir = process.env.RULES_DIR || join(ROOT, 'rul
     };
   });
 
-  const ids = new Map(), slugs = new Map(), facts = new Map();
+  const names = new Map(), ids = new Set(entries.map((e) => e.rule.id)), facts = new Map();
   for (const { rule, slug } of entries) {
-    if (ids.has(rule.id)) report(slug, 'rule.json', '/id', `${rule.id} is already used by ${ids.get(rule.id)}.`);
-    ids.set(rule.id, slug);
-    for (const s of [rule.slug, ...(rule.aliases || [])]) {
-      if (slugs.has(s)) report(slug, 'rule.json', '/slug', `Slug ${s} is already used by ${slugs.get(s)}.`);
-      slugs.set(s, slug);
-    }
+    if (names.has(rule.id)) report(slug, 'rule.json', '/id', `${rule.id} is already used by ${names.get(rule.id)}.`);
+    names.set(rule.id, slug);
     const { fact, values } = rule.check;
     if (!fact) continue;
     const list = Object.keys(values).join();
@@ -118,9 +117,10 @@ export async function loadCatalog(dir = process.env.RULES_DIR || join(ROOT, 'rul
   }
 
   for (const entry of entries) {
+    await release();
     const { rule, detector, slug, guide, agent, visual, cases } = entry;
     const at = (file, field, message) => report(slug, file, field, message);
-    if (rule.slug !== slug) at('rule.json', '/slug', `Must match the folder name ${slug}.`);
+    if (rule.id !== slug) at('rule.json', '/id', `Must match the folder name ${slug}.`);
     if (/\?/.test(rule.title)) at('rule.json', '/title', 'Use an instruction, not a question.');
     if (/[.!]$/.test(rule.title)) at('rule.json', '/title', 'Leave out the final punctuation.');
     rule.categories.forEach((c, i) => c in vocabulary.categories || at('rule.json', `/categories/${i}`, `Unknown category ${c}.`));
@@ -184,8 +184,10 @@ export async function loadCatalog(dir = process.env.RULES_DIR || join(ROOT, 'rul
   }
 
   if (!problems.length)
-    for (const entry of entries)
+    for (const entry of entries) {
+      await release();
       for (const r of runCases(entry)) if (r.problem) report(entry.slug, r.file, r.name, r.problem);
+    }
   return { entries, problems };
 }
 

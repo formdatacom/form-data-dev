@@ -13,7 +13,15 @@
     "Internationalization": "Support different languages, writing directions and local formats.",
     "Reliability & recovery": "Preserve progress and help people recover from interruptions or failed submissions."
   },
-  "formTypes": ["E-commerce", "Registration", "Login", "Contact", "Booking", "Survey", "Lead generation"],
+  "formTypes": [
+    "E-commerce",
+    "Registration",
+    "Login",
+    "Contact",
+    "Booking",
+    "Survey",
+    "Lead generation"
+  ],
   "targets": {
     "Page": "The document.",
     "Element": "Every element in the light DOM.",
@@ -23,11 +31,11 @@
     "Button": "A button element or an input of type button, submit, reset or image."
   },
   "statuses": {
-    "pass": "The observed target satisfies the tested criterion.",
-    "fail": "The necessary evidence confirms the mistake.",
-    "review": "A plausible signal needs interpretation by a person or an agent.",
-    "untested": "Evidence, a capability or an observation is missing.",
-    "na": "A known exclusion applies, or the target is outside the scope of the rule."
+    "fail": "Available evidence indicates a violation.",
+    "pass": "Available evidence indicates compliance.",
+    "na": "The rule does not apply to the target.",
+    "untested": "Capability or evidence is not enough to judge.",
+    "review": "Compatibility status for a plausible but low-confidence signal. It is not a confirmed failure."
   },
   "modes": {
     "static": "Markup alone can confirm the mistake.",
@@ -45,8 +53,33 @@
     "multi-step-flow": "Follow an authorized test flow across more than one step."
   },
   "guidance": {
-    "standard": "A documented requirement in a published standard covers this mistake.",
+    "standard": "A published standard explicitly requires it.",
     "standard-related": "A published standard is relevant, but following this rule does not establish conformance.",
-    "recommendation": "Good practice. No formal standard requires it."
+    "research": "Published research supports it.",
+    "recommendation": "Design guidance or expert judgement. No formal standard requires it."
+  },
+  "confidence": {
+    "high": "Read directly from markup or from supplied evidence.",
+    "medium": "Inferred from clear wording or structure. The finding says what was inferred.",
+    "low": "A weak signal worth a look."
+  },
+  "impact": {
+    "critical": "Can stop people finishing or cause serious harm.",
+    "high": "Likely to cause errors, abandonment or exclusion.",
+    "medium": "Adds friction or confusion.",
+    "low": "A minor quality problem."
+  },
+  "support": {
+    "full": "Can judge the rule when it has the needed access.",
+    "partial": "Judges some cases and leaves the rest untested.",
+    "detection": "Finds targets. Something else has to decide.",
+    "none": "Cannot assess it."
+  },
+  "methods": {
+    "source": "Read HTML, components or code.",
+    "browser": "Inspect the rendered page and interact with it safely.",
+    "agent": "A coding agent with source, a browser and product context.",
+    "behavioural": "Evidence from real visits, collected by monitoring tools.",
+    "manual": "A person confirms it."
   }
 }

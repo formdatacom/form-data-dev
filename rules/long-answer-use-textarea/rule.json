@@ -1,0 +1,74 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "long-answer-use-textarea",
+  "title": "Use a text area for long answers",
+  "summary": "A single line hides the start of a long answer. Give people room to read and edit the whole message.",
+  "priority": 5,
+  "impact": "medium",
+  "weight": 3,
+  "alt": "The single-line field shows only the end of the instructions. The larger field shows both sentences.",
+  "categories": [
+    "Usability",
+    "Web standards"
+  ],
+  "topic": "Text fields",
+  "formTypes": [],
+  "keywords": [
+    "textarea",
+    "feedback",
+    "message",
+    "comments"
+  ],
+  "sources": [
+    {
+      "title": "UX Design World on multiline answers",
+      "url": "https://uxdworld.com/design-tip21-use-appropriate-form-controls-in-your-design/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Good practice for multi-line answers. No formal standard requires it.",
+    "references": []
+  },
+  "related": [
+    "keep-labels-visible",
+    "show-date-format"
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "owner-context"
+    ],
+    "applies": "Single-line text or textarea",
+    "observe": "Find out from the form owner or the prompt how long an answer can be.",
+    "fact": "answer",
+    "values": {
+      "long": {
+        "means": "The form expects a description, message or explanation that can run past one line."
+      },
+      "short": {
+        "means": "The form expects a short value, such as a code, name or subject line.",
+        "outcome": "na"
+      }
+    },
+    "issue": "Long prose is expected but the control accepts one line.",
+    "procedure": "Look for a single-line text control with a prompt that invites a long answer. Exclude short identifiers, subject lines and prompts that ask for a short answer. Confirm the expected length before reporting a failure.",
+    "decision": "Return na when the answer is short. Pass a textarea. Fail a single-line text input when a long answer is confirmed. With no evidence, and only in English or undeclared content: return na when the label asks for a short answer such as a name, subject or code, and fail with medium confidence when it asks for instructions, comments, feedback, a description, a message, notes or details. Anything else is untested.",
+    "fix": "Replace the single-line input with a textarea and keep its name and label."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Judges English labels that ask for a message, comments or instructions."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Same markup check on the rendered page."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Uses product context to tell how long answers get."
+    }
+  }
+}

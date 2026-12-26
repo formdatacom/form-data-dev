@@ -4,15 +4,15 @@ description: Test your own scanner against portable cases, in any language.
 group: Implement
 order: 3
 ---
-[conformance.json](/conformance.json) is a list of {{caseCount}} cases. Each one carries its own HTML. You do not need Node.js, this website or an account.
+[conformance.json](/api/conformance.json) is a list of {{caseCount}} cases. Each one carries its own HTML. You do not need Node.js, this website or an account.
 
 ## Case format
 
 ```json
 {
-  "caseId": "FD009/bad",
-  "id": "FD009",
-  "checkId": "FD009.button",
+  "caseId": "describe-final-button-action/bad",
+  "id": "describe-final-button-action",
+  "checkId": "describe-final-button-action.button",
   "kind": "Button",
   "mode": "context",
   "name": "bad",
@@ -42,7 +42,7 @@ The cases supply the facts. A match shows that your scanner interprets evidence 
 
 ## An independent example
 
-`examples/python/order_button.py` implements FD009 with only the Python standard library. It shares no code with the linter. It matches the cases it supports and lists the ones it skips.
+`examples/python/order_button.py` implements `describe-final-button-action` with only the Python standard library. It shares no code with the linter. It matches the cases it supports and lists the ones it skips.
 
 ```sh
 yarn generate

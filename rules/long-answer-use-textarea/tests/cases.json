@@ -1,0 +1,70 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "input",
+    "facts": {
+      "answer": "long"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "textarea",
+    "facts": {
+      "answer": "long"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "input",
+    "facts": {
+      "answer": "short"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "note": "A subject line is short, so the word message is not a signal.",
+    "file": "tests/subject.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "note": "English prompt words are not a signal on a French page.",
+    "file": "tests/translated.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "also": [
+      {
+        "selector": "#promo",
+        "facts": {
+          "answer": "short"
+        },
+        "expected": "na"
+      }
+    ],
+    "file": "tests/two-forms.html",
+    "selector": "#feedback",
+    "facts": {
+      "answer": "long"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/name-field.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "na",
+    "note": "A name is a short answer. Do not ask about it."
+  }
+]

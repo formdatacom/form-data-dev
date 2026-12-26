@@ -9,7 +9,7 @@ import { renderShare } from './lib/share.js';
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { 'live-script': { type: 'boolean', default: false } } });
 const { entries, outDir } = await generate();
-const slugs = entries.map((e) => e.rule.slug).filter((s) => !positionals.length || positionals.includes(s));
+const slugs = entries.map((e) => e.rule.id).filter((s) => !positionals.length || positionals.includes(s));
 const out = join(ROOT, '.previews');
 mkdirSync(out, { recursive: true });
 const [server, browser] = await Promise.all([serve(join(outDir, 'public')), launch()]);

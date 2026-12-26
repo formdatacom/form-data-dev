@@ -1,9 +1,10 @@
 {
   "name": "form-data.dev",
   "siteUrl": "https://form-data.dev",
-  "repositoryUrl": null,
+  "repositoryUrl": "https://github.com/formdatacom/form-data-dev",
   "defaultBranch": "main",
-  "tagline": "Form design rules you can see, test and fix",
-  "description": "A free visual directory of web form mistakes, with an open specification, a linter and tests for each rule.",
-  "featured": "FD009"
+  "referenceUpdated": "2026-12-26",
+  "tagline": "Build better forms.",
+  "description": "An open standard for web form design, with visual examples, practical fixes and testable rules.",
+  "featured": "describe-final-button-action"
 }

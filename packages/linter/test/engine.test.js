@@ -67,10 +67,10 @@ test('rejects unknown visitors', () => {
 test('the Continue button is untested, failed or out of scope depending on evidence', () => {
   const button = (text) => `<form><button>${text}</button></form>`;
   const effect = (value) => [{ selector: 'button', facts: { effect: value } }];
-  assert.deepEqual(statuses(button('Continue'), 'FD009'), ['untested']);
-  assert.deepEqual(statuses(button('Continue'), 'FD009', effect('order')), ['fail']);
-  assert.deepEqual(statuses(button('Continue'), 'FD009', effect('next-step')), ['na']);
-  assert.deepEqual(statuses(button('Place order'), 'FD009', effect('order')), ['pass']);
+  assert.deepEqual(statuses(button('Continue'), 'describe-final-button-action'), ['untested']);
+  assert.deepEqual(statuses(button('Continue'), 'describe-final-button-action', effect('order')), ['fail']);
+  assert.deepEqual(statuses(button('Continue'), 'describe-final-button-action', effect('next-step')), ['na']);
+  assert.deepEqual(statuses(button('Place order'), 'describe-final-button-action', effect('order')), ['pass']);
 });
 
 test('bundled rules never confirm a failure without evidence, whatever the page claims', () => {
@@ -87,12 +87,12 @@ test('lists areas it cannot inspect', () => {
 test('handles choices without a fieldset, once per question and per form', () => {
   const choices = (name) => `<label><input type="radio" name="${name}"> A</label><label><input type="radio" name="${name}"> B</label>`;
   const html = `<form>${choices('q')}</form><form>${choices('q')}${choices('r')}</form>`;
-  assert.equal(statuses(html, 'FD005').length, 3);
+  assert.equal(statuses(html, 'avoid-preselected-personal-answers').length, 3);
 });
 
 test('reports positions and a lesson link', () => {
-  const [r] = lintHtml('<form>\n  <button>Go</button></form>', { rules: pick('FD009') }).results;
-  assert.deepEqual([r.target.line, r.target.column, r.url], [2, 3, 'https://form-data.dev/rules/unclear-final-button/']);
+  const [r] = lintHtml('<form>\n  <button>Go</button></form>', { rules: pick('describe-final-button-action') }).results;
+  assert.deepEqual([r.target.line, r.target.column, r.url], [2, 3, 'https://form-data.dev/rules/describe-final-button-action/']);
 });
 
 test('coverage counts every status', () => {
@@ -111,7 +111,7 @@ test('never copies values, page text or link targets into a report', () => {
 
 test('evidence templates cover each open question and can be filled in and used', () => {
   const html = '<form><button id="pay">Continue</button></form>';
-  const rules = pick('FD009');
+  const rules = pick('describe-final-button-action');
   const template = evidenceTemplate(lintHtml(html, { rules }));
   assert.equal(template.snapshot, digest(html));
   assert.equal(template.observations.length, 1);

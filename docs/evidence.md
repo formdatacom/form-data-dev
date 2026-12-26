@@ -48,14 +48,19 @@ Each result names the rule, check, target, reason and lesson address. Three fiel
 | Field | Meaning |
 | --- | --- |
 | `status` | The outcome |
-| `basis` | `markup` when the HTML is enough, `evidence` when supplied facts were used, `heuristic` when it is only a hint |
+| `basis` | `markup` when the HTML is enough, `evidence` when supplied facts were used, `inference` when judged from wording or structure, `heuristic` when it is only a hint |
+| `confidence` | `high`, `medium` or `low` |
+| `inferred` | What was inferred, when something was |
+| `severity` | The rule’s default impact |
+| `fix` | The recommended repair, on failures and reviews |
+| `suppressed` | Present when a comment or the config overrode it |
 | `needs` | The missing fact, how to get it and its possible values |
 
 A `heuristic` basis is valid only with `review`. The schema enforces that.
 
 ## Coverage
 
-Report coverage next to results. The reference format counts every status per rule and lists `gaps`: frames, shadow roots, custom elements and custom controls that were not inspected. Avoid a single score. It rewards a scanner for skipping work.
+Report coverage next to results. The reference format counts every status per rule, counts suppressed results separately, and lists `gaps`: frames, shadow roots, custom elements and custom controls that were not inspected. Avoid a single score. It rewards a scanner for skipping work.
 
 ## Privacy
 

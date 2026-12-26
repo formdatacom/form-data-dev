@@ -26,6 +26,7 @@ export function parseHtml(html) {
   };
 }
 
+/** The rule ID is its slug. Outputs keep both names for consumers of either. */
 /** Load every rule folder in a directory. Imports check.js, so only point this at trusted rules. */
 export async function loadRules(dir) {
   const rules = [];
@@ -40,7 +41,7 @@ export async function loadRules(dir) {
       agent: readFileSync(join(path, 'agent.md'), 'utf8'),
     });
   }
-  return rules.sort((a, b) => a.rule.id.localeCompare(b.rule.id, 'en', { numeric: true }));
+  return rules.sort((a, b) => a.rule.id.localeCompare(b.rule.id, 'en'));
 }
 
 /** Rule folders in a checkout, or the bundle shipped with the package. */

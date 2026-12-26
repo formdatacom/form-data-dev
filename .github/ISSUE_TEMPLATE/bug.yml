@@ -1,0 +1,15 @@
+name: Detector or specification bug
+description: The linter or the written decision gives a wrong result.
+labels: [bug]
+body:
+  - type: input
+    id: rule
+    attributes: { label: Rule ID, description: "For example, keep-labels-visible" }
+  - type: textarea
+    id: html
+    attributes: { label: Smallest HTML that shows it, description: Do not include real personal data., render: html }
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes: { label: Result you got and result you expected }
+    validations: { required: true }

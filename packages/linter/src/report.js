@@ -11,27 +11,36 @@ export function formatText(reports) {
       if (!list.length) return;
       lines.push(`  ${title}`);
       for (const r of list)
-        lines.push(`    ${mark} ${r.ruleId}  ${where(r)}  ${r.reason.message}`, `      ${r.target.locator ?? ''}`, `      ${r.url}`);
+        lines.push(
+          `    ${mark} ${r.ruleId}  ${where(r)}  ${r.reason.message}${r.level === 'warn' ? '  (warning)' : ''}`,
+          `      ${r.target.locator ?? ''}`,
+          ...(r.inferred ? [`      Inferred, ${r.confidence} confidence: ${r.inferred}`] : []),
+          ...(r.fix ? [`      Fix: ${r.fix}`] : []),
+          `      ${r.url}`,
+        );
       lines.push('');
     };
-    show('fail', '✕', 'Confirmed failures');
+    show('fail', '✕', 'Failures');
     show('review', '?', 'Suggestions to review');
 
     const open = report.coverage.rules.filter((c) => c.untested);
     if (open.length) {
       lines.push('  Not tested: evidence is missing');
       for (const c of open) {
-        const r = report.results.find((x) => x.ruleId === c.ruleId && x.status === 'untested');
+        const r = report.results.find((x) => x.ruleId === c.ruleId && x.status === 'untested' && !x.suppressed);
         lines.push(`    · ${c.ruleId}  ${plural(c.untested, 'target')}  ${r.needs ? `needs ${r.needs.fact}. ${r.needs.observe}` : r.reason.message}`);
       }
       lines.push('');
     }
     const accepted = report.results.filter((r) => r.suppressed);
-    for (const r of accepted) lines.push(`  Accepted: ${r.ruleId} until ${r.suppressed.expires}. ${r.suppressed.reason}`);
+    for (const r of accepted) {
+      const { source, expires, reason } = r.suppressed;
+      lines.push(`  Suppressed by ${source}: ${r.ruleId} at ${where(r)}${expires ? ` until ${expires}` : ''}.${reason ? ` ${reason}` : ''}`);
+    }
     for (const g of report.coverage.gaps) lines.push(`  Not inspected: ${g.reason} at ${g.locator}`);
     for (const d of report.diagnostics) lines.push(`  ${d.level === 'error' ? 'Error' : 'Warning'}: ${d.message}`);
     const t = report.coverage.totals;
-    lines.push(`  ${t.fail} failed, ${t.review} to review, ${t.pass} passed, ${t.untested} not tested, ${t.na} not applicable`, '');
+    lines.push(`  ${t.fail} failed, ${t.review} to review, ${t.pass} passed, ${t.untested} not tested, ${t.na} not applicable, ${t.suppressed} suppressed`, '');
   }
   return lines.join('\n');
 }
@@ -47,7 +56,7 @@ export function formatGithub(reports) {
       if (r.suppressed || !['fail', 'review'].includes(r.status)) continue;
       const at = r.target.line ? `,line=${r.target.line},col=${r.target.column}` : '';
       lines.push(
-        `::${r.status === 'fail' ? 'error' : 'notice'} file=${property(report.input ?? '')}${at},title=${property(r.ruleId)}::${escape(`${r.reason.message} ${r.url}`)}`,
+        `::${r.status !== 'fail' ? 'notice' : r.level === 'warn' ? 'warning' : 'error'} file=${property(report.input ?? '')}${at},title=${property(r.ruleId)}::${escape(`${r.reason.message} ${r.url}`)}`,
       );
     }
   return lines.join('\n');

@@ -1,4 +1,4 @@
-"""An independent FD009 check. Python standard library only, no shared code.
+"""An independent describe-final-button-action check. Python standard library only, no shared code.
 
 Supports documents with one native <button>. Other cases are reported as skipped.
 Usage: python3 order_button.py [path to conformance.json]
@@ -50,10 +50,10 @@ def evaluate(html, facts):
 
 
 def main():
-    default = Path(__file__).parents[2] / "generated/public/conformance.json"
+    default = Path(__file__).parents[2] / "generated/public/api/conformance.json"
     pack = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else default).read_text("utf-8"))
-    cases = [case for case in pack if case["id"] == "FD009"]
-    assert cases, "The pack has no FD009 cases."
+    cases = [case for case in pack if case["id"] == "describe-final-button-action"]
+    assert cases, "The pack has no describe-final-button-action cases."
     matched, skipped, wrong = [], [], []
     for case in cases:
         if case["selector"] != "button" or case.get("also"):

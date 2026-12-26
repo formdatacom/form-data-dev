@@ -27,7 +27,7 @@ export function visitButton(button, { fact, caption }) {
 | `visitField` | An input, textarea or select |
 | `visitButton` | A button or button-like input |
 
-The document is walked once, in order. For one element, `visitElement` runs first, then the specialized visitor. Several rules on the same target run in ID order. A rule must export the visitor for its `check.target`. If it exports more than one, each produces its own result, such as `FD001.field` and `FD001.group`.
+The document is walked once, in order. For one element, `visitElement` runs first, then the specialized visitor. Several rules on the same target run in ID order. A rule must export the visitor for its `check.target`. If it exports more than one, each produces its own result, such as `keep-labels-visible.field` and `keep-labels-visible.group`.
 
 ## Context
 
@@ -50,7 +50,8 @@ These read markup. They do not compute visibility or a full accessible name.
 ## Rules the engine enforces
 
 - Return `pass`, `fail`, `review`, `untested` or `na`. Anything else counts as an error.
-- Outside `static` mode, a detector cannot return `fail` without evidence.
+- Outside `static` mode, a detector can return `fail` without evidence only as `{ status: 'fail', confidence, inferred }`.
+- Any judgement may be returned that way, to say what was inferred.
 - An exception turns that target into `untested` and adds a diagnostic. Other rules carry on.
 - `not-applicable` evidence becomes `na` before the detector runs.
 

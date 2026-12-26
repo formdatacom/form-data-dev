@@ -1,5 +1,5 @@
-name: Propose a rule
-description: Suggest one mistake the project should cover.
+name: Suggest a rule
+description: Suggest one mistake the project should cover. No code needed.
 labels: [new rule]
 body:
   - type: input
@@ -9,6 +9,10 @@ body:
   - type: textarea
     id: mistake
     attributes: { label: What goes wrong for people? }
+    validations: { required: true }
+  - type: textarea
+    id: better
+    attributes: { label: What works better?, description: Add a small HTML or described example. Use fictional data. }
     validations: { required: true }
   - type: textarea
     id: exception

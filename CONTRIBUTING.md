@@ -19,7 +19,7 @@ yarn install
 yarn new-rule label-without-field --title "Connect every label to its field"
 ```
 
-The command picks the next ID and creates every file with prompts inside. Validation fails until you replace them all.
+The slug is the rule's permanent ID, so choose a descriptive one. The command creates every file with prompts inside. Validation fails until you replace them all.
 
 | File | What you write |
 | --- | --- |
@@ -33,6 +33,14 @@ The command picks the next ID and creates every file with prompts inside. Valida
 ## Write the title and summary
 
 Use a direct instruction, such as “Keep field labels visible”. Then use one or two short sentences: the problem, then the change. Avoid questions, slogans and unsupported numbers.
+
+## Classify the rule
+
+- `guidance.type`: `standard`, `standard-related`, `research` or `recommendation`. Label what the sources really support.
+- `impact` and `weight`: what happens when the rule is broken. This is separate from how strong the evidence is.
+- `priority`: lower numbers appear first in directories.
+- `verification`: what source, browser and agent methods can establish, as `full`, `partial`, `detection` or `none`.
+- `check.fix`: the repair in a sentence or two.
 
 ## Draw the comparison
 
@@ -48,6 +56,8 @@ Choose a `mode`.
 - `context`: the HTML plus one fact about the form.
 - `observation`: someone has to look at the rendered form.
 - `manual`: no detector. Leave out `check.js`.
+
+A detector may judge from clear wording or structure. It then returns `{ status, confidence, inferred }` and says what it inferred. Add cases for wording that must not trigger.
 
 Say what each evidence value means. Add an `outcome` when the value alone decides. Write `decision` so that someone can implement it without reading your code.
 
@@ -71,21 +81,27 @@ Say why the advice holds, what could cause a false positive and which languages 
 
 The pull request is the review. Once it is merged, the rule counts as reviewed and goes live. There is no status to set, version to raise or changelog to write.
 
-By contributing, you agree to publish your work under the project's [licences](/docs/licence/): MIT for code and test cases, CC BY 4.0 for writing and visuals. Only submit work you have the right to share.
+By contributing, you agree to publish your work under the project's [licences](/docs/licence/): MIT for rules, checks, tests, prompts, docs and code; CC BY 4.0 for original artwork and editorial that is not part of the specification. Only submit work you have the right to share.
 
 Workflows for pull requests run without secrets. Maintainers read `check.js` as code before running it.
 
+## Three ways to contribute
+
+| Path | How |
+| --- | --- |
+| Suggest a rule | Open an issue with the mistake, a better alternative, why, and exceptions. No code needed. |
+| Contribute a rule | Open a pull request with a complete rule folder. The [contributor skill](/agents/form-rule-contributor/SKILL.md) walks a coding agent through it. |
+| List a scanner | [Add a listing](/docs/list-a-scanner/) for your independent tool. |
+
 ## Correct a mistake
 
-Open a correction or a pull request with the rule ID, what is wrong and a source. If a decision was wrong, add a test case that would have caught it.
+Open a correction or a pull request with the rule ID, what is wrong and a source. If a decision was wrong, add a test case that would have caught it. [How the project is run](/docs/governance/) covers review and disagreements.
 
 ## Rename or retire a rule
 
-To rename a rule, change the slug and the folder name, then add the old slug to `aliases`. The site redirects it. The ID stays.
+The ID does not change when a title changes. If an ID truly must change, rename the folder and `id` together, and expect links and settings that use the old ID to stop working. A materially different rule needs a new ID.
 
 To retire one, keep the folder and set `status` to `deprecated`. Name successors in `replacedBy`. The page stays online with a notice, and the linter stops checking it.
-
-If two pull requests use the same new ID, the first to merge keeps it. Validation blocks duplicates.
 
 ## Propose a category
 

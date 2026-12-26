@@ -1,0 +1,71 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "input",
+    "facts": {
+      "constraint": "safe-known"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "input",
+    "facts": {
+      "constraint": "safe-known"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "input",
+    "facts": {
+      "constraint": "sensitive"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "note": "The English phrase list says nothing about German copy.",
+    "file": "tests/translated.html",
+    "selector": "input",
+    "facts": {
+      "constraint": "safe-known"
+    },
+    "expected": "untested"
+  },
+  {
+    "note": "The hint may already supply the correction.",
+    "file": "tests/hint-and-error.html",
+    "selector": "input",
+    "facts": {
+      "constraint": "safe-known"
+    },
+    "expected": "review"
+  },
+  {
+    "file": "tests/number-range.html",
+    "selector": "input",
+    "facts": {
+      "constraint": "safe-known"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/valid-field.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/no-limit.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "review",
+    "note": "Without a declared limit, the safe correction is unknown."
+  }
+]

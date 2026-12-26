@@ -34,20 +34,20 @@ function layout({ rule, guide, visual }, format, project) {
   const extra =
     format === 'og' ? '' :
     `<footer>${format === 'pinterest' ? `<p><b>How to fix it</b>${esc(plain(g['How to fix it']))}</p>` : ''}<p><b>Quick test</b>${esc(plain(g['Quick test']))}</p></footer>`;
-  return `<div class="sh sh-${format}${format === 'og' ? '' : ' sh-tall'}" style="width:${width}px;height:${height}px"><header><div class="sh-top"><span class="sh-brand">${glyphSvg('better')}${esc(project.name)}</span><span>${esc(rule.id)}</span></div><h1>${esc(rule.title)}</h1><p>${esc(rule.summary)}</p></header><div class="fx-pair">${comparison(visual)}</div>${extra}</div>`;
+  return `<div class="sh sh-${format}${format === 'og' ? '' : ' sh-tall'}" style="width:${width}px;height:${height}px"><header><div class="sh-top"><span class="sh-brand">${glyphSvg('better')}${esc(project.name)}</span></div><h1>${esc(rule.title)}</h1><p>${esc(rule.summary)}</p></header><div class="fx-pair">${comparison(visual)}</div>${extra}</div>`;
 }
 
 /** Everything needed to share one rule: templates, a content hash, caption and image URLs. */
-export function buildShare(entry, project, canonical = `${project.siteUrl}/rules/${entry.rule.slug}/`) {
+export function buildShare(entry, project, canonical = `${project.siteUrl}/rules/${entry.rule.id}/`) {
   const { rule } = entry;
   const templates = Object.fromEntries(Object.keys(FORMATS).map((f) => [f, layout(entry, f, project)]));
   const revision = createHash('sha256').update(JSON.stringify([templates, css, FONT])).digest('hex').slice(0, 12);
-  const page = `${project.siteUrl}/share/${rule.slug}/?v=${revision}`;
+  const page = `${project.siteUrl}/share/${rule.id}/?v=${revision}`;
   const { base, account, key } = project.snap;
   const image = (format) => {
     if (!account || !key) return null;
     const { width, height } = FORMATS[format];
-    const url = new URL(`${base}/img/${encodeURIComponent(account)}/${encodeURIComponent(key)}/${rule.slug}-${format}.png`);
+    const url = new URL(`${base}/img/${encodeURIComponent(account)}/${encodeURIComponent(key)}/${rule.id}-${format}.png`);
     url.search = new URLSearchParams({ url: page, templateId: format, width, height });
     return url.href;
   };

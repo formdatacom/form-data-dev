@@ -1,4 +1,5 @@
 export type Status = 'pass' | 'fail' | 'review' | 'untested' | 'na';
+export type Confidence = 'high' | 'medium' | 'low';
 export type Kind = 'Page' | 'Element' | 'Form' | 'Group' | 'Field' | 'Button';
 export type Capability =
   | 'markup' | 'owner-context' | 'source-code' | 'rendered-state'
@@ -24,7 +25,8 @@ export interface VisitorContext {
   choices(node: Element): HTMLInputElement[];
   radios(node: Element): HTMLInputElement[];
 }
-export type Visitor<T = Element> = (node: T, context: VisitorContext) => Status;
+export interface Judgement { status: Status; confidence?: Confidence; inferred?: string }
+export type Visitor<T = Element> = (node: T, context: VisitorContext) => Status | Judgement;
 export interface Detector {
   visitPage?: Visitor<Document>;
   visitElement?: Visitor;
@@ -48,15 +50,20 @@ export interface Result {
   ruleId: string;
   checkId: string;
   status: Status;
-  /** markup: certain from HTML. evidence: decided with supplied facts. heuristic: a hint, only ever a review. */
-  basis: 'markup' | 'evidence' | 'heuristic';
+  /** markup: certain from HTML. evidence: decided with supplied facts. inference: judged from wording or structure. heuristic: a hint, only ever a review. */
+  basis: 'markup' | 'evidence' | 'inference' | 'heuristic';
+  confidence: Confidence;
+  inferred?: string;
+  severity?: 'critical' | 'high' | 'medium' | 'low';
+  level?: 'warn';
+  fix?: string;
   target: { kind: Kind; index: number; locator: string | null; line?: number; column?: number };
   reason: { code: string; message: string };
   evidence: { fact: string; value: string; origin: object } | null;
   capabilities: Capability[];
   url: string;
   needs?: { fact: string; observe: string; values: Record<string, string> };
-  suppressed?: { reason: string; expires: string };
+  suppressed?: { source: 'comment' | 'config'; reason?: string; expires?: string };
 }
 export interface Report {
   input?: string;
@@ -65,8 +72,9 @@ export interface Report {
   snapshot: string | null;
   results: Result[];
   coverage: {
-    totals: Record<Status, number>;
-    rules: ({ ruleId: string; targets: number } & Record<Status, number>)[];
+    totals: Record<Status | 'suppressed', number>;
+    rules: ({ ruleId: string; targets: number } & Record<Status | 'suppressed', number>)[];
+    disabled?: string[];
     gaps: { reason: string; index: number; locator: string | null }[];
   };
   diagnostics: { level: 'error' | 'warning'; code: string; message: string; ruleId?: string; locator?: string | null }[];
@@ -80,7 +88,8 @@ export function scan(options: {
   allowUnbound?: boolean;
 }): Report;
 export function evidenceTemplate(report: Report): EvidenceEnvelope;
-export function applySuppressions(report: Report, document: Document, suppressions?: object[], today?: string): Report;
+export function applySuppressions(report: Report, document: Document, suppressions?: object[], today?: string, names?: Map<string, string>): Report;
+export function rulePolicy(setting: string[] | Record<string, 'error' | 'warn' | 'off'> | undefined, rules: RuleEntry[]): { enabled: RuleEntry[]; disabled: string[]; warnings: Set<string> };
 export function blocking(report: Report, failOn?: Status[]): Result[];
 export function formatText(reports: Report[]): string;
 export function formatJson(reports: Report[]): string;

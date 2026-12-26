@@ -13,7 +13,9 @@ export const SCOPE = 'fx0';
 
 export function visualProblems(html) {
   const problems = [];
-  const { document } = new JSDOM(html).window;
+  // Each window is closed, or a few hundred rules exhaust the memory of a build.
+  const { window } = new JSDOM(html);
+  const { document } = window;
   if (/<!--/.test(html)) problems.push('Remove comments.');
   for (const n of document.querySelectorAll('head *, body *')) {
     if (!TAGS.has(n.localName)) problems.push(`<${n.localName}> is not allowed in a visual.`);
@@ -23,11 +25,13 @@ export function visualProblems(html) {
     if (n.localName === 'input' && !TYPES.test(n.type)) problems.push(`Input type ${n.type} is not allowed in a visual.`);
   }
   if (!document.querySelector('input,textarea,select,button')) problems.push('The visual shows no form control.');
+  window.close();
   return problems;
 }
 
 export function renderVisual(html, variant) {
-  const { document } = new JSDOM(html).window;
+  const { window } = new JSDOM(html);
+  const { document } = window;
   const prefix = `${SCOPE}-${variant}-`;
   for (const n of document.body.querySelectorAll('*')) {
     for (const key of ['id', 'name', 'for'])
@@ -53,5 +57,7 @@ export function renderVisual(html, variant) {
     box.append(...n.childNodes);
     n.replaceWith(box);
   }
-  return `<div class="fx" inert>${document.body.innerHTML.trim()}</div>`;
+  const out = `<div class="fx" inert>${document.body.innerHTML.trim()}</div>`;
+  window.close();
+  return out;
 }

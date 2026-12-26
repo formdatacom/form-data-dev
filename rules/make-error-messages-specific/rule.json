@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "make-error-messages-specific",
+  "title": "Make error messages specific",
+  "summary": "Tell people what went wrong and how to fix it. If a code is too short, say how many characters it needs.",
+  "priority": 2,
+  "impact": "high",
+  "weight": 5,
+  "alt": "The second message explains that the five-character booking code needs six characters.",
+  "categories": [
+    "Validation",
+    "Content & clarity"
+  ],
+  "topic": "Errors",
+  "formTypes": [],
+  "keywords": [
+    "invalid",
+    "validation",
+    "copy"
+  ],
+  "sources": [
+    {
+      "title": "W3C on error notifications",
+      "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "WCAG requires a suggested correction when one is known, unless it would put security or the purpose of the content at risk.",
+    "references": [
+      {
+        "name": "WCAG 2.2, 3.3.3 Error Suggestion (Level AA)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html"
+      }
+    ]
+  },
+  "related": [
+    "explain-errors-in-words",
+    "show-date-format"
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "source-code",
+      "error-state"
+    ],
+    "applies": "Invalid field with linked feedback",
+    "observe": "Read the validation code to see whether a precise correction is known and safe to show.",
+    "fact": "constraint",
+    "values": {
+      "safe-known": {
+        "means": "The form knows exactly what is wrong, and saying so reveals nothing sensitive."
+      },
+      "sensitive": {
+        "means": "A more specific message could reveal private or security information, such as whether an account exists.",
+        "outcome": "na"
+      }
+    },
+    "issue": "Linked feedback matches a generic error phrase despite a known safe correction.",
+    "procedure": "Compare the message with the constraint that failed. Report a generic message only when a more precise and safe one is possible. Never submit a live form to provoke an error.",
+    "decision": "Return na for fields not marked aria-invalid and for sensitive errors. Compare each linked message, ignoring case and a final full stop or exclamation mark. If the only message is Invalid, Invalid code, Invalid value or Error, fail when a safe correction is known. With no evidence, fail it with medium confidence when the field declares minlength, maxlength, min or max, and otherwise review. If a generic message sits beside other linked text, review. With a known safe correction, pass a message of three or more words that contains a declared limit. Anything else is untested. The phrase check runs only on English or undeclared content.",
+    "fix": "Say what is wrong and how to fix it, for example “Enter the 6 characters from your booking email”."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Recognizes a few generic English messages on fields marked invalid."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Needs the form in an error state."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Reads validation code and reproduces the error safely."
+    }
+  }
+}

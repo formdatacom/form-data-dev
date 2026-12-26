@@ -1,6 +1,6 @@
 # form-data.dev
 
-An open specification, a reference linter and a visual directory of rules for better web forms.
+**[form-data.dev](https://form-data.dev)** is an open standard for web form design, and a shared language for evaluating form quality: a visual directory of form mistakes, with rules that people, linters and coding agents can use.
 
 Each rule is one folder. It holds the lesson, the comparison, the contract, the test cases, the detector and the instructions for coding agents. The website, catalog, linter, conformance tests and share images are all generated from those folders.
 
@@ -23,7 +23,7 @@ yarn dev
 | `yarn test:e2e` | Tests the build in a real browser. Needs Chrome, or set `CHROME_PATH`. |
 | `yarn test:python` | Runs the independent Python example against the test cases |
 | `yarn prove:one-folder` | Adds a sample rule, checks every output and removes it again |
-| `yarn lint:form page.html` | Lints a local file |
+| `yarn fddlint page.html` | Lints a local file with FDD Lint |
 | `yarn preview:share [slug]` | Writes share images to `.previews/` |
 | `yarn new-rule <slug>` | Creates a rule folder |
 
@@ -43,6 +43,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for the details. Coding agents should st
 | Path | Contents |
 | --- | --- |
 | `rules/` | The rules. This is the source for everything else. |
+| `tools/` | Listed third-party scanners |
 | `spec/` | JSON Schemas and the shared vocabulary |
 | `docs/` | Documentation shown on the site, and the agent skill |
 | `packages/linter/` | Evaluator, evidence handling, CLI and browser adapter |
@@ -80,6 +81,12 @@ Images are cached by address. Each address includes a hash of the text, example,
 
 This is a living specification. There are no versions or releases. Review happens in the pull request, and whatever is on the main branch is the current text.
 
+## Contribute
+
+- **Suggest a rule:** open an issue. No code needed.
+- **Contribute a rule:** open a pull request with a complete rule folder. [CONTRIBUTING.md](CONTRIBUTING.md) and the [contributor skill](docs/contributor-skill/SKILL.md) show how.
+- **List a scanner:** commercial and open-source tools are both welcome. See [docs/list-a-scanner.md](docs/list-a-scanner.md).
+
 ## Licence
 
-Code is under the [MIT licence](LICENSE). Rules, docs and other content are under [CC BY 4.0](LICENSE-CONTENT). [docs/licence.md](docs/licence.md) lists what each one covers and how to give credit. The project's name and logo are not licensed.
+The specification and implementations are [MIT](LICENSE). Original artwork and editorial that is not part of the specification is [CC BY 4.0](LICENSE-CONTENT). The project's name and logo are reserved. [docs/licence.md](docs/licence.md) has the full table.

@@ -3,9 +3,9 @@
 Checks local HTML against the form-data.dev rules. It separates evidence from judgement, so it reports what it could not test instead of guessing.
 
 ```sh
-form-data-lint page.html
-form-data-lint evidence page.html > evidence.json
-form-data-lint page.html --evidence evidence.json
+fddlint page.html
+fddlint evidence page.html > evidence.json
+fddlint page.html --evidence evidence.json
 ```
 
 | Import | Use |
