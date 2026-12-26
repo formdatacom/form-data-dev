@@ -1,6 +1,6 @@
 <script setup>
-import { applyComments, scan } from 'fddlint';
-import { rules as detectors } from 'fddlint/rules';
+import { applyComments, scan } from '@formdata/fddlint';
+import { rules as detectors } from '@formdata/fddlint/rules';
 import { loadRules, STATUS, usePage } from '~/utils/data.js';
 usePage({ title: 'Linter playground', description: 'Try the reference detectors on a piece of form HTML. It runs in your browser and nothing is sent anywhere.', path: '/playground/' });
 const list = await loadRules();
