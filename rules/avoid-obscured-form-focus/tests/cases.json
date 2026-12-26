@@ -1,0 +1,40 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "#target",
+    "facts": {
+      "avoidObscuredFormFocusEvidence": "confirmed-violation"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "#target",
+    "facts": {
+      "avoidObscuredFormFocusEvidence": "confirmed-satisfied"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "#target",
+    "facts": {
+      "avoidObscuredFormFocusEvidence": "excluded"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/uncertain.html",
+    "selector": "#target",
+    "facts": {
+      "avoidObscuredFormFocusEvidence": "insufficient"
+    },
+    "expected": "untested"
+  },
+  {
+    "file": "tests/missing.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

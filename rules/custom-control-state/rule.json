@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "custom-control-state",
+  "title": "Expose custom control state and value",
+  "summary": "A custom control can change on screen without exposing its new state. Keep accessibility state synchronized with actual behavior.",
+  "alt": "Avoid: After a verified state or value change, the custom widget exposes a different, missing or stale state/value to accessibility APIs. Better: The actual state and value are accurately exposed before and after the tested change, and changes are available to assistive technology.",
+  "priority": 97,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Custom widgets",
+  "formTypes": [],
+  "keywords": [
+    "custom widgets",
+    "custom control state"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "W3C WCAG 2.2: Custom widgets",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The WCAG criterion applies only within its stated scope and exceptions.",
+    "references": [
+      {
+        "name": "W3C WCAG 2.2: Custom widgets",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A native control with accurate automatically exposed state and value needs no redundant ARIA state."
+  ],
+  "check": {
+    "target": "Element",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Custom form controls that expose an interactive state or value.",
+    "observe": "Activate the local custom control by keyboard and pointer. Compare its actual value with its accessibility semantics before and after the change, including notification of changes.",
+    "fact": "customControlStateEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "After a verified state or value change, the custom widget exposes a different, missing or stale state/value to accessibility APIs.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The actual state and value are accurately exposed before and after the tested change, and changes are available to assistive technology.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A native control with accurate automatically exposed state and value needs no redundant ARIA state.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "After a verified state or value change, the custom widget exposes a different, missing or stale state/value to accessibility APIs.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return untested only for a non-input element with switch, checkbox, radio or slider role; otherwise return na (no identified candidate, not proof of compliance). No violation or pass is inferred from this markup signal."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Review relevant source and scope; markup alone does not prove the observed outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Activate the local custom control by keyboard and pointer. Compare its actual value with its accessibility semantics before and after the change, including notification of changes."
+    }
+  }
+}

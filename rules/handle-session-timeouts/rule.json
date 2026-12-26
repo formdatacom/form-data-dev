@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "handle-session-timeouts",
+  "title": "Allow adjustment of applicable form time limits",
+  "summary": "An unexpected time limit can stop completion. Provide an applicable timing adjustment or satisfy a documented exception.",
+  "alt": "Avoid: A covered author-imposed time limit has no documented WCAG 2.2.1 alternative or exception, and the local test confirms users cannot use an applicable adjustment. Better: The covered time limit meets a documented applicable WCAG 2.2.1 alternative, including its conditions.",
+  "priority": 126,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Reliability & recovery"
+  ],
+  "topic": "Time limits",
+  "formTypes": [],
+  "keywords": [
+    "time limits",
+    "handle session timeouts"
+  ],
+  "related": [
+    "warn-before-losing-unsaved-progress"
+  ],
+  "sources": [
+    {
+      "title": "W3C WCAG 2.2: Time limits",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The WCAG criterion applies only within its stated scope and exceptions.",
+    "references": [
+      {
+        "name": "W3C WCAG 2.2: Time limits",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Real-time or essential timing and time limits longer than 20 hours can qualify for the criterion’s exceptions."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "browser-interaction",
+      "owner-context"
+    ],
+    "applies": "Author-imposed form time limits within the scope of WCAG 2.2.1.",
+    "observe": "Identify the actual time limit and applicable exception or alternative. In a local fixture, simulate expiry and verify the relevant turn-off, adjustment or extension behavior against the criterion.",
+    "fact": "handleSessionTimeoutsEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "A covered author-imposed time limit has no documented WCAG 2.2.1 alternative or exception, and the local test confirms users cannot use an applicable adjustment.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The covered time limit meets a documented applicable WCAG 2.2.1 alternative, including its conditions.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Real-time or essential timing and time limits longer than 20 hours can qualify for the criterion’s exceptions.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "A covered author-imposed time limit has no documented WCAG 2.2.1 alternative or exception, and the local test confirms users cannot use an applicable adjustment.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "none",
+      "note": "A source snapshot cannot establish the rendered or task-dependent result."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Identify the actual time limit and applicable exception or alternative. In a local fixture, simulate expiry and verify the relevant turn-off, adjustment or extension behavior against the criterion."
+    }
+  }
+}

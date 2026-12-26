@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "prevent-silent-truncation",
+  "title": "Avoid silently truncating entered text",
+  "summary": "A field can cut off a pasted message without warning. Make the limit clear and prevent unnoticed data loss.",
+  "alt": "Avoid: The synthetic over-limit paste or edit loses intended text without a clear indication before the user submits. Better: The full answer is retained or a visible indication and correction path make the lost or excessive text clear before submission.",
+  "priority": 103,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Validation"
+  ],
+  "topic": "Input limits",
+  "formTypes": [],
+  "keywords": [
+    "input limits",
+    "prevent silent truncation"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: Input limits",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fe-maxlength"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Fixed-length codes with an obvious expected length or a valid complete value that fits the limit do not need extra truncation feedback."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "browser-interaction",
+      "owner-context"
+    ],
+    "applies": "Free-text entry with a meaningful length limit where a paste or typing can lose intended content.",
+    "observe": "Paste a known local synthetic message exceeding the limit. Compare the original, retained and submitted value and verify that any loss is made apparent before submission.",
+    "fact": "preventSilentTruncationEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "The synthetic over-limit paste or edit loses intended text without a clear indication before the user submits.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The full answer is retained or a visible indication and correction path make the lost or excessive text clear before submission.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Fixed-length codes with an obvious expected length or a valid complete value that fits the limit do not need extra truncation feedback.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "The synthetic over-limit paste or edit loses intended text without a clear indication before the user submits.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return untested only for a textarea with explicit maxlength and no aria-describedby attribute; otherwise return na (no identified candidate, not proof of compliance). No violation or pass is inferred from this markup signal."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Review relevant source and scope; markup alone does not prove the observed outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Paste a known local synthetic message exceeding the limit. Compare the original, retained and submitted value and verify that any loss is made apparent before submission."
+    }
+  }
+}

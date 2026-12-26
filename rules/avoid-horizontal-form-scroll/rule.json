@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-horizontal-form-scroll",
+  "title": "Keep forms usable on narrow screens",
+  "summary": "A wide form can hide fields offscreen and require two-dimensional scrolling. Reflow content at narrow widths without losing functionality.",
+  "alt": "Avoid: At the criterion’s applicable narrow viewport, ordinary form controls or content are lost or require two-dimensional scrolling, with no essential-layout exception. Better: All tested ordinary form content and functionality remain usable at the applicable reflow viewport without requiring two-dimensional scrolling.",
+  "priority": 106,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Layout & visual design"
+  ],
+  "topic": "Responsive layout",
+  "formTypes": [],
+  "keywords": [
+    "responsive layout",
+    "avoid horizontal form scroll"
+  ],
+  "related": [
+    "avoid-clipped-form-text"
+  ],
+  "sources": [
+    {
+      "title": "W3C WCAG 2.2: Responsive layout",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The WCAG criterion applies only within its stated scope and exceptions.",
+    "references": [
+      {
+        "name": "W3C WCAG 2.2: Responsive layout",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Components that genuinely require a two-dimensional layout for usage or meaning, such as certain maps or tables, may be exempt within that component."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Ordinary form content subject to the horizontal-writing reflow requirement.",
+    "observe": "Open the local form at a viewport equivalent to 320 CSS pixels wide for horizontal writing, or the criterion’s applicable height for vertical writing. Check for content loss and required scrolling in both directions.",
+    "fact": "avoidHorizontalFormScrollEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "At the criterion’s applicable narrow viewport, ordinary form controls or content are lost or require two-dimensional scrolling, with no essential-layout exception.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "All tested ordinary form content and functionality remain usable at the applicable reflow viewport without requiring two-dimensional scrolling.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Components that genuinely require a two-dimensional layout for usage or meaning, such as certain maps or tables, may be exempt within that component.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "At the criterion’s applicable narrow viewport, ordinary form controls or content are lost or require two-dimensional scrolling, with no essential-layout exception.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "none",
+      "note": "A source snapshot cannot establish the rendered or task-dependent result."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Open the local form at a viewport equivalent to 320 CSS pixels wide for horizontal writing, or the criterion’s applicable height for vertical writing. Check for content loss and required scrolling in both directions."
+    }
+  }
+}

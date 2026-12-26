@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "editable-suggested-values",
+  "title": "Let people correct suggested values",
+  "summary": "A wrong suggested answer can block completion if it is locked. Allow a valid correction.",
+  "alt": "Avoid: A known incorrect suggested value is locked or overwritten, and no valid correction path exists. Better: The local test permits a documented valid correction and retains the corrected value in the recorded answer.",
+  "priority": 101,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Autofill",
+  "formTypes": [],
+  "keywords": [
+    "autofill",
+    "editable suggested values"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Autofill",
+      "url": "https://design-system.service.gov.uk/patterns/addresses/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "A verified immutable identity value may use a separate appropriate correction process instead of direct editing."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "browser-interaction",
+      "owner-context"
+    ],
+    "applies": "Address or other inputs populated from an editable suggestion or lookup.",
+    "observe": "Stub a plausible incorrect suggestion in a local fixture. Enter a documented valid correction and verify that the resulting payload keeps it.",
+    "fact": "editableSuggestedValuesEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "A known incorrect suggested value is locked or overwritten, and no valid correction path exists.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The local test permits a documented valid correction and retains the corrected value in the recorded answer.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A verified immutable identity value may use a separate appropriate correction process instead of direct editing.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "A known incorrect suggested value is locked or overwritten, and no valid correction path exists.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "none",
+      "note": "A source snapshot cannot establish the rendered or task-dependent result."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Stub a plausible incorrect suggestion in a local fixture. Enter a documented valid correction and verify that the resulting payload keeps it."
+    }
+  }
+}

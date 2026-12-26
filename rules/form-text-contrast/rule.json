@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "form-text-contrast",
+  "title": "Make form labels and hints readable",
+  "summary": "Low-contrast text can hide instructions and answers. Meet the applicable WCAG contrast minimum.",
+  "alt": "Avoid: Measured required rendered text is below 4.5:1 for ordinary text or 3:1 for qualifying large text, and no exemption applies. Better: The measured applicable text meets its required contrast threshold.",
+  "priority": 94,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Contrast",
+  "formTypes": [],
+  "keywords": [
+    "contrast",
+    "form text contrast"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "W3C WCAG 2.2: Contrast",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The static comparison illustrates audit outcomes; actual CSS colors are measured in the browser fixture.",
+    "references": [
+      {
+        "name": "W3C WCAG 2.2: Contrast",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Incidental text in inactive components, decorative text and logotypes are exempt under the criterion."
+  ],
+  "check": {
+    "target": "Element",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Visible text necessary for form completion, including field values, labels and essential feedback.",
+    "observe": "Measure rendered text and its actual background, including overlays and transparency. Determine whether the text qualifies as large or exempt before applying the appropriate ratio.",
+    "fact": "formTextContrastEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "Measured required rendered text is below 4.5:1 for ordinary text or 3:1 for qualifying large text, and no exemption applies.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The measured applicable text meets its required contrast threshold.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Incidental text in inactive components, decorative text and logotypes are exempt under the criterion.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "Measured required rendered text is below 4.5:1 for ordinary text or 3:1 for qualifying large text, and no exemption applies.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "none",
+      "note": "A source snapshot cannot establish the rendered or task-dependent result."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Measure rendered text and its actual background, including overlays and transparency. Determine whether the text qualifies as large or exempt before applying the appropriate ratio."
+    }
+  }
+}

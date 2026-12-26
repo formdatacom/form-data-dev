@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "size-inputs-for-expected-values",
+  "title": "Size fields for their expected answers",
+  "summary": "An unnecessarily tiny field hides most of a normal answer. Provide dimensions that support expected values and review.",
+  "alt": "Avoid: Typical supported synthetic input is unduly hard to edit or review because of unnecessarily restrictive rendered dimensions. Better: Representative expected values can be entered, reviewed and edited without undue effort on supported layouts.",
+  "priority": 111,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Layout & visual design"
+  ],
+  "topic": "Field sizing",
+  "formTypes": [],
+  "keywords": [
+    "field sizing",
+    "size inputs for expected values"
+  ],
+  "related": [
+    "long-answer-use-textarea"
+  ],
+  "sources": [
+    {
+      "title": "Related guidance: Field sizing",
+      "url": "https://baymard.com/blog/input-fields"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Full-width mobile controls and normally scrollable text inputs are acceptable; short structured segments may intentionally be compact."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Text fields whose rendered dimensions make typical valid answers difficult to enter or review.",
+    "observe": "Enter representative synthetic values at supported widths. Observe whether the person can review and edit them without excessive effort; do not infer data limits from width.",
+    "fact": "sizeInputsForExpectedValuesEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "Typical supported synthetic input is unduly hard to edit or review because of unnecessarily restrictive rendered dimensions.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "Representative expected values can be entered, reviewed and edited without undue effort on supported layouts.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Full-width mobile controls and normally scrollable text inputs are acceptable; short structured segments may intentionally be compact.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "Typical supported synthetic input is unduly hard to edit or review because of unnecessarily restrictive rendered dimensions.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "none",
+      "note": "A source snapshot cannot establish the rendered or task-dependent result."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Enter representative synthetic values at supported widths. Observe whether the person can review and edit them without excessive effort; do not infer data limits from width."
+    }
+  }
+}

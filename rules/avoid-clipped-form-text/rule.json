@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-clipped-form-text",
+  "title": "Keep resized form text from clipping",
+  "summary": "Fixed-size containers can cut off labels or error messages when people enlarge text. Let them resize without content loss.",
+  "alt": "Avoid: At 200% text resizing, an applicable label, message or control loses essential content or functionality, with no exception or reveal mechanism. Better: The tested form retains essential text and functionality at 200% text resizing.",
+  "priority": 107,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Layout & visual design"
+  ],
+  "topic": "Text resize",
+  "formTypes": [],
+  "keywords": [
+    "text resize",
+    "avoid clipped form text"
+  ],
+  "related": [
+    "avoid-horizontal-form-scroll"
+  ],
+  "sources": [
+    {
+      "title": "W3C WCAG 2.2: Text resize",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "Related text spacing requirements are separate; this rule directly tests text resizing under SC 1.4.4.",
+    "references": [
+      {
+        "name": "W3C WCAG 2.2: Text resize",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Captions and images of text are exempt under the resize-text criterion; truncation with an accessible mechanism to reveal the full content may satisfy the intended task."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Form text and controls that must remain usable when text is resized under WCAG 1.4.4.",
+    "observe": "Resize text to 200% using the supported mechanism and inspect labels, values, feedback and controls. Verify content and functionality remain available.",
+    "fact": "avoidClippedFormTextEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "At 200% text resizing, an applicable label, message or control loses essential content or functionality, with no exception or reveal mechanism.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The tested form retains essential text and functionality at 200% text resizing.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Captions and images of text are exempt under the resize-text criterion; truncation with an accessible mechanism to reveal the full content may satisfy the intended task.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "At 200% text resizing, an applicable label, message or control loses essential content or functionality, with no exception or reveal mechanism.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "none",
+      "note": "A source snapshot cannot establish the rendered or task-dependent result."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Resize text to 200% using the supported mechanism and inspect labels, values, feedback and controls. Verify content and functionality remain available."
+    }
+  }
+}
