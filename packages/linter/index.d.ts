@@ -3,7 +3,7 @@ export type Confidence = 'high' | 'medium' | 'low';
 export type Kind = 'Page' | 'Element' | 'Form' | 'Group' | 'Field' | 'Button';
 export type Capability =
   | 'markup' | 'owner-context' | 'source-code' | 'rendered-state'
-  | 'keyboard-interaction' | 'error-state' | 'multi-step-flow';
+  | 'keyboard-interaction' | 'browser-interaction' | 'error-state' | 'multi-step-flow';
 
 export interface VisitorContext {
   /** Evidence value supplied for this rule and target, if any. */

@@ -194,6 +194,7 @@
                       "source-code",
                       "rendered-state",
                       "keyboard-interaction",
+                      "browser-interaction",
                       "error-state",
                       "multi-step-flow"
                     ]
