@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "separate-optional-marketing-consent",
+  "title": "Keep optional marketing consent optional",
+  "summary": "Do not make agreement to optional promotional messages a condition of an unrelated submission. Offer a separate optional choice.",
+  "alt": "A required checkbox bundles terms and a newsletter on the left; the right side permits submitting without joining the newsletter.",
+  "priority": 19,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Privacy",
+    "Usability",
+    "Content & clarity"
+  ],
+  "topic": "Consent",
+  "formTypes": [],
+  "keywords": [
+    "optional marketing",
+    "newsletter",
+    "required checkbox",
+    "bundled consent"
+  ],
+  "related": [
+    "avoid-preselected-personal-answers"
+  ],
+  "sources": [
+    {
+      "title": "ICO: what is valid consent",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/what-is-valid-consent/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "The ICO guidance is specific to UK GDPR consent. This rule adopts the usability principle of a genuine choice for optional marketing; it does not determine legal compliance.",
+    "references": [
+      {
+        "name": "ICO consent guidance",
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/what-is-valid-consent/"
+      }
+    ]
+  },
+  "exceptions": [
+    "A form whose sole purpose is signing up for promotional messages may require the person to confirm that subscription.",
+    "Necessary service messages, such as delivery updates, are not optional promotional marketing."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Enabled native checkboxes that request consent to optional marketing.",
+    "observe": "Determine whether the marketing is optional to the form’s main purpose and whether the checkbox must be checked.",
+    "issue": "An optional marketing choice is required for submission.",
+    "decision": "Return na for non-checkboxes, disabled checkboxes, and a confirmed subscription-only or other purpose. For confirmed optional marketing, fail a required checkbox and pass a checkbox without required. With no evidence, leave untested only required checkboxes with an English or undeclared plain label containing newsletter, marketing email(s), promotional email(s), or promotional message(s) as whole words. Return na for all other checkboxes. No failure is inferred from wording alone; this detector does not evaluate custom server requirements or other languages without evidence.",
+    "fact": "marketingConsentPurpose",
+    "values": {
+      "optional-marketing": {
+        "means": "This checkbox includes marketing consent that is optional to the main task."
+      },
+      "subscription-or-other": {
+        "means": "The form’s purpose is the subscription itself, or this checkbox is unrelated to optional marketing.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the checkbox’s required attribute and requirements; custom submission checks need source review."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Inspect whether the native checkbox is required; scope needs context."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Verify the product purpose and that an otherwise valid local submission can proceed without optional marketing."
+    }
+  }
+}

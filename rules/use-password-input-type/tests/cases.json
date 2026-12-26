@@ -1,0 +1,78 @@
+[
+  {
+    "file": "tests/initial-plain.html",
+    "selector": "#target",
+    "facts": {
+      "passwordEntryState": "initial-password"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/masked.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "pass"
+  },
+  {
+    "file": "tests/revealed.html",
+    "selector": "#target",
+    "facts": {
+      "passwordEntryState": "other-or-revealed"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown-required.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/prefixed-token.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/other-language.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/translated-token.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/password-search.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/password-hint.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/name.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/readonly.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/verification-code.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

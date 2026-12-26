@@ -1,0 +1,62 @@
+[
+  {
+    "file": "tests/missing-values.html",
+    "selector": "#target",
+    "facts": {
+      "radioValueMapping": "native-distinct"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/duplicate-values.html",
+    "selector": "#target",
+    "facts": {
+      "radioValueMapping": "native-distinct"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/distinct.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "pass"
+  },
+  {
+    "file": "tests/intentional.html",
+    "selector": "#target",
+    "facts": {
+      "radioValueMapping": "equivalent-or-mapped"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown-duplicate.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/different-questions.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/disabled-duplicate.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "pass"
+  },
+  {
+    "file": "tests/no-form.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/implicit.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "pass"
+  }
+]

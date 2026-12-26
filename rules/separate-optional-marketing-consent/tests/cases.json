@@ -1,0 +1,70 @@
+[
+  {
+    "file": "tests/bundled.html",
+    "selector": "#target",
+    "facts": {
+      "marketingConsentPurpose": "optional-marketing"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/optional.html",
+    "selector": "#target",
+    "facts": {
+      "marketingConsentPurpose": "optional-marketing"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/subscription.html",
+    "selector": "#target",
+    "facts": {
+      "marketingConsentPurpose": "subscription-or-other"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/ambiguous-required.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/no-required.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/terms-only.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/service-messages.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/foreign.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/foreign-confirmed.html",
+    "selector": "#target",
+    "facts": {
+      "marketingConsentPurpose": "optional-marketing"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/disabled.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

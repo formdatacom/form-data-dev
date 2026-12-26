@@ -1,0 +1,87 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "distinct-radio-values",
+  "title": "Give radio answers distinct submitted values",
+  "summary": "If different answers submit the same value, the receiver cannot tell which was chosen. Assign distinct values to distinct answers.",
+  "alt": "Express is selected in both forms; the submitted value is on on the left and express on the right.",
+  "priority": 17,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Web standards",
+    "Reliability & recovery",
+    "AI readiness"
+  ],
+  "topic": "Radio buttons",
+  "formTypes": [],
+  "keywords": [
+    "radio",
+    "duplicate value",
+    "form data",
+    "default on"
+  ],
+  "related": [
+    "radio-group-names",
+    "single-choice-use-radio"
+  ],
+  "sources": [
+    {
+      "title": "HTML Living Standard: radio button state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#radio-button-state-(type=radio)"
+    },
+    {
+      "title": "HTML Living Standard: constructing the entry list",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "HTML defines how checked radio values enter form data. Giving semantically distinct answers different values is a reliability recommendation.",
+    "references": [
+      {
+        "name": "HTML Living Standard",
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list"
+      }
+    ]
+  },
+  "exceptions": [
+    "Different labels may intentionally map to the same business value.",
+    "A JavaScript submission handler may use a separate mapping that distinguishes options despite their native values."
+  ],
+  "check": {
+    "target": "Group",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "At least two enabled radios in one detected group, all with one shared nonempty name and one native form owner.",
+    "observe": "Compare their native submitted values, including the default on; if a duplicate exists, establish whether distinct answers must be distinguished using these values.",
+    "issue": "Distinct radio answers have indistinguishable native submitted values.",
+    "decision": "Return na for mixed groups, fewer than two enabled radios, radios without a shared nonempty name or native form owner, and confirmed equivalent or separately mapped answers. Pass when all enabled native values are distinct. For duplicates, fail only when the native values must distinguish the answers; otherwise leave untested. Missing value attributes have the native value on. Do not infer business meaning from labels.",
+    "fact": "radioValueMapping",
+    "values": {
+      "native-distinct": {
+        "means": "The receiver relies on the native radio values to distinguish different answers."
+      },
+      "equivalent-or-mapped": {
+        "means": "The answers legitimately share a business value, or another verified mapping distinguishes them.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect native values and trace the submission mapping if any are duplicated."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Inspect enabled radios and their values; a duplicate needs context about the receiver."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm the intended mapping and compare synthetic FormData for each choice."
+    }
+  }
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "file": "tests/blocked.html",
+    "selector": "#target",
+    "facts": {
+      "authenticationPasteResult": "blocked-or-truncated"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/accepted.html",
+    "selector": "#target",
+    "facts": {
+      "authenticationPasteResult": "accepted"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/code-accepted.html",
+    "selector": "#target",
+    "facts": {
+      "authenticationPasteResult": "accepted"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/prefixed-token.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/ordinary.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/segmented.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/readonly.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/disabled.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/out-of-scope.html",
+    "selector": "#target",
+    "facts": {
+      "authenticationPasteResult": "out-of-scope"
+    },
+    "expected": "na"
+  }
+]
