@@ -212,6 +212,8 @@ export async function generate({ rulesDir, toolsDir, outDir = join(ROOT, 'genera
       agentHtml: renderMarkdown(e.agent).html, prompt: r.prompt,
       sources: rule.sources, guidance: rule.guidance, check: rule.check, impact: rule.impact, verification: rule.verification,
       reference: !!e.detector,
+      // Only tools that list this rule. What each one covers is its own declaration.
+      tools: tools.flatMap((t) => t.rules.filter((x) => x.id === rule.id).map(({ support }) => ({ name: t.name, url: t.url, support, integration: t.integration, verification: t.verification }))),
       cases: conformanceCases(e).map(({ caseId, note, expected, facts, name }) => ({ caseId, note, expected, facts, name })),
       related: rule.related.map(link), replacedBy: (rule.replacedBy || []).map(link),
       previous: i > 0 ? link(live[i - 1].rule.id) : null, next: i >= 0 && live[i + 1] ? link(live[i + 1].rule.id) : null,

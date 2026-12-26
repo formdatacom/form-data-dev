@@ -56,7 +56,7 @@ const side = (name) => featured.sides[name].replaceAll('fx0', id);
         <li v-for="c in categories" :key="c.name">
           <PixelIcon :name="c.name" />
           <div><h3><NuxtLink :to="{ path: '/rules/', query: { category: c.name } }">{{ c.name }}</NuxtLink></h3><p>{{ c.text }}</p></div>
-          <span class="mono">{{ c.count }}<span class="hidden"> rules</span></span>
+          <span class="mono">{{ c.count }}<span class="hidden"> {{ c.count === 1 ? 'rule' : 'rules' }}</span></span>
         </li>
       </ul>
     </section>
