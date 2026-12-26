@@ -1,0 +1,68 @@
+{
+  "id": "label-for-resolves",
+  "title": "Link explicit labels to real controls",
+  "summary": "An explicit label must point to a labelable control in the same tree. Match its for attribute to the control’s ID.",
+  "alt": "A label points to a missing ID on the left and the email control’s actual ID on the right.",
+  "priority": 11,
+  "impact": "high",
+  "weight": 8,
+  "categories": [
+    "Web standards",
+    "Accessibility",
+    "AI readiness"
+  ],
+  "topic": "Labels",
+  "formTypes": [],
+  "keywords": [
+    "label for",
+    "id",
+    "association"
+  ],
+  "related": [
+    "keep-labels-visible"
+  ],
+  "sources": [
+    {
+      "title": "HTML Living Standard: the label element",
+      "url": "https://html.spec.whatwg.org/multipage/forms.html#the-label-element"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "HTML requires an explicit label to reference a labelable element in the same tree.",
+    "references": [
+      {
+        "name": "HTML Living Standard",
+        "url": "https://html.spec.whatwg.org/multipage/forms.html#the-label-element"
+      }
+    ]
+  },
+  "exceptions": [
+    "An implicit label wrapping its control does not need a for attribute."
+  ],
+  "check": {
+    "target": "Element",
+    "mode": "static",
+    "capabilities": [
+      "markup"
+    ],
+    "applies": "Native label elements with an explicit for attribute in a complete light-DOM snapshot.",
+    "observe": "Resolve the ID in the same tree and check the label’s associated control.",
+    "issue": "The explicit label does not resolve to a labelable control.",
+    "decision": "Fail for an empty or unresolved ID or a non-labelable target; pass if the label resolves to a control. Leave unresolved custom-element labelability untested."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Complete static markup can establish the association; generated IDs may require rendering."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect the label’s control in the rendered tree."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect rendered association and trace the ID to its source."
+    }
+  }
+}

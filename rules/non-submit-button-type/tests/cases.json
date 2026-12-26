@@ -1,0 +1,56 @@
+[
+  {
+    "file": "tests/default.html",
+    "selector": "#target",
+    "facts": {
+      "buttonIntent": "helper"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/explicit.html",
+    "selector": "#target",
+    "facts": {
+      "buttonIntent": "helper"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/submit.html",
+    "selector": "#target",
+    "facts": {
+      "buttonIntent": "submit-or-other"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/inferred.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/external-owner.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/no-owner.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/reset.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

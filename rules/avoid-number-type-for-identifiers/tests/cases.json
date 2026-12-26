@@ -1,0 +1,58 @@
+[
+  {
+    "file": "tests/confirmed-number.html",
+    "selector": "#target",
+    "facts": {
+      "numericFieldPurpose": "identifier"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/text.html",
+    "selector": "#target",
+    "facts": {
+      "numericFieldPurpose": "identifier"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/quantity.html",
+    "selector": "#target",
+    "facts": {
+      "numericFieldPurpose": "quantity-or-other"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/ambiguous.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/inferred-label.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/inferred-token.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/override.html",
+    "selector": "#target",
+    "facts": {
+      "numericFieldPurpose": "quantity-or-other"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/out-of-scope.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

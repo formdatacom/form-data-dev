@@ -1,0 +1,83 @@
+{
+  "id": "use-email-input-type",
+  "title": "Use email inputs for email addresses",
+  "summary": "An email-only field should use type=email for native format checking and appropriate mobile input assistance.",
+  "alt": "A generic text field and an email field both display the same fictional email address, with their input types explained.",
+  "priority": 15,
+  "impact": "medium",
+  "weight": 5,
+  "categories": [
+    "Web standards",
+    "Usability",
+    "Validation"
+  ],
+  "topic": "Input types",
+  "formTypes": [],
+  "keywords": [
+    "email address",
+    "input type",
+    "mobile keyboard",
+    "email validation"
+  ],
+  "related": [
+    "avoid-number-type-for-identifiers"
+  ],
+  "sources": [
+    {
+      "title": "HTML Living Standard: email state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#e-mail-state-(type=email)"
+    },
+    {
+      "title": "GOV.UK Design System: email addresses",
+      "url": "https://design-system.service.gov.uk/patterns/email-addresses/"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "HTML provides an email state for ordinary email-address input, including native format checks.",
+    "references": [
+      {
+        "name": "HTML Living Standard",
+        "url": "https://html.spec.whatwg.org/multipage/input.html#e-mail-state-(type=email)"
+      }
+    ]
+  },
+  "exceptions": [
+    "A combined username-or-email identifier or an intentionally different accepted address syntax may require a text input."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Native one-line inputs accepting ordinary email addresses.",
+    "observe": "Determine the accepted input format; inspect the effective input type.",
+    "issue": "An ordinary email-only field does not use type=email.",
+    "decision": "Fail if an established email-only field uses a different supported text-entry type; pass for email type. Leave ambiguous intent untested.",
+    "fact": "emailFieldPurpose",
+    "values": {
+      "email-only": {
+        "means": "The field accepts ordinary email addresses in the HTML email input format."
+      },
+      "mixed-or-other": {
+        "means": "The field accepts a username, another syntax or a different kind of value."
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect input type and expected validation format."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Inspect type and clear email-specific label or autocomplete; ambiguous formats need context."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Read the intent and confirm the rendered markup."
+    }
+  }
+}

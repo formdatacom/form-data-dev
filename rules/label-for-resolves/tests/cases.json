@@ -1,0 +1,44 @@
+[
+  {
+    "file": "tests/missing.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/correct.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "pass"
+  },
+  {
+    "file": "tests/implicit.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/non-labelable.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/hidden.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/custom.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/empty.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  }
+]

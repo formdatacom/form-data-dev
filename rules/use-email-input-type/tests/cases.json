@@ -1,0 +1,56 @@
+[
+  {
+    "file": "tests/text.html",
+    "selector": "#target",
+    "facts": {
+      "emailFieldPurpose": "email-only"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/email.html",
+    "selector": "#target",
+    "facts": {
+      "emailFieldPurpose": "email-only"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/mixed.html",
+    "selector": "#target",
+    "facts": {
+      "emailFieldPurpose": "mixed-or-other"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/ambiguous.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/inferred.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/autocomplete.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/custom-format.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/textarea.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

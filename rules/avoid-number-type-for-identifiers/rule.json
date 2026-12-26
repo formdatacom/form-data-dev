@@ -1,0 +1,80 @@
+{
+  "id": "avoid-number-type-for-identifiers",
+  "title": "Treat numeric identifiers as text",
+  "summary": "Postal codes and other digit-based identifiers are not quantities. Use an appropriate text control rather than a number input.",
+  "alt": "The same postal code appears in a number input and a text input.",
+  "priority": 12,
+  "impact": "high",
+  "weight": 7,
+  "categories": [
+    "Web standards",
+    "Usability",
+    "Internationalization"
+  ],
+  "topic": "Input types",
+  "formTypes": [],
+  "keywords": [
+    "postal code",
+    "zip code",
+    "number input",
+    "leading zero",
+    "identifier"
+  ],
+  "related": [
+    "use-email-input-type"
+  ],
+  "sources": [
+    {
+      "title": "HTML Living Standard: number state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#number-state-(type=number)"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "HTML distinguishes numeric quantities from strings of digits that identify something, such as credit card numbers.",
+    "references": [
+      {
+        "name": "HTML Living Standard",
+        "url": "https://html.spec.whatwg.org/multipage/input.html#number-state-(type=number)"
+      }
+    ]
+  },
+  "exceptions": [
+    "Number inputs are appropriate for quantities such as item counts, where incrementing and decrementing the value makes sense."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Native one-line inputs for digit-based identifiers.",
+    "observe": "Determine whether the value identifies something rather than expressing a quantity.",
+    "issue": "A number input is used to collect an identifier.",
+    "decision": "Fail if the identifier uses type=number; pass for a text, tel, search or password input. Otherwise leave unresolved intent untested.",
+    "fact": "numericFieldPurpose",
+    "values": {
+      "identifier": {
+        "means": "A code or identifier, not a numeric quantity."
+      },
+      "quantity-or-other": {
+        "means": "A quantity or another value outside the rule’s scope."
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Field names and requirements can establish identifier purpose; markup alone covers some cases."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Inspect type and clear label or autocomplete evidence; ambiguous purposes need context."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Read the intent and confirm the rendered markup."
+    }
+  }
+}

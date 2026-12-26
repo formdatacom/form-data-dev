@@ -1,0 +1,79 @@
+{
+  "id": "radio-group-names",
+  "title": "Use one name for a single radio question",
+  "summary": "Radio buttons for the same single-choice question need one shared, nonempty name so the browser enforces exclusive selection.",
+  "alt": "Two delivery options are selected with different names on the left; one is selected in a shared-name group on the right.",
+  "priority": 14,
+  "impact": "high",
+  "weight": 8,
+  "categories": [
+    "Web standards",
+    "Usability",
+    "Reliability & recovery"
+  ],
+  "topic": "Radio buttons",
+  "formTypes": [],
+  "keywords": [
+    "radio group",
+    "name",
+    "mutual exclusion",
+    "single choice"
+  ],
+  "related": [
+    "single-choice-use-radio"
+  ],
+  "sources": [
+    {
+      "title": "HTML Living Standard: radio button state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#radio-button-state-(type=radio)"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "HTML defines radio exclusivity by shared nonempty name, tree and form owner; the intended question is contextual.",
+    "references": [
+      {
+        "name": "HTML Living Standard",
+        "url": "https://html.spec.whatwg.org/multipage/input.html#radio-button-state-(type=radio)"
+      }
+    ]
+  },
+  "exceptions": [
+    "Independent radio questions need separate names, even if placed within a common fieldset."
+  ],
+  "check": {
+    "target": "Group",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "A group of two or more native radio choices sharing the same form owner.",
+    "observe": "Determine whether the choices answer one question; inspect each radio’s name.",
+    "issue": "Radios intended as one question do not share a nonempty name.",
+    "decision": "Fail for differing or empty names when one question is established; pass if all names match. Leave ambiguous intent untested.",
+    "fact": "radioGroupIntent",
+    "values": {
+      "one-question": {
+        "means": "All radio choices answer one single-choice question."
+      },
+      "separate-questions": {
+        "means": "The container holds separate questions or is otherwise outside scope."
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect group intent and names in templates and requirements."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Inspect group names and form ownership; clear group wording supplies limited intent evidence."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Read the intent and confirm the rendered markup."
+    }
+  }
+}

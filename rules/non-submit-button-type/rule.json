@@ -1,0 +1,80 @@
+{
+  "id": "non-submit-button-type",
+  "title": "Give non-submit buttons type=button",
+  "summary": "A button inside a form submits by default. Set type=button for helpers that should not submit the form.",
+  "alt": "A Show password helper submits the form on the left and is explicitly a non-submit button on the right.",
+  "priority": 13,
+  "impact": "high",
+  "weight": 8,
+  "categories": [
+    "Web standards",
+    "Reliability & recovery",
+    "Usability"
+  ],
+  "topic": "Buttons",
+  "formTypes": [],
+  "keywords": [
+    "default button type",
+    "submit",
+    "helper button",
+    "password visibility"
+  ],
+  "related": [
+    "describe-final-button-action"
+  ],
+  "sources": [
+    {
+      "title": "HTML Living Standard: the button element",
+      "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "HTML defines a button’s default submit behavior. Explicitly marking non-submit helpers prevents unintended native submission.",
+    "references": [
+      {
+        "name": "HTML Living Standard",
+        "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element"
+      }
+    ]
+  },
+  "exceptions": [
+    "Buttons intended to submit or reset the form legitimately use their corresponding types.",
+    "A button without a form owner cannot submit a form through native button activation."
+  ],
+  "check": {
+    "target": "Button",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Native buttons with a form owner; exclude reset buttons.",
+    "observe": "Determine the intended effect of activating the button and inspect its effective type.",
+    "issue": "A non-submit helper has submit behavior by default or by explicit type.",
+    "decision": "Fail if a known non-submit helper has effective type submit. Pass if it has type button; leave ambiguous intent untested.",
+    "fact": "buttonIntent",
+    "values": {
+      "helper": {
+        "means": "A helper that should not submit the form."
+      },
+      "submit-or-other": {
+        "means": "An intended submit or reset action or another out-of-scope action."
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect button type and the handler or requirements."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Inspect form ownership and button type; clear helper wording supplies limited intent evidence."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Read the intent and confirm the rendered markup."
+    }
+  }
+}
