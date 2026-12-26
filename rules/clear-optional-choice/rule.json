@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "clear-optional-choice",
+  "title": "Let users clear optional choices",
+  "summary": "An optional radio answer may become impossible to clear. Offer an explicit no-answer or clear option.",
+  "alt": "The first example illustrates the problem: After selecting an answer, the person cannot return to a valid unanswered state. The second illustrates the repair: Provide a clear selection action or a meaningful no-preference option.",
+  "priority": 61,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Choice controls",
+  "formTypes": [],
+  "keywords": [
+    "choice controls",
+    "clear optional choice"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: Choice controls",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#radio-button-state-(type=radio)"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "A required choice or a question with a real explicit None option does not need an additional clear action."
+  ],
+  "check": {
+    "target": "Group",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Optional single-choice questions for which no answer is a legitimate state.",
+    "observe": "Select an option, then attempt to return to the legitimate unanswered state; inspect both the UI and the recorded answer.",
+    "issue": "After selecting an answer, the person cannot return to a valid unanswered state.",
+    "fact": "clearOptionalChoiceEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "After selecting an answer, the person cannot return to a valid unanswered state. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Provide a clear selection action or a meaningful no-preference option.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A required choice or a question with a real explicit None option does not need an additional clear action.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English group whose plain label says optional and that contains at least two radios. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Select an option, then attempt to return to the legitimate unanswered state; inspect both the UI and the recorded answer."
+    }
+  }
+}

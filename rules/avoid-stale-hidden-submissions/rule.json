@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-stale-hidden-submissions",
+  "title": "Exclude stale answers from inactive branches",
+  "summary": "An inactive branch can still contribute obsolete values. Serialize only the answers that apply.",
+  "alt": "The first example illustrates the problem: The submitted payload still includes an obsolete answer from a branch that no longer applies. The second illustrates the repair: Exclude inactive branch values from the actual payload while retaining only intentional history or draft data.",
+  "priority": 90,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Reliability & recovery"
+  ],
+  "topic": "Conditional fields",
+  "formTypes": [],
+  "keywords": [
+    "conditional fields",
+    "avoid stale hidden submissions"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: Conditional fields",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-form-data-set"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Retaining an explicitly needed history or draft value separately from the active submitted answer is legitimate."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Conditional forms where prior answers should not be submitted for an inactive branch.",
+    "observe": "Fill a conditional branch, change the controlling answer, and inspect the actual mocked payload for stale values.",
+    "issue": "The submitted payload still includes an obsolete answer from a branch that no longer applies.",
+    "fact": "avoidStaleHiddenSubmissionsEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The submitted payload still includes an obsolete answer from a branch that no longer applies. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Exclude inactive branch values from the actual payload while retaining only intentional history or draft data.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Retaining an explicitly needed history or draft value separately from the active submitted answer is legitimate.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Fill a conditional branch, change the controlling answer, and inspect the actual mocked payload for stale values."
+    }
+  }
+}

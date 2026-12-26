@@ -1,0 +1,81 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "support-single-part-names",
+  "title": "Support people with single-part names",
+  "summary": "A mandatory surname can exclude people with single-part names. Provide a valid path for them.",
+  "alt": "The first example illustrates the problem: A valid single-part name cannot be submitted because an additional name component is mandatory. The second illustrates the repair: Accept a full name or provide a supported path for people without a surname.",
+  "priority": 85,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Internationalization"
+  ],
+  "topic": "Personal names",
+  "formTypes": [],
+  "keywords": [
+    "personal names",
+    "support single part names"
+  ],
+  "related": [
+    "accept-international-personal-names"
+  ],
+  "sources": [
+    {
+      "title": "Related guidance: Personal names",
+      "url": "https://www.w3.org/International/questions/qa-personal-names"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "A narrowly scoped registry may legitimately require specific legal name components; document and provide the applicable process."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Forms serving people whose valid names may consist of one part.",
+    "observe": "Confirm intended audience and receiving-system requirements, then submit a fictional single-part name to a local fixture.",
+    "issue": "A valid single-part name cannot be submitted because an additional name component is mandatory.",
+    "fact": "supportSinglePartNamesEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A valid single-part name cannot be submitted because an additional name component is mandatory. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Accept a full name or provide a supported path for people without a surname.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A narrowly scoped registry may legitimately require specific legal name components; document and provide the applicable process.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm intended audience and receiving-system requirements, then submit a fictional single-part name to a local fixture."
+    }
+  }
+}

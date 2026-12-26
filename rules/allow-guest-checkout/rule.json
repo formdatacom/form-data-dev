@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "allow-guest-checkout",
+  "title": "Offer guest checkout when accounts are unnecessary",
+  "summary": "When a purchase needs no account, mandatory registration adds work. Make guest checkout visible.",
+  "alt": "The first example illustrates the problem: The only route to purchase forces unnecessary account creation. The second illustrates the repair: Offer a visible guest checkout route and request account creation separately if useful.",
+  "priority": 63,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Checkout",
+  "formTypes": [],
+  "keywords": [
+    "checkout",
+    "allow guest checkout"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Checkout",
+      "url": "https://baymard.com/research-articles/current-state-of-checkout-ux"
+    }
+  ],
+  "guidance": {
+    "type": "research",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "Related guidance: Checkout",
+        "url": "https://baymard.com/research-articles/current-state-of-checkout-ux"
+      }
+    ]
+  },
+  "exceptions": [
+    "A subscription or service that truly requires an account, or required identity verification, can justify registration."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Checkout flows for purchases that can be fulfilled without a user account.",
+    "observe": "Confirm whether fulfillment needs a persistent account, then follow the checkout to the order review using fictional data without placing an order.",
+    "issue": "The only route to purchase forces unnecessary account creation.",
+    "fact": "allowGuestCheckoutEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The only route to purchase forces unnecessary account creation. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Offer a visible guest checkout route and request account creation separately if useful.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A subscription or service that truly requires an account, or required identity verification, can justify registration.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English form with a password input and a button caption containing checkout or to buy. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm whether fulfillment needs a persistent account, then follow the checkout to the order review using fictional data without placing an order."
+    }
+  }
+}

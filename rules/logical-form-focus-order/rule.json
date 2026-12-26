@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "logical-form-focus-order",
+  "title": "Keep form focus order meaningful",
+  "summary": "An illogical focus sequence can cause skipped or misunderstood fields. Preserve meaningful task order.",
+  "alt": "The first example illustrates the problem: The observed focus sequence disrupts understanding or operation of the form. The second illustrates the repair: Align DOM and focus order with the meaningful task sequence; avoid positive tabindex used to reorder unrelated controls.",
+  "priority": 57,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Keyboard",
+  "formTypes": [],
+  "keywords": [
+    "keyboard",
+    "logical form focus order"
+  ],
+  "related": [
+    "visible-keyboard-focus"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Keyboard",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A different sequence is acceptable if meaning and operation are preserved, including a composite widget with its own keyboard pattern."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Sequential keyboard navigation through controls where order affects meaning or operation.",
+    "observe": "Tab through the entire relevant form and record the sequence; compare it with the meaningful reading and task order, including conditional controls.",
+    "issue": "The observed focus sequence disrupts understanding or operation of the form.",
+    "fact": "logicalFormFocusOrderEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The observed focus sequence disrupts understanding or operation of the form. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Align DOM and focus order with the meaningful task sequence; avoid positive tabindex used to reorder unrelated controls.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A different sequence is acceptable if meaning and operation are preserved, including a composite widget with its own keyboard pattern.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: a native form containing a tabindex attribute other than literal 0 or -1. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Tab through the entire relevant form and record the sequence; compare it with the meaningful reading and task order, including conditional controls."
+    }
+  }
+}

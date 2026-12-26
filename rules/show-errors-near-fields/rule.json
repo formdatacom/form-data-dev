@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "show-errors-near-fields",
+  "title": "Place field-specific errors near their fields",
+  "summary": "Distant field errors are hard to locate. Place corresponding feedback near the affected input.",
+  "alt": "The first example illustrates the problem: The error is displayed far from its field and there is no equivalent local feedback. The second illustrates the repair: Show the field-specific error near the affected input and keep any useful error summary.",
+  "priority": 68,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Validation"
+  ],
+  "topic": "Errors",
+  "formTypes": [],
+  "keywords": [
+    "errors",
+    "show errors near fields"
+  ],
+  "related": [
+    "summarize-multiple-errors",
+    "associate-field-errors"
+  ],
+  "sources": [
+    {
+      "title": "Related guidance: Errors",
+      "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "A short single-field form or an accessible equivalent that makes the relationship and correction clear can be sufficient."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "A form error tied to a particular field.",
+    "observe": "Create the field error in a local fixture; inspect proximity, the affected input and the available route to correct the error.",
+    "issue": "The error is displayed far from its field and there is no equivalent local feedback.",
+    "fact": "showErrorsNearFieldsEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The error is displayed far from its field and there is no equivalent local feedback. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Show the field-specific error near the affected input and keep any useful error summary.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A short single-field form or an accessible equivalent that makes the relationship and correction clear can be sufficient.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: a form containing an element marked aria-invalid=true. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Create the field error in a local fixture; inspect proximity, the affected input and the available route to correct the error."
+    }
+  }
+}

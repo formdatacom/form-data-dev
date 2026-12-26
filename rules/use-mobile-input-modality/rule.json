@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "use-mobile-input-modality",
+  "title": "Offer an appropriate mobile input modality",
+  "summary": "An inappropriate mobile keyboard makes structured entry harder. Offer the correct modality for accepted characters.",
+  "alt": "The first example illustrates the problem: The effective mobile keyboard makes required characters unnecessarily difficult to enter. The second illustrates the repair: Use the appropriate native type or inputmode for the confirmed accepted character set.",
+  "priority": 71,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Web standards"
+  ],
+  "topic": "Mobile keyboards",
+  "formTypes": [],
+  "keywords": [
+    "mobile keyboards",
+    "use mobile input modality"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: Mobile keyboards",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "An alphanumeric code, mixed login identifier, or decimal requiring separators must not be forced into a digits-only keyboard."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Text entry that has a confirmed restricted character set.",
+    "observe": "Check the accepted character set and effective keyboard on a real supported mobile device; test entry and paste of representative synthetic values.",
+    "issue": "The effective mobile keyboard makes required characters unnecessarily difficult to enter.",
+    "fact": "useMobileInputModalityEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The effective mobile keyboard makes required characters unnecessarily difficult to enter. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Use the appropriate native type or inputmode for the confirmed accepted character set.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "An alphanumeric code, mixed login identifier, or decimal requiring separators must not be forced into a digits-only keyboard.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English field labelled Six-digit code or 6-digit code with no inputmode. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Check the accepted character set and effective keyboard on a real supported mobile device; test entry and paste of representative synthetic values."
+    }
+  }
+}

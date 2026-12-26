@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "keyboard-operable-controls",
+  "title": "Make form controls keyboard operable",
+  "summary": "Pointer-only controls exclude keyboard users. Provide equivalent keyboard operation.",
+  "alt": "The first example illustrates the problem: A pointer-operable form action has no equivalent keyboard operation. The second illustrates the repair: Use native controls or implement the appropriate keyboard behavior for the custom widget.",
+  "priority": 56,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Keyboard",
+  "formTypes": [],
+  "keywords": [
+    "keyboard",
+    "keyboard operable controls"
+  ],
+  "related": [
+    "visible-keyboard-focus"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Keyboard",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A function that inherently depends on movement along a path is outside the keyboard criterion’s requirement."
+  ],
+  "check": {
+    "target": "Element",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Form-specific controls that perform tasks with a pointer.",
+    "observe": "In an isolated form, operate the control by pointer, then perform the same action using Tab and the appropriate keys; compare outcomes.",
+    "issue": "A pointer-operable form action has no equivalent keyboard operation.",
+    "fact": "keyboardOperableControlsEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A pointer-operable form action has no equivalent keyboard operation. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Use native controls or implement the appropriate keyboard behavior for the custom widget.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A function that inherently depends on movement along a path is outside the keyboard criterion’s requirement.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an element with explicit button, checkbox, radio or combobox role that is not a native button, input, select or textarea. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "In an isolated form, operate the control by pointer, then perform the same action using Tab and the appropriate keys; compare outcomes."
+    }
+  }
+}

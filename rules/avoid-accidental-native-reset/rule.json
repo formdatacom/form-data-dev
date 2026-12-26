@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-accidental-native-reset",
+  "title": "Avoid accidentally clearing entered answers",
+  "summary": "A reset action can discard answers immediately. Remove unsafe reset controls or confirm intentional clearing.",
+  "alt": "The first example illustrates the problem: A reset action immediately discards meaningful data without clear intent or suitable confirmation. The second illustrates the repair: Remove unsafe reset actions or make deliberate clearing explicit and appropriately confirmed.",
+  "priority": 73,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Web standards"
+  ],
+  "topic": "Buttons",
+  "formTypes": [],
+  "keywords": [
+    "buttons",
+    "avoid accidental native reset"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: Buttons",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#reset-button-state-(type=reset)"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Resetting a disposable filter or search, or a confirmed intentional discard, is legitimate."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "A form with a reset action that can discard meaningful input.",
+    "observe": "Fill local synthetic values, activate reset, and check whether valuable answers are lost before the user can confirm the intent.",
+    "issue": "A reset action immediately discards meaningful data without clear intent or suitable confirmation.",
+    "fact": "avoidAccidentalNativeResetEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A reset action immediately discards meaningful data without clear intent or suitable confirmation. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Remove unsafe reset actions or make deliberate clearing explicit and appropriately confirmed.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Resetting a disposable filter or search, or a confirmed intentional discard, is legitimate.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: a native form containing a reset input or button. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Fill local synthetic values, activate reset, and check whether valuable answers are lost before the user can confirm the intent."
+    }
+  }
+}

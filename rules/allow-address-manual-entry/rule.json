@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "allow-address-manual-entry",
+  "title": "Allow manual address entry when lookup fails",
+  "summary": "A lookup can miss a valid address. Provide editable address fields when no match is found.",
+  "alt": "The first example illustrates the problem: A supported address cannot be supplied when the address lookup returns no match. The second illustrates the repair: Provide editable address fields as a fallback when lookup fails.",
+  "priority": 62,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Address",
+  "formTypes": [],
+  "keywords": [
+    "address",
+    "allow address manual entry"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Address",
+      "url": "https://design-system.service.gov.uk/patterns/addresses/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "An address outside the supported service area can be rejected with a clear explanation; lookup-only is acceptable only when all valid addresses are guaranteed to be available."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Address collection flows with a lookup covering the service area.",
+    "observe": "Stub a no-match lookup for a supported fictional address and complete the address without selecting a lookup result.",
+    "issue": "A supported address cannot be supplied when the address lookup returns no match.",
+    "fact": "allowAddressManualEntryEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A supported address cannot be supplied when the address lookup returns no match. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Provide editable address fields as a fallback when lookup fails.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "An address outside the supported service area can be rejected with a clear explanation; lookup-only is acceptable only when all valid addresses are guaranteed to be available.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English form with a button caption Find address or Find your address. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Stub a no-match lookup for a supported fictional address and complete the address without selecting a lookup result."
+    }
+  }
+}

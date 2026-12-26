@@ -1,0 +1,81 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "secure-form-transport",
+  "title": "Protect sensitive form submissions in transit",
+  "summary": "Confidential submissions need protected transport. Check the resolved receiving destination and redirects.",
+  "alt": "The first example illustrates the problem: A confirmed sensitive submission uses an unprotected network transport. The second illustrates the repair: Send confidential data only over an appropriately protected connection, including all redirects and upload endpoints.",
+  "priority": 74,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Security"
+  ],
+  "topic": "Submission transport",
+  "formTypes": [],
+  "keywords": [
+    "submission transport",
+    "secure form transport"
+  ],
+  "related": [
+    "avoid-sensitive-values-in-urls"
+  ],
+  "sources": [
+    {
+      "title": "Related guidance: Submission transport",
+      "url": "https://web.dev/learn/forms/security-privacy/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Isolated local loopback development with synthetic data is outside this rule."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Forms sending confidential information to a receiving endpoint.",
+    "observe": "Read the actual resolved request and redirect destinations using a mock or source inspection; never transmit sensitive test data to a public service.",
+    "issue": "A confirmed sensitive submission uses an unprotected network transport.",
+    "fact": "secureFormTransportEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A confirmed sensitive submission uses an unprotected network transport. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Send confidential data only over an appropriately protected connection, including all redirects and upload endpoints.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Isolated local loopback development with synthetic data is outside this rule.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: a native form with a password input and explicit http:// action (not proof of actual transport). Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Read the actual resolved request and redirect destinations using a mock or source inspection; never transmit sensitive test data to a public service."
+    }
+  }
+}

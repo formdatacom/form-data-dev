@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "support-country-specific-postal-codes",
+  "title": "Match postal code rules to the selected country",
+  "summary": "Postal formats vary by country. Validate postal codes against the selected supported country.",
+  "alt": "The first example illustrates the problem: An applicable supported-country postal code is rejected by another country’s fixed constraint. The second illustrates the repair: Select appropriate format and required status for the country and normalize only supported representations.",
+  "priority": 86,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Internationalization"
+  ],
+  "topic": "Addresses",
+  "formTypes": [],
+  "keywords": [
+    "addresses",
+    "support country specific postal codes"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Addresses",
+      "url": "https://web.dev/learn/forms/internationalization/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "A genuinely domestic-only service may apply the domestic format and required status."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Address forms supporting countries with different postal code formats or optionality.",
+    "observe": "Switch between supported countries in a local fixture and exercise documented representative postal formats and no-code cases.",
+    "issue": "An applicable supported-country postal code is rejected by another country’s fixed constraint.",
+    "fact": "supportCountrySpecificPostalCodesEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "An applicable supported-country postal code is rejected by another country’s fixed constraint. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Select appropriate format and required status for the country and normalize only supported representations.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A genuinely domestic-only service may apply the domestic format and required status.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Switch between supported countries in a local fixture and exercise documented representative postal formats and no-code cases."
+    }
+  }
+}

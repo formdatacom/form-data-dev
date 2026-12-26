@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "support-local-number-formats",
+  "title": "Accept number formats used in the displayed locale",
+  "summary": "A locale mismatch can reject or misread numbers. Parse the format users are told to enter.",
+  "alt": "The first example illustrates the problem: A supported locale’s numeric format is rejected or interpreted as another value. The second illustrates the repair: Parse numbers using the intended locale and make any necessary machine-format requirement explicit.",
+  "priority": 88,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Internationalization"
+  ],
+  "topic": "Numbers",
+  "formTypes": [],
+  "keywords": [
+    "numbers",
+    "support local number formats"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Numbers",
+      "url": "https://web.dev/learn/forms/internationalization/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "An explicitly documented machine-format field in a technical workflow can use a fixed representation."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Numeric fields whose visible locale uses specific decimal or grouping separators.",
+    "observe": "Use documented decimal and grouping examples for the displayed locale; compare the visible value and local receiving-system interpretation.",
+    "issue": "A supported locale’s numeric format is rejected or interpreted as another value.",
+    "fact": "supportLocalNumberFormatsEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A supported locale’s numeric format is rejected or interpreted as another value. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Parse numbers using the intended locale and make any necessary machine-format requirement explicit.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "An explicitly documented machine-format field in a technical workflow can use a fixed representation.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Use documented decimal and grouping examples for the displayed locale; compare the visible value and local receiving-system interpretation."
+    }
+  }
+}

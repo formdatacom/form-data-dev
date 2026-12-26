@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "support-country-specific-regions",
+  "title": "Match region requirements to the country",
+  "summary": "A fixed region requirement can block foreign addresses. Adapt the region field to the selected country.",
+  "alt": "The first example illustrates the problem: The form requires an incompatible or unnecessary region for a supported country. The second illustrates the repair: Adapt region label, options and requirement to the selected country.",
+  "priority": 87,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Internationalization"
+  ],
+  "topic": "Addresses",
+  "formTypes": [],
+  "keywords": [
+    "addresses",
+    "support country specific regions"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Addresses",
+      "url": "https://design-system.service.gov.uk/patterns/addresses/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Domestic-only forms and countries with a region required for the documented task can require it."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Address collection supporting countries with different region requirements.",
+    "observe": "Confirm supported countries and delivery requirements; switch countries and attempt to supply documented fictional addresses without unnecessary regions.",
+    "issue": "The form requires an incompatible or unnecessary region for a supported country.",
+    "fact": "supportCountrySpecificRegionsEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The form requires an incompatible or unnecessary region for a supported country. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Adapt region label, options and requirement to the selected country.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Domestic-only forms and countries with a region required for the documented task can require it.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm supported countries and delivery requirements; switch countries and attempt to supply documented fictional addresses without unnecessary regions."
+    }
+  }
+}

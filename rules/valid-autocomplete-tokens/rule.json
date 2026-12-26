@@ -1,0 +1,64 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "valid-autocomplete-tokens",
+  "title": "Use valid autocomplete token syntax",
+  "summary": "Invalid autocomplete tokens can defeat autofill hints. Use valid tokens in the correct order.",
+  "alt": "The first example illustrates the problem: The autocomplete attribute contains an invalid or misordered token sequence. The second illustrates the repair: Use the HTML autofill token grammar, with optional section and address/contact qualifiers in the correct order.",
+  "priority": 91,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Web standards"
+  ],
+  "topic": "Autofill",
+  "formTypes": [],
+  "keywords": [
+    "autofill",
+    "valid autocomplete tokens"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: Autofill",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "This checks explicit syntax, not whether an otherwise valid detail token accurately names the intended purpose. Native type applicability and hidden anchor grammar are outside this check.",
+    "references": [
+      {
+        "name": "HTML Living Standard: Autofill",
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill"
+      }
+    ]
+  },
+  "exceptions": [
+    "A control without an explicit autocomplete declaration is outside this syntax check; hidden autofill anchors have a separate grammar."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "static",
+    "capabilities": [
+      "markup"
+    ],
+    "applies": "Native editable input, select and textarea elements with explicit non-empty autocomplete.",
+    "observe": "Inspect the explicit autocomplete attribute and compare its token order and allowed qualifiers with the HTML autofill grammar.",
+    "issue": "The autocomplete attribute contains an invalid or misordered token sequence.",
+    "decision": "Return na for disabled or read-only fields or absent autocomplete. Fail an empty or invalid token list; accept case-insensitive on/off or webauthn alone on an input or textarea (accepted by the processing model), or a detail token preceded by an optional section- prefix, shipping/billing, and (for contact details only) contact-type token, in that order, and followed by optional webauthn (only for input or textarea). This checks token syntax only."
+  },
+  "verification": {
+    "source": {
+      "support": "full",
+      "note": "Check explicit tokens in native markup."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect explicit token syntax."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect the explicit autocomplete attribute and compare its token order and allowed qualifiers with the HTML autofill grammar."
+    }
+  }
+}

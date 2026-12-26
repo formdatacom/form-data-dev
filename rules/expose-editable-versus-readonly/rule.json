@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "expose-editable-versus-readonly",
+  "title": "Expose editable and locked states accurately",
+  "summary": "Inaccurate editable states mislead users and assistive tools. Expose the actual locked or editable state.",
+  "alt": "The first example illustrates the problem: The actual editable state conflicts with the visible or accessible state. The second illustrates the repair: Use appropriate native read-only or disabled semantics, or expose the equivalent custom state and behavior.",
+  "priority": 78,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "AI readiness"
+  ],
+  "topic": "Control states",
+  "formTypes": [],
+  "keywords": [
+    "control states",
+    "expose editable versus readonly"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Control states",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Control states",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A static text display or an accessible explanation with a separate edit action is a valid alternative."
+  ],
+  "check": {
+    "target": "Element",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Form controls presented as locked or editable, particularly custom widgets.",
+    "observe": "Compare the rendered presentation, accessibility tree and safe editing behavior; inspect whether the state is accurate.",
+    "issue": "The actual editable state conflicts with the visible or accessible state.",
+    "fact": "exposeEditableVersusReadonlyEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The actual editable state conflicts with the visible or accessible state. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Use appropriate native read-only or disabled semantics, or expose the equivalent custom state and behavior.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A static text display or an accessible explanation with a separate edit action is a valid alternative.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Compare the rendered presentation, accessibility tree and safe editing behavior; inspect whether the state is accurate."
+    }
+  }
+}

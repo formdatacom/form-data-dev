@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "expose-step-current-state",
+  "title": "Show the current form step",
+  "summary": "Unlabelled progress leaves the current task unclear. Show and expose the current stage.",
+  "alt": "The first example illustrates the problem: The person cannot determine the current step from visible and accessible information. The second illustrates the repair: Name the current step and expose the current state using appropriate progress or heading semantics.",
+  "priority": 80,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "AI readiness"
+  ],
+  "topic": "Multi-step",
+  "formTypes": [],
+  "keywords": [
+    "multi-step",
+    "expose step current state"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Multi-step",
+      "url": "https://www.w3.org/WAI/tutorials/forms/multi-page/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "A branching flow of unknown length can use descriptive stage names without inventing a total or percentage."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Forms spanning several meaningful steps.",
+    "observe": "Follow the local form flow and inspect the visible heading and programmatic current-step information after each transition.",
+    "issue": "The person cannot determine the current step from visible and accessible information.",
+    "fact": "exposeStepCurrentStateEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The person cannot determine the current step from visible and accessible information. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Name the current step and expose the current state using appropriate progress or heading semantics.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A branching flow of unknown length can use descriptive stage names without inventing a total or percentage.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Follow the local form flow and inspect the visible heading and programmatic current-step information after each transition."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "use-meaningful-form-names",
+  "title": "Distinguish multiple forms by their purpose",
+  "summary": "Similar forms can be confused. Distinguish each ambiguous form by its purpose.",
+  "alt": "The first example illustrates the problem: The forms cannot be distinguished by their accessible or visible surrounding purpose. The second illustrates the repair: Give each ambiguous form a meaningful visible heading and an appropriate accessible name when needed.",
+  "priority": 81,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "AI readiness"
+  ],
+  "topic": "Form names",
+  "formTypes": [],
+  "keywords": [
+    "form names",
+    "use meaningful form names"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Form names",
+      "url": "https://www.w3.org/WAI/tutorials/forms/grouping/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "A clearly identifiable standalone form or small search with sufficient context does not need additional redundant naming."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Pages containing multiple independent forms whose purpose may otherwise be confused.",
+    "observe": "Inspect the headings, accessible landmark names and actual submit actions of the independent forms.",
+    "issue": "The forms cannot be distinguished by their accessible or visible surrounding purpose.",
+    "fact": "useMeaningfulFormNamesEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The forms cannot be distinguished by their accessible or visible surrounding purpose. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Give each ambiguous form a meaningful visible heading and an appropriate accessible name when needed.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A clearly identifiable standalone form or small search with sufficient context does not need additional redundant naming.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: a native form with no aria-label or aria-labelledby on a page containing multiple native forms. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect the headings, accessible landmark names and actual submit actions of the independent forms."
+    }
+  }
+}

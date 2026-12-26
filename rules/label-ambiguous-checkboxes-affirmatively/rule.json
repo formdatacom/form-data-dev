@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "label-ambiguous-checkboxes-affirmatively",
+  "title": "Make checkbox choice wording unambiguous",
+  "summary": "Ambiguous checkbox wording can record the opposite intent. Clearly state what selection means.",
+  "alt": "The first example illustrates the problem: The checkbox wording obscures what checking or unchecking actually means. The second illustrates the repair: Use direct checkbox wording that clearly states the meaning of the selected state.",
+  "priority": 84,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Content & clarity"
+  ],
+  "topic": "Choice labels",
+  "formTypes": [],
+  "keywords": [
+    "choice labels",
+    "label ambiguous checkboxes affirmatively"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Choice labels",
+      "url": "https://design-system.service.gov.uk/components/checkboxes/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Required fixed legal wording may need specialist review; a clear negative preference can be valid if its selected meaning is unambiguous."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Checkboxes that record a user preference or consent.",
+    "observe": "Compare the label with the recorded boolean meaning in both states; check that it is understandable without guessing.",
+    "issue": "The checkbox wording obscures what checking or unchecking actually means.",
+    "fact": "labelAmbiguousCheckboxesAffirmativelyEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The checkbox wording obscures what checking or unchecking actually means. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Use direct checkbox wording that clearly states the meaning of the selected state.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Required fixed legal wording may need specialist review; a clear negative preference can be valid if its selected meaning is unambiguous.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Compare the label with the recorded boolean meaning in both states; check that it is understandable without guessing."
+    }
+  }
+}

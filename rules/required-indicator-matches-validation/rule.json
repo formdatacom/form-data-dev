@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "required-indicator-matches-validation",
+  "title": "Keep required indicators consistent with validation",
+  "summary": "An optional label can contradict actual validation. Keep indicators and enforced requirements synchronized.",
+  "alt": "The first example illustrates the problem: The field’s visible required status contradicts actual validation in the same state. The second illustrates the repair: Align the visible marker and the client and server requirement; update both when conditions change.",
+  "priority": 66,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Validation"
+  ],
+  "topic": "Required fields",
+  "formTypes": [],
+  "keywords": [
+    "required fields",
+    "required indicator matches validation"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Required fields",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Required fields",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A conditional requirement is valid when it is clearly explained and matches the active condition."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Inputs with an explicit required or optional indicator.",
+    "observe": "Use a valid synthetic form with only the target empty, attempt safe local submission, and compare the result with the displayed requirement.",
+    "issue": "The field’s visible required status contradicts actual validation in the same state.",
+    "fact": "requiredIndicatorMatchesValidationEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The field’s visible required status contradicts actual validation in the same state. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Align the visible marker and the client and server requirement; update both when conditions change.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A conditional requirement is valid when it is clearly explained and matches the active condition.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English field labelled optional with a native required attribute. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Use a valid synthetic form with only the target empty, attempt safe local submission, and compare the result with the displayed requirement."
+    }
+  }
+}

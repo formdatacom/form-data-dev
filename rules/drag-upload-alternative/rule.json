@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "drag-upload-alternative",
+  "title": "Provide a non-dragging upload option",
+  "summary": "A drag-only upload excludes people who cannot drag. Offer an accessible file chooser.",
+  "alt": "The first example illustrates the problem: A file can be selected only by dragging it. The second illustrates the repair: Offer an accessible file selection action alongside the drop zone.",
+  "priority": 59,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Uploads",
+  "formTypes": [],
+  "keywords": [
+    "uploads",
+    "drag upload alternative"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Uploads",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Uploads",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Dragging may be essential in a task whose purpose depends on the movement itself; a normal file transfer is not such a task."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "File upload interfaces that offer dragging a file into a drop zone.",
+    "observe": "In a safe upload fixture, use a single pointer action without dragging to open the file chooser; select a synthetic file and check that it enters the upload flow.",
+    "issue": "A file can be selected only by dragging it.",
+    "fact": "dragUploadAlternativeEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A file can be selected only by dragging it. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Offer an accessible file selection action alongside the drop zone.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Dragging may be essential in a task whose purpose depends on the movement itself; a normal file transfer is not such a task.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: a form with an inline drop handler. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "In a safe upload fixture, use a single pointer action without dragging to open the file chooser; select a synthetic file and check that it enters the upload flow."
+    }
+  }
+}

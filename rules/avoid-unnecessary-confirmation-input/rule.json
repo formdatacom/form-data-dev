@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-unnecessary-confirmation-input",
+  "title": "Avoid unnecessary re-entry of the same value",
+  "summary": "Retyping a previously supplied answer adds work and introduces errors. Reuse it unless the second entry is justified.",
+  "alt": "The first example illustrates the problem: The user must re-enter a previously supplied answer without a necessary reason. The second illustrates the repair: Reuse the prior answer or make it selectable; use a separate verification mechanism when needed.",
+  "priority": 60,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Redundant entry",
+  "formTypes": [],
+  "keywords": [
+    "redundant entry",
+    "avoid unnecessary confirmation input"
+  ],
+  "related": [
+    "reuse-delivery-address"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Redundant entry",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Redundant entry",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Re-entering information essential to security, information no longer valid, or information necessary to the task can be justified."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "A repeated required answer within the same process, excluding delivery address reuse.",
+    "observe": "Follow the same process with a synthetic answer, identify duplicate required entry, and establish whether an essential, security or invalid-data exception applies.",
+    "issue": "The user must re-enter a previously supplied answer without a necessary reason.",
+    "fact": "avoidUnnecessaryConfirmationInputEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The user must re-enter a previously supplied answer without a necessary reason. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Reuse the prior answer or make it selectable; use a separate verification mechanism when needed.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Re-entering information essential to security, information no longer valid, or information necessary to the task can be justified.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English form with an input labelled Confirm email or Confirm email address. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Follow the same process with a synthetic answer, identify duplicate required entry, and establish whether an essential, security or invalid-data exception applies."
+    }
+  }
+}

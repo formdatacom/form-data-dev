@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "allow-review-before-high-stakes-commit",
+  "title": "Allow correction or reversal of consequential submissions",
+  "summary": "Consequential actions can cause lasting harm if entered incorrectly. Offer correction, review or reversal as appropriate.",
+  "alt": "The first example illustrates the problem: A covered consequential action offers none of the criterion’s error-prevention alternatives. The second illustrates the repair: Provide an appropriate reversible action, error checking with correction, or review and confirmation before finalizing.",
+  "priority": 89,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Reliability & recovery"
+  ],
+  "topic": "Review",
+  "formTypes": [],
+  "keywords": [
+    "review",
+    "allow review before high stakes commit"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Review",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Review",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Ordinary reversible or non-consequential actions outside the criterion do not require an extra review step."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Actions covered by WCAG 3.3.4, including relevant legal or financial commitments and modification or deletion of user-controllable stored data.",
+    "observe": "Establish that the action is in scope; using synthetic data, test whether it can be reversed, checked and corrected, or reviewed and confirmed.",
+    "issue": "A covered consequential action offers none of the criterion’s error-prevention alternatives.",
+    "fact": "allowReviewBeforeHighStakesCommitEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A covered consequential action offers none of the criterion’s error-prevention alternatives. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Provide an appropriate reversible action, error checking with correction, or review and confirmation before finalizing.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Ordinary reversible or non-consequential actions outside the criterion do not require an extra review step.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Establish that the action is in scope; using synthetic data, test whether it can be reversed, checked and corrected, or reviewed and confirmed."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "explain-what-happens-next",
+  "title": "Explain important next steps before submission",
+  "summary": "A consequential submission may start an unfamiliar process. Explain important next steps before commitment.",
+  "alt": "The first example illustrates the problem: The user cannot tell what important downstream action follows submission. The second illustrates the repair: Explain the important next step and a truthful timeframe when known before the person commits.",
+  "priority": 83,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Content & clarity"
+  ],
+  "topic": "Submission",
+  "formTypes": [],
+  "keywords": [
+    "submission",
+    "explain what happens next"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Submission",
+      "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Public-sector confirmation guidance supports explaining next steps; the pre-submission placement is a contextual recommendation.",
+    "references": []
+  },
+  "exceptions": [
+    "A simple immediate action with an obvious outcome does not require redundant explanation."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Consequential or asynchronous submissions with important known next steps.",
+    "observe": "Confirm the actual downstream process and inspect the pre-submission information for material next-step expectations.",
+    "issue": "The user cannot tell what important downstream action follows submission.",
+    "fact": "explainWhatHappensNextEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The user cannot tell what important downstream action follows submission. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Explain the important next step and a truthful timeframe when known before the person commits.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A simple immediate action with an obvious outcome does not require redundant explanation.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm the actual downstream process and inspect the pre-submission information for material next-step expectations."
+    }
+  }
+}

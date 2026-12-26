@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "announce-submission-status",
+  "title": "Expose submission status to assistive technology",
+  "summary": "A visual status update alone may not reach assistive technology. Expose appropriate status semantics.",
+  "alt": "The first example illustrates the problem: A visible status message is not programmatically exposed to assistive technology. The second illustrates the repair: Expose status changes with suitable live status semantics, without moving focus solely to announce the update.",
+  "priority": 58,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Status",
+  "formTypes": [],
+  "keywords": [
+    "status",
+    "announce submission status"
+  ],
+  "related": [
+    "show-confirmed-submission-result"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Status",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Status",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A result that receives focus or changes context appropriately is not a status message under this criterion."
+  ],
+  "check": {
+    "target": "Element",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Status messages about submission progress or results that appear without a focus change.",
+    "observe": "Mock a delayed response, keep focus on the form, and inspect live status semantics and announcement on the progress or result update.",
+    "issue": "A visible status message is not programmatically exposed to assistive technology.",
+    "fact": "announceSubmissionStatusEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A visible status message is not programmatically exposed to assistive technology. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Expose status changes with suitable live status semantics, without moving focus solely to announce the update.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A result that receives focus or changes context appropriately is not a status message under this criterion.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Mock a delayed response, keep focus on the form, and inspect live status semantics and announcement on the progress or result update."
+    }
+  }
+}

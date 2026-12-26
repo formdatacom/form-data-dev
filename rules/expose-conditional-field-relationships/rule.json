@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "expose-conditional-field-relationships",
+  "title": "Explain conditional field relationships",
+  "summary": "Revealed fields can have ambiguous meaning. Make their relationship to the controlling choice clear.",
+  "alt": "The first example illustrates the problem: The revealed field has no visible or programmatically understandable connection to the triggering choice. The second illustrates the repair: Label and group the dependent field so its relationship to the controlling answer is clear.",
+  "priority": 79,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "AI readiness"
+  ],
+  "topic": "Conditional fields",
+  "formTypes": [],
+  "keywords": [
+    "conditional fields",
+    "expose conditional field relationships"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Conditional fields",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Conditional fields",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A clearly labeled revealed field in an understandable existing group need not use a special ARIA relationship."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Fields that appear or become required in response to another answer.",
+    "observe": "Toggle the controlling answer in a safe copy and inspect the revealed field, its label, grouping, and requirement.",
+    "issue": "The revealed field has no visible or programmatically understandable connection to the triggering choice.",
+    "fact": "exposeConditionalFieldRelationshipsEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The revealed field has no visible or programmatically understandable connection to the triggering choice. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Label and group the dependent field so its relationship to the controlling answer is clear.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A clearly labeled revealed field in an understandable existing group need not use a special ARIA relationship.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Toggle the controlling answer in a safe copy and inspect the revealed field, its label, grouping, and requirement."
+    }
+  }
+}
