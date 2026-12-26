@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { ROOT } from '@form-data-dev/catalog';
-import { defaultRules, lintHtml } from 'fddlint/node';
-import { collectFocusEvidence } from 'fddlint/playwright';
+import { defaultRules, lintHtml } from '@formdata/fddlint/node';
+import { collectFocusEvidence } from '@formdata/fddlint/playwright';
 import { browser } from './setup.js';
 
 const rules = (await defaultRules()).filter(({ rule }) => rule.id === 'visible-keyboard-focus');

@@ -1,4 +1,4 @@
-# Publishes the linter to npm as "fddlint". Run it by hand from the Actions tab, on main.
+# Publishes the linter to npm as "@formdata/fddlint". Run it by hand from the Actions tab, on main.
 #
 # A dry run (the default) builds, tests and tries the package without publishing.
 # Otherwise the package is *staged*: nobody can install it until a maintainer approves it
@@ -40,10 +40,10 @@ jobs:
         working-directory: packages/linter
         run: |
           version=$(node -p 'require("./package.json").version')
-          echo "Maintainers of fddlint on npm, if the name is taken:"
-          npm view fddlint maintainers || echo "none: the name is not registered"
-          if [ "$(npm view "fddlint@$version" version 2>/dev/null)" = "$version" ]; then
-            echo "fddlint@$version is already published. Raise the version."
+          echo "Maintainers of @formdata/fddlint on npm:"
+          npm view @formdata/fddlint maintainers || echo "none: the package is not published yet"
+          if [ "$(npm view "@formdata/fddlint@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "@formdata/fddlint@$version is already published. Raise the version."
             exit 1
           fi
       - name: Pack
@@ -58,7 +58,7 @@ jobs:
           status=0
           npx --no-install fddlint page.html || status=$?
           test "$status" = 1
-          node -e 'import("fddlint/node").then((m) => { if (!m.lintHtml) process.exit(1) })'
+          node -e 'import("@formdata/fddlint/node").then((m) => { if (!m.lintHtml) process.exit(1) })'
       - uses: actions/upload-artifact@v4
         with:
           name: fddlint

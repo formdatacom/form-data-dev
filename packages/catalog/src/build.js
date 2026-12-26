@@ -11,7 +11,7 @@ import { buildPrompt } from './prompt.js';
 import { buildShare, comparison, css, sharePage } from './share.js';
 import { renderVisual } from './visual.js';
 import { apiFiles, loadTools } from './api.js';
-import { active } from 'fddlint/node';
+import { active } from '@formdata/fddlint/node';
 
 const require = createRequire(import.meta.url);
 const stringify = (data) => JSON.stringify(data, null, 2) + '\n';

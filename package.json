@@ -17,7 +17,7 @@
     "validate": "node scripts/validate.js",
     "generate": "node scripts/generate.js",
     "dev": "yarn workspace @form-data-dev/site dev",
-    "build": "yarn workspace fddlint build && yarn workspace @form-data-dev/site build",
+    "build": "yarn workspace @formdata/fddlint build && yarn workspace @form-data-dev/site build",
     "preview": "node scripts/serve.js",
     "fddlint": "node packages/linter/bin/fddlint.js",
     "test": "node --test packages/*/test/*.test.js tests/*.test.js",
