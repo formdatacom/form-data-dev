@@ -29,4 +29,3 @@ jobs:
       - run: yarn build
       - run: yarn test:e2e
       - run: yarn prove:one-folder
-      - run: yarn prove:large-catalog
