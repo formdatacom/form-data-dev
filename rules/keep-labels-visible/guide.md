@@ -4,11 +4,7 @@ A name by itself doesn’t tell you whose name was requested. People checking a 
 
 ## How to fix it
 
-Keep a visible label beside or above the answer and associate it with the field.
-
-## Exception
-
-A floating label can work if it stays readable when the field is filled, including by autofill.
+Keep a visible label beside or above the field and connect it. A placeholder can still give an example.
 
 ## Quick test
 

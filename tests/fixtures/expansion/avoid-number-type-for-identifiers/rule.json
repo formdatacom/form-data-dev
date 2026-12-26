@@ -1,0 +1,77 @@
+{
+  "$schema": "../../../../spec/schemas/rule.schema.json",
+  "id": "avoid-number-type-for-identifiers",
+  "title": "Treat numeric identifiers as text",
+  "summary": "A number input can drop a leading zero from a code. Use a text input with a numeric keyboard.",
+  "alt": "The number input shows 2134 for the postcode. The text input keeps 02134.",
+  "priority": 100,
+  "impact": "high",
+  "weight": 3,
+  "categories": [
+    "Web standards",
+    "Validation"
+  ],
+  "topic": "Numbers",
+  "formTypes": [],
+  "keywords": [
+    "postcode",
+    "pin",
+    "inputmode"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Standard: number inputs",
+      "url": "https://html.spec.whatwg.org/multipage/input.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "HTML says number inputs are for values that are numbers, not codes made of digits.",
+    "references": [
+      {
+        "name": "HTML Standard: number inputs",
+        "url": "https://html.spec.whatwg.org/multipage/input.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A real quantity used in arithmetic, such as a number of guests, should use a number input."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Inputs that take digits",
+    "observe": "Find out whether the digits are a code or a quantity.",
+    "fact": "digits",
+    "values": {
+      "identifier": {
+        "means": "The digits are a code, such as a postcode, PIN or card number."
+      },
+      "quantity": {
+        "means": "The digits are an amount used in arithmetic.",
+        "outcome": "na"
+      }
+    },
+    "issue": "A code is entered in a number input.",
+    "decision": "Return na for quantities and controls that are not inputs. Fail a number input that takes a code and pass any other input type. Without evidence, leave a number input untested."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Sees the input type, not what the digits mean."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Same check on the rendered page."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Reads the code that uses the value."
+    }
+  }
+}

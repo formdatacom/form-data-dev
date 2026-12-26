@@ -42,6 +42,9 @@
     "long-answer-use-textarea",
     "show-date-format"
   ],
+  "exceptions": [
+    "A floating label can work if it stays readable when the field is filled, including by autofill."
+  ],
   "check": {
     "target": "Field",
     "mode": "observation",
@@ -66,9 +69,7 @@
       }
     },
     "issue": "No visible question remains in the filled state.",
-    "procedure": "Inspect the filled state in a local fixture. Check for a label that stays visible, including custom and floating labels. An accessible name alone does not show that the label is visible.",
-    "decision": "Return na for controls without a placeholder and for decorative placeholders. Fail absent and pass persistent. With no evidence, fail with medium confidence a field with no visible label candidate in the markup. An aria-label is not visible, so it does not count. Otherwise leave it untested.",
-    "fix": "Add a label that stays visible above the field. Keep the placeholder for an optional example."
+    "decision": "Return na for controls without a placeholder and for decorative placeholders. Fail absent and pass persistent. With no evidence, fail with medium confidence a field with no visible label candidate in the markup. An aria-label is not visible, so it does not count. Otherwise leave it untested."
   },
   "verification": {
     "source": {

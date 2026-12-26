@@ -37,6 +37,9 @@
   "related": [
     "keep-labels-visible"
   ],
+  "exceptions": [
+    "IDs in separate shadow roots can repeat, because each root is its own tree."
+  ],
   "check": {
     "target": "Field",
     "mode": "static",
@@ -46,9 +49,7 @@
     "applies": "Fields with an ID",
     "observe": "Look for another element with the same ID in the document.",
     "issue": "Another element uses this field’s ID.",
-    "procedure": "Collect every ID in the rendered document and compare them exactly, including upper and lower case.",
-    "decision": "Return na for a field without an ID. Fail a field when another element in the same tree has exactly the same ID. Otherwise pass.",
-    "fix": "Give each field its own id and point its label at it."
+    "decision": "Return na for a field without an ID. Fail a field when another element in the same tree has exactly the same ID. Otherwise pass."
   },
   "verification": {
     "source": {

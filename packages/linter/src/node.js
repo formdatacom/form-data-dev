@@ -26,7 +26,20 @@ export function parseHtml(html) {
   };
 }
 
-/** The rule ID is its slug. Outputs keep both names for consumers of either. */
+/** A section of guide.md or agent.md as one line of plain text. */
+const prose = (markdown, title) =>
+  (new RegExp(`^## ${title}\\r?\\n([^]*?)(?=^## |(?![^]))`, 'm').exec(markdown)?.[1] ?? '')
+    .replace(/^\s*(?:\d+\.|-)\s+/gm, '')
+    .replace(/\*\*|`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** The fix and the procedure are written once, in prose, and added to the contract here. */
+const compose = (rule, guide, agent) => ({
+  ...rule,
+  check: { ...rule.check, fix: prose(guide, 'How to fix it'), procedure: prose(agent, 'Test') },
+});
+
 /** Load every rule folder in a directory. Imports check.js, so only point this at trusted rules. */
 export async function loadRules(dir) {
   const rules = [];
@@ -34,11 +47,13 @@ export async function loadRules(dir) {
     const path = join(dir, entry.name);
     if (!entry.isDirectory() || !existsSync(join(path, 'rule.json'))) continue;
     const check = resolve(path, 'check.js');
+    const read = (file) => (existsSync(join(path, file)) ? readFileSync(join(path, file), 'utf8') : '');
+    const agent = read('agent.md');
     rules.push({
       dir: path,
-      rule: JSON.parse(readFileSync(join(path, 'rule.json'), 'utf8')),
+      rule: compose(JSON.parse(readFileSync(join(path, 'rule.json'), 'utf8')), read('guide.md'), agent),
       detector: existsSync(check) ? await import(`${pathToFileURL(check).href}?v=${statSync(check).mtimeMs}`) : null,
-      agent: readFileSync(join(path, 'agent.md'), 'utf8'),
+      agent,
     });
   }
   return rules.sort((a, b) => a.rule.id.localeCompare(b.rule.id, 'en'));

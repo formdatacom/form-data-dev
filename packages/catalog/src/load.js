@@ -1,11 +1,13 @@
 // Discovers rule folders and checks everything a maintainer would otherwise check by hand.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import Ajv from 'ajv';
 import { KINDS } from '@form-data-dev/linter';
 import { loadRules, parseHtml } from '@form-data-dev/linter/node';
 import { runCases } from './conformance.js';
 import { sections } from './markdown.js';
+import { parseFeature, stepTexts } from './scenarios.js';
 import { readJson, ROOT, vocabulary } from './project.js';
 import { visualProblems } from './visual.js';
 
@@ -25,8 +27,15 @@ export const schemaErrors = (name, data) => {
     }));
 };
 
-const GUIDE = ['Why', 'How to fix it', 'Exception', 'Quick test'];
+const GUIDE = ['Why', 'How to fix it', 'Quick test'];
+/** Scenarios for behaviour. The feature can stand alone; the other three make it executable and come together. */
+const FEATURE = 'tests/interaction/scenarios.feature';
+const RUNNABLE = ['tests/interaction/steps.js', 'tests/interaction/good.html', 'tests/interaction/bad.html'];
 const AGENT = ['Test', 'Evidence', 'Repair', 'Preserve', 'Verify', 'Escalate'];
+/** Only needed when there is something to record beyond the values in rule.json. */
+const OPTIONAL = ['Evidence'];
+/** The fix is shown in one line by linters and prompts. */
+const FIX_LENGTH = 200;
 const REQUIRED = ['rule.json', 'guide.md', 'agent.md', 'tests/cases.json', 'visual/bad.html', 'visual/good.html'];
 
 const walk = (dir, base = dir) =>
@@ -34,19 +43,39 @@ const walk = (dir, base = dir) =>
     e.isDirectory() ? walk(join(dir, e.name), base) : [relative(base, join(dir, e.name)).replaceAll('\\', '/')],
   );
 
-function fixtureProblems(html) {
+function fixtureProblems(html, { scripted = false } = {}) {
   const out = [];
   const page = parseHtml(html);
   for (const n of page.document.querySelectorAll('*')) {
-    if (/^(script|link|object|embed|base)$/.test(n.localName)) out.push(`<${n.localName}> is not allowed in a fixture.`);
+    if (/^(script|link|object|embed|base)$/.test(n.localName) && !(scripted && n.localName === 'script' && !n.hasAttribute('src'))) out.push(`<${n.localName}> is not allowed in a fixture.`);
     for (const a of n.attributes) {
-      if (a.name.startsWith('on')) out.push(`Inline handler ${a.name} is not allowed in a fixture.`);
+      if (!scripted && a.name.startsWith('on')) out.push(`Inline handler ${a.name} is not allowed in a fixture.`);
       if (/^(src|href|action|formaction|srcset|poster|data)$/.test(a.name) && !/^(#|about:|data:text\/html)/.test(a.value) && a.value)
         out.push(`${a.name}="${a.value}" points outside the fixture.`);
     }
   }
   if (/url\(|@import/i.test(html)) out.push('CSS in a fixture cannot load resources.');
   page.close();
+  return out;
+}
+
+function interactionProblems({ rule, dir, interaction }) {
+  const present = RUNNABLE.filter((f) => existsSync(join(dir, f)));
+  if (!interaction) return present.map((f) => [f, '', `Add ${FEATURE} beside it.`]);
+  const out = [];
+  if (!rule.check.capabilities.includes('browser-interaction'))
+    out.push(['rule.json', '/check/capabilities', 'A rule with scenarios needs browser-interaction.']);
+  if (present.length && present.length < RUNNABLE.length)
+    for (const f of RUNNABLE.filter((f) => !present.includes(f))) out.push([f, '', 'Required to run the scenarios.']);
+  try {
+    const texts = stepTexts(parseFeature(interaction.feature));
+    if (interaction.steps)
+      for (const text of texts) if (typeof interaction.steps[text] !== 'function') out.push([RUNNABLE[0], '', `No step for "${text}".`]);
+  } catch (error) {
+    out.push([FEATURE, '', error.message]);
+  }
+  for (const side of ['good', 'bad'])
+    if (interaction[side]) for (const m of fixtureProblems(interaction[side], { scripted: true })) out.push([`tests/interaction/${side}.html`, '', m]);
   return out;
 }
 
@@ -71,7 +100,7 @@ export async function loadCatalog(dir = process.env.RULES_DIR || join(ROOT, 'rul
         broken.add(slug);
       }
     for (const file of files) {
-      if (![...REQUIRED, 'check.js'].includes(file) && !/^tests\/[a-z0-9-]+\.html$/.test(file) && !/^i18n\//.test(file))
+      if (![...REQUIRED, 'check.js', FEATURE, ...RUNNABLE].includes(file) && !/^tests\/[a-z0-9-]+\.html$/.test(file) && !/^i18n\//.test(file))
         report(slug, file, '', 'Unexpected file.');
       if (/\bTODO\b/.test(readFileSync(join(dir, slug, file), 'utf8'))) report(slug, file, '', 'Replace the TODO placeholder.');
     }
@@ -91,10 +120,17 @@ export async function loadCatalog(dir = process.env.RULES_DIR || join(ROOT, 'rul
   // A structurally broken rule cannot be loaded, so stop with the errors that explain why.
   if (broken.size) return { entries: [], problems };
 
-  const entries = (await loadRules(dir)).map((e) => {
+  const entries = await Promise.all((await loadRules(dir)).map(async (e) => {
     const read = (file) => readFileSync(join(e.dir, file), 'utf8');
+    const optional = (file) => (existsSync(join(e.dir, file)) ? read(file) : null);
+    const interaction = optional(FEATURE) && { feature: optional(FEATURE), good: optional(RUNNABLE[1]), bad: optional(RUNNABLE[2]) };
+    if (interaction && existsSync(join(e.dir, RUNNABLE[0]))) {
+      const file = pathToFileURL(resolve(e.dir, RUNNABLE[0]));
+      interaction.steps = (await import(`${file.href}?v=${statSync(file).mtimeMs}`)).default;
+    }
     return {
       ...e,
+      interaction,
       slug: relative(dir, e.dir),
       guide: read('guide.md'),
       visual: { bad: read('visual/bad.html'), good: read('visual/good.html') },
@@ -102,7 +138,7 @@ export async function loadCatalog(dir = process.env.RULES_DIR || join(ROOT, 'rul
         ...c, name: c.name ?? c.file.slice(6, -5), html: read.call(null, existsSync(join(e.dir, c.file)) ? c.file : 'tests/cases.json'), missing: !existsSync(join(e.dir, c.file)),
       })),
     };
-  });
+  }));
 
   const names = new Map(), ids = new Set(entries.map((e) => e.rule.id)), facts = new Map();
   for (const { rule, slug } of entries) {
@@ -132,10 +168,13 @@ export async function loadCatalog(dir = process.env.RULES_DIR || join(ROOT, 'rul
 
     for (const [file, text, wanted] of [['guide.md', guide, GUIDE], ['agent.md', agent, AGENT]]) {
       const found = sections(text);
-      if (Object.keys(found).join() !== wanted.join()) at(file, '', `Use exactly these headings in order: ${wanted.join(', ')}.`);
+      const expected = wanted.filter((h) => h in found || !OPTIONAL.includes(h));
+      if (Object.keys(found).join() !== expected.join()) at(file, '', `Use exactly these headings in order: ${wanted.join(', ')}.${file === 'agent.md' ? ' Evidence is optional.' : ''}`);
       for (const [title, body] of Object.entries(found)) if (!body) at(file, title, 'Section is empty.');
       if (/^---$|<[a-z]+[ >]/im.test(text.replace(/`[^`]*`/g, ''))) at(file, '', 'Use Markdown only, without raw HTML.');
     }
+
+    if (rule.check.fix.length > FIX_LENGTH) at('guide.md', 'How to fix it', `Keep it under ${FIX_LENGTH} characters.`);
 
     for (const side of ['bad', 'good']) for (const m of visualProblems(visual[side])) at(`visual/${side}.html`, '', m);
     if (visual.bad.trim() === visual.good.trim()) at('visual/good.html', '', 'Both sides of the comparison are identical.');
@@ -147,6 +186,8 @@ export async function loadCatalog(dir = process.env.RULES_DIR || join(ROOT, 'rul
       if (rule.check.mode === 'manual') at('check.js', '', 'A manual rule has no detector. Change check.mode or remove this file.');
     } else if (rule.check.mode !== 'manual') at('check.js', '', `Mode ${rule.check.mode} needs a detector. Use manual if there is none.`);
     if (!detector) for (const [v, d] of Object.entries(rule.check.values || {})) if (!d.outcome) at('rule.json', `/check/values/${v}/outcome`, 'A manual rule needs an outcome for every value.');
+
+    for (const m of interactionProblems(entry)) at(...m);
 
     const seen = new Set();
     const wanted = new Set(['pass', 'fail', 'na']);

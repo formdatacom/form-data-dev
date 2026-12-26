@@ -49,6 +49,10 @@ const override = `<!-- fddlint-disable-next ${rule.id} -- reason -->`;
         <summary>Full agent instructions</summary>
         <div class="agent-text" v-html="rule.agentHtml" />
       </details>
+      <details v-if="rule.scenarios">
+        <summary>Behaviour scenarios</summary>
+        <pre class="scroll" tabindex="0" role="region" aria-label="Behaviour scenarios"><code>{{ rule.scenarios }}</code></pre>
+      </details>
       <details>
         <summary>Technical specification</summary>
         <dl class="defs">

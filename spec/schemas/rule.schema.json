@@ -175,6 +175,17 @@
       },
       "additionalProperties": false
     },
+    "exceptions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "description": "Legitimate exceptions, one plain sentence or two each."
+    },
     "check": {
       "type": "object",
       "required": [
@@ -184,9 +195,7 @@
         "applies",
         "observe",
         "issue",
-        "procedure",
-        "decision",
-        "fix"
+        "decision"
       ],
       "properties": {
         "target": {
@@ -218,6 +227,7 @@
               "source-code",
               "rendered-state",
               "keyboard-interaction",
+              "browser-interaction",
               "error-state",
               "multi-step-flow"
             ]
@@ -233,10 +243,6 @@
           "minLength": 1
         },
         "issue": {
-          "type": "string",
-          "minLength": 1
-        },
-        "procedure": {
           "type": "string",
           "minLength": 1
         },
@@ -279,12 +285,6 @@
             "additionalProperties": false
           },
           "description": "Every accepted evidence value. Give an outcome when the value alone decides the result. Leave it out when markup matters too."
-        },
-        "fix": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 200,
-          "description": "The recommended repair, in one or two sentences."
         }
       },
       "additionalProperties": false,

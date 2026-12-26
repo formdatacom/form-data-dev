@@ -6,7 +6,7 @@
 
 ## Evidence
 
-Record `cardinality: one` or `cardinality: many` and cite the code or the person who confirmed it. Wording such as “choose one” is a hint, not evidence.
+Cite the code or the person who confirmed it. Wording such as “choose one” is a hint, not evidence.
 
 ## Repair
 

@@ -39,6 +39,9 @@
     "keep-labels-visible",
     "make-error-messages-specific"
   ],
+  "exceptions": [
+    "A date picker that clearly displays the selected month in words may already resolve the ambiguity."
+  ],
   "check": {
     "target": "Field",
     "mode": "observation",
@@ -64,9 +67,7 @@
       }
     },
     "issue": "Date order remains ambiguous in context.",
-    "procedure": "Review free-text date fields with no visible format hint. Check the parser, the page language and the surrounding instructions. Never infer the required order from the label or the sample value alone.",
-    "decision": "Return na for controls that are not free text and for pickers. Fail ambiguous and pass explained. With no evidence, fail with medium confidence a field that has autocomplete bday or an English label with the word date or birthday, unless the label or linked description already gives a day and month order. Return na for an English-labelled field with no date word and no date-like example. Anything else is untested.",
-    "fix": "State the order next to the label, such as “Day/month/year”, or use a date picker."
+    "decision": "Return na for controls that are not free text and for pickers. Fail ambiguous and pass explained. With no evidence, fail with medium confidence a field that has autocomplete bday or an English label with the word date or birthday, unless the label or linked description already gives a day and month order. Return na for an English-labelled field with no date word and no date-like example. Anything else is untested."
   },
   "verification": {
     "source": {

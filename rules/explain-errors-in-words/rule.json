@@ -43,6 +43,9 @@
     "make-error-messages-specific",
     "visible-keyboard-focus"
   ],
+  "exceptions": [
+    "An error summary can supply the words if it clearly identifies the field and is easy to find."
+  ],
   "check": {
     "target": "Field",
     "mode": "observation",
@@ -68,9 +71,7 @@
       }
     },
     "issue": "The observed error is conveyed by colour alone.",
-    "procedure": "Compare the valid and invalid states in a test fixture. Look for visible text, linked summaries and programmatic descriptions. A red border alone does not prove that an error occurred.",
-    "decision": "Return na for fields not marked aria-invalid and for fields that are not in error. Fail colour-only and pass written. With no evidence, review an invalid field that has no linked message and leave one with a linked message untested.",
-    "fix": "Add a written message next to the field and link it with aria-describedby."
+    "decision": "Return na for fields not marked aria-invalid and for fields that are not in error. Fail colour-only and pass written. With no evidence, review an invalid field that has no linked message and leave one with a linked message untested."
   },
   "verification": {
     "source": {

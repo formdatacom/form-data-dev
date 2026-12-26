@@ -4,11 +4,7 @@ A thin change in border colour is easy to miss. Even if you see it, the border g
 
 ## How to fix it
 
-Add a written error near the field and connect it to the input so assistive technology can announce it.
-
-## Exception
-
-An error summary can supply the words if it clearly identifies the field and is easy to find.
+Write the error next to the field and connect it with `aria-describedby`, so assistive technology can announce it.
 
 ## Quick test
 

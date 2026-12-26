@@ -6,7 +6,7 @@
 
 ## Evidence
 
-Record `errorCues: colour-only` when colour is the only difference, or `written` when visible text names the field and the problem. Include error summaries at the top of the form. Use `not-error` when the red border is only styling.
+Look for error summaries at the top of the form too.
 
 ## Repair
 

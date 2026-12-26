@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, wri
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
-import { FORMATS, generate, loadCatalog, loadProject, ROOT, validator } from '../src/index.js';
+import { FORMATS, generate, loadCatalog, loadProject, parseFeature, ROOT, validator } from '../src/index.js';
 
 const temp = mkdtempSync(join(tmpdir(), 'form-data-catalog-'));
 after(() => rmSync(temp, { recursive: true, force: true }));
@@ -43,7 +43,7 @@ const RULES = {
   'a rule version': [({ rule }) => rule((r) => { r.version = '0.2.0'; }), /additional properties \(version\)/],
   'a review status': [({ rule }) => rule((r) => { r.review = { status: 'reviewed' }; }), /additional properties \(review\)/],
   'a visitor for the wrong target': [({ edit }) => edit('check.js', (s) => s.replace('visitField', 'visitForm')), /Export visitField/],
-  'a missing guide section': [({ edit }) => edit('guide.md', (s) => s.replace('## Exception', '## Other')), /exactly these headings/],
+  'a missing guide section': [({ edit }) => edit('guide.md', (s) => s.replace('## Quick test', '## Other')), /exactly these headings/],
   'raw HTML in prose': [({ edit }) => edit('guide.md', (s) => s + '\n<img src=x onerror=alert(1)>'), /without raw HTML/],
   'a script in a visual': [({ edit }) => edit('visual/bad.html', (s) => s + '<script>1</script>'), /<script> is not allowed/],
   'a handler in a visual': [({ edit }) => edit('visual/bad.html', (s) => s.replace('<form', '<form onclick="x"')), /onclick is not allowed/],
@@ -132,7 +132,8 @@ test('the scaffolder creates a folder that validation rejects until it is finish
   const rules = join(temp, 'scaffold');
   for (const mode of ['static', 'context', 'observation', 'manual']) {
     cpSync(join(ROOT, 'rules'), join(rules, mode), { recursive: true });
-    const text = execFileSync(process.execPath, ['scripts/new-rule.js', 'my-new-rule', '--mode', mode, '--dir', join(rules, mode)], { cwd: ROOT, encoding: 'utf8' });
+    const extra = mode === 'manual' ? ['--interaction'] : [];
+    const text = execFileSync(process.execPath, ['scripts/new-rule.js', 'my-new-rule', '--mode', mode, ...extra, '--dir', join(rules, mode)], { cwd: ROOT, encoding: 'utf8' });
     assert.match(text, /Created my-new-rule/);
     const { problems } = await loadCatalog(join(rules, mode));
     assert.ok(problems.length && problems.every((p) => p.rule === 'my-new-rule'), JSON.stringify(problems));
@@ -140,3 +141,43 @@ test('the scaffolder creates a folder that validation rejects until it is finish
   assert.equal(spawnSync(process.execPath, ['scripts/new-rule.js', 'Bad Name'], { cwd: ROOT }).status, 1);
 });
 
+
+test('exceptions and the generated procedure and fix reach consumers', () => {
+  const rule = json('public/api/catalog.json').rules.find((r) => r.id === 'reuse-delivery-address');
+  assert.ok(rule.exceptions.length && rule.check.procedure && rule.check.fix);
+  for (const f of ['prompt.md', 'agent.md']) assert.ok(read(`public/rules/${rule.id}/${f}`).includes(rule.exceptions[0]), f);
+  assert.ok(json(`data/rules/${rule.id}.json`).guide.some((s) => s.title === 'Exception'));
+});
+
+const SAMPLES = join(ROOT, 'tests/fixtures/expansion');
+
+test('the sample rules are valid and their scenarios are published', async () => {
+  const dir = join(temp, 'samples');
+  await generate({ outDir: dir, rulesDir: SAMPLES, project: loadProject({}) });
+  const base = 'public/rules/clear-resolved-errors';
+  assert.match(read(`${base}/scenarios.feature`, dir), /Scenario: Correcting/);
+  assert.match(read(`${base}/prompt.md`, dir), /## Behaviour scenarios/);
+  assert.ok(json(`${base}/interaction.json`, dir).bad.includes('<script>'));
+  assert.ok(json('public/api/catalog.json', dir).rules.find((r) => r.id === 'allow-paste-authentication').scenarios);
+});
+
+test('a scenario file needs steps that end in an expectation', () => {
+  assert.throws(() => parseFeature('Feature: x'), /at least one Scenario/);
+  assert.throws(() => parseFeature('Scenario: x\n  Given a'), /needs a Then/);
+  assert.throws(() => parseFeature('Scenario: x\n  Click the button'), /Line 2/);
+  assert.equal(parseFeature('Scenario: x\n  Then a\n  And b').scenarios[0].steps[1].kind, 'Then');
+});
+
+const INTERACTIONS = {
+  'a step with no definition': [(edit) => edit('tests/interaction/scenarios.feature', (s) => s + '  And nothing defines this\n'), /nothing defines this/],
+  'an outside script in a scenario page': [(edit) => edit('tests/interaction/good.html', (s) => s + '<script src="https://x.test/a.js"></script>'), /good\.html/],
+  'scenarios without the capability': [(edit) => edit('rule.json', (s) => s.replace('"browser-interaction",', '"markup",')), /browser-interaction/],
+};
+for (const [name, [change, expected]] of Object.entries(INTERACTIONS))
+  test(`rejects ${name}`, async () => {
+    const dir = join(temp, `case-${n++}`);
+    cpSync(join(SAMPLES, 'clear-resolved-errors'), join(dir, 'clear-resolved-errors'), { recursive: true });
+    change((f, fn) => { const at = join(dir, 'clear-resolved-errors', f); writeFileSync(at, fn(readFileSync(at, 'utf8'))); });
+    const { problems } = await loadCatalog(dir);
+    assert.match(problems.map((p) => `${p.file} ${p.message}`).join('\n'), expected);
+  });

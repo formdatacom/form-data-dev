@@ -1,7 +1,7 @@
 // The copyable test-and-fix prompt. Assembled from the contract and agent.md, never written by hand.
 const REPLY = 'Finish with a short report: targets checked, status of each one, evidence and where it came from, files changed, and anything still untested.';
 
-export function buildPrompt({ rule, agent }, project) {
+export function buildPrompt({ rule, agent, interaction }, project) {
   const c = rule.check;
   const evidence = c.fact
     ? `## Evidence values\n\nThe rule needs one fact per ${c.target.toLowerCase()}, named \`${c.fact}\`.\n\n${Object.entries(c.values).map(([v, d]) => `- \`${v}\`: ${d.means}${d.outcome ? ` Result: ${d.outcome}.` : ' The markup decides the result.'}`).join('\n')}\n- \`not-applicable\`: The rule does not apply to this target. Result: na.\n`
@@ -13,7 +13,7 @@ Rule: ${rule.id}
 ${rule.summary}
 
 Applies to: ${c.applies}.
-Decision: ${c.decision}
+Decision: ${c.decision}${rule.exceptions ? `\nExceptions, which are not mistakes:\n${rule.exceptions.map((e) => `- ${e}`).join('\n')}` : ''}
 Recommended fix: ${c.fix}
 Lesson: ${project.siteUrl}/rules/${rule.id}/
 
@@ -23,7 +23,7 @@ Respect \`fddlint-disable-next ${rule.id}\` comments: report those targets as su
 
 ${evidence}
 ${agent.trim()}
-
+${interaction ? `\n## Behaviour scenarios\n\nRun these against a safe copy of the form, with made-up data.\n\n\`\`\`gherkin\n${interaction.feature.trim()}\n\`\`\`\n` : ''}
 ## Report
 
 ${REPLY}

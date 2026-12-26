@@ -4,11 +4,7 @@ A guest can enter a valid date and still book the wrong night. A format error wo
 
 ## How to fix it
 
-Show the order before someone types. For a booking summary, spell out the month so the guest can check it.
-
-## Exception
-
-A date picker that clearly displays the selected month in words may already resolve the ambiguity.
+State the order before someone types, such as “Day/month/year”. In a summary, spell out the month.
 
 ## Quick test
 

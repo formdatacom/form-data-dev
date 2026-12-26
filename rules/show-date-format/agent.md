@@ -6,7 +6,7 @@
 
 ## Evidence
 
-Record `dateOrder: ambiguous` when no visible text gives the order, and `explained` when a hint or written-out month does. Use `picker` for a calendar that shows the month in words. Note the page language and locale. Never guess the order from a sample such as 04/05/2027.
+Note the page language and locale. Never guess the order from a sample such as 04/05/2027.
 
 ## Repair
 

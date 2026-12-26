@@ -32,6 +32,10 @@
     "single-choice-use-radio",
     "describe-final-button-action"
   ],
+  "exceptions": [
+    "When someone returns to edit a saved answer, show their previous choice.",
+    "A harmless preference, such as sort order, can have a sensible default."
+  ],
   "check": {
     "target": "Group",
     "mode": "context",
@@ -55,9 +59,7 @@
       }
     },
     "issue": "A fresh decision has a preselected answer.",
-    "procedure": "Check the initial state in a clean session. Exclude saved answers and preferences with a meaningful default.",
-    "decision": "Return na for fewer than two radios, saved answers and meaningful defaults. Leave groups that mix several radio names untested. Pass a same-name group with nothing checked. For a fresh decision, fail one with any option checked. With no evidence, review with low confidence a checked answer to an English question that asks the person about themselves, and otherwise leave it untested.",
-    "fix": "Remove the checked attribute so people choose for themselves."
+    "decision": "Return na for fewer than two radios, saved answers and meaningful defaults. Leave groups that mix several radio names untested. Pass a same-name group with nothing checked. For a fresh decision, fail one with any option checked. With no evidence, review with low confidence a checked answer to an English question that asks the person about themselves, and otherwise leave it untested."
   },
   "verification": {
     "source": {

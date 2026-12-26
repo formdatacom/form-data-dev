@@ -6,7 +6,7 @@
 
 ## Evidence
 
-Record `focusComparison: identical` when stable pixels match and `changed` when they differ. Use `clear-indicator` only after looking at the focused field and judging that the change is easy to see. `outline: none` in CSS is not evidence. The `collectFocusEvidence` helper in the reference linter gathers the first two values.
+Record a clear indicator only after you look at the focused field. `outline: none` in CSS is not evidence. The `collectFocusEvidence` helper in the reference linter compares the screenshots.
 
 ## Repair
 

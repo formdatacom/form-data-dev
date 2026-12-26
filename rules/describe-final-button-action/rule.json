@@ -35,6 +35,9 @@
     "reuse-delivery-address",
     "avoid-preselected-personal-answers"
   ],
+  "exceptions": [
+    "“Continue” is fine when the button only moves to another step and nothing is committed."
+  ],
   "check": {
     "target": "Button",
     "mode": "context",
@@ -55,9 +58,7 @@
       }
     },
     "issue": "The button places an order, but its caption suggests another step.",
-    "procedure": "Verify the outcome in code or documentation. A caption or a submit type alone cannot show that an action is final. Never trigger a transaction to find out.",
-    "decision": "Return na for buttons that do not submit and for navigation to another step. For a button that places an order, compare the visible caption after trimming, collapsing spaces and ignoring case. In English or undeclared content, fail Continue or Next and pass Place order or Place your order. Review every other caption. With no evidence, review with low confidence a Continue or Next button in a form that asks for card details, and otherwise leave it untested.",
-    "fix": "Name what the button does, such as “Place order” or “Pay £48”."
+    "decision": "Return na for buttons that do not submit and for navigation to another step. For a button that places an order, compare the visible caption after trimming, collapsing spaces and ignoring case. In English or undeclared content, fail Continue or Next and pass Place order or Place your order. Review every other caption. With no evidence, review with low confidence a Continue or Next button in a form that asks for card details, and otherwise leave it untested."
   },
   "verification": {
     "source": {

@@ -4,11 +4,7 @@ When you move through a form with Tab, you need to see which field will receive 
 
 ## How to fix it
 
-Keep the browser’s focus indicator or provide a clearly visible alternative. Check it against the backgrounds used on the page.
-
-## Exception
-
-A border or background change can also identify focus if the change is easy to see.
+Keep the browser’s focus indicator, or provide one that is clearly different from the resting state.
 
 ## Quick test
 

@@ -39,6 +39,9 @@
   "related": [
     "describe-final-button-action"
   ],
+  "exceptions": [
+    "A gift order may need a different billing address. Keep that option available."
+  ],
   "check": {
     "target": "Group",
     "mode": "observation",
@@ -63,9 +66,7 @@
       }
     },
     "issue": "The same address has to be entered again.",
-    "procedure": "Review repeated address groups across authorized steps. Report a failure only when no reuse option is visible. Keep different recipients apart.",
-    "decision": "Fail repeat-required and pass offered. Return na when the group asks for a different address, or when it has fewer than two text-entry fields and no evidence was supplied. With no evidence, fail with medium confidence a billing fieldset that sits in the same form as a typed delivery or shipping fieldset with no same-address option. Anything else is untested.",
-    "fix": "Offer “Same as delivery address” and keep the fields editable."
+    "decision": "Fail repeat-required and pass offered. Return na when the group asks for a different address, or when it has fewer than two text-entry fields and no evidence was supplied. With no evidence, fail with medium confidence a billing fieldset that sits in the same form as a typed delivery or shipping fieldset with no same-address option. Anything else is untested."
   },
   "verification": {
     "source": {

@@ -6,7 +6,7 @@
 
 ## Evidence
 
-Record `filledLabel: absent` or `filledLabel: persistent` from the rendered, filled form. Use `decorative` only when the question is asked elsewhere in view. An `aria-label` is not visible and does not count. Note the viewport, because floating labels often fail on narrow screens.
+Record what you see in the rendered, filled form. An `aria-label` is not visible and does not count. Note the viewport, because floating labels often fail on narrow screens.
 
 ## Repair
 

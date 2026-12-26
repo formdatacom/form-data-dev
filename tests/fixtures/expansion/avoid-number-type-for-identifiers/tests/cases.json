@@ -1,0 +1,32 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "input",
+    "facts": {
+      "digits": "identifier"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "input",
+    "facts": {
+      "digits": "identifier"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "input",
+    "facts": {
+      "digits": "quantity"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "input",
+    "facts": {},
+    "expected": "untested"
+  }
+]

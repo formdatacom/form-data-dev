@@ -4,11 +4,7 @@ If ticking Afternoon quietly unticks Morning, the form behaves differently from 
 
 ## How to fix it
 
-Use a group of radio buttons for mutually exclusive choices. Give the group a clear question.
-
-## Exception
-
-If customers can choose every slot that suits them, allow several answers and say so.
+Use radio buttons that share one name, in a fieldset with the question as its legend.
 
 ## Quick test
 

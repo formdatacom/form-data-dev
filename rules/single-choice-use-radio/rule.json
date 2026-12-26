@@ -33,6 +33,9 @@
   "related": [
     "avoid-preselected-personal-answers"
   ],
+  "exceptions": [
+    "If customers can choose every slot that suits them, allow several answers and say so."
+  ],
   "check": {
     "target": "Group",
     "mode": "context",
@@ -53,9 +56,7 @@
       }
     },
     "issue": "Multiple checkboxes represent a single allowed choice.",
-    "procedure": "Review groups of checkboxes with wording that asks for one choice. Confirm the business rule in code or with the owner before recommending a change.",
-    "decision": "Return na for fewer than two choices or when several answers are allowed. For one answer, fail a set made only of checkboxes, and pass radios that share one non-empty name and one form owner. Leave mixed or differently named controls untested. With no evidence, fail with medium confidence a checkbox set whose English prompt says choose one, select one or pick one, but not one or more. Anything else is untested.",
-    "fix": "Use radio buttons that share one name, inside a fieldset with the question as its legend."
+    "decision": "Return na for fewer than two choices or when several answers are allowed. For one answer, fail a set made only of checkboxes, and pass radios that share one non-empty name and one form owner. Leave mixed or differently named controls untested. With no evidence, fail with medium confidence a checkbox set whose English prompt says choose one, select one or pick one, but not one or more. Anything else is untested."
   },
   "verification": {
     "source": {

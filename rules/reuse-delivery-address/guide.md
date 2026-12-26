@@ -4,11 +4,7 @@ A customer who has just typed an address has to repeat the work. One small typin
 
 ## How to fix it
 
-Let people reuse the address they entered earlier in the same checkout. Show what will be used and let them edit it.
-
-## Exception
-
-A gift order may need a different billing address. Keep that option available.
+Offer “Same as delivery address”. Show what will be used and keep it editable.
 
 ## Quick test
 

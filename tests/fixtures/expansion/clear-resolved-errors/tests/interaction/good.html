@@ -1,0 +1,14 @@
+<!doctype html>
+<form novalidate>
+  <label for="email">Email</label>
+  <input id="email" type="email" aria-describedby="email-error">
+  <p id="email-error" role="alert" hidden>Enter an email address, such as name@example.com.</p>
+</form>
+<script>
+  const input = document.getElementById('email');
+  const error = document.getElementById('email-error');
+  input.addEventListener('blur', () => {
+    const bad = !input.validity.valid;
+    if (bad) { input.setAttribute('aria-invalid', 'true'); error.hidden = false; } else { input.removeAttribute("aria-invalid"); error.hidden = true; }
+  });
+</script>

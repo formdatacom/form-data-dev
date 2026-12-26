@@ -4,11 +4,7 @@ A skipped question can look exactly like a deliberate “No”. The organiser ma
 
 ## How to fix it
 
-Leave the options unselected when you need a conscious decision. If an answer is essential, ask for it before continuing.
-
-## Exception
-
-When someone returns to edit a saved answer, show their previous choice.
+Remove the preselection so people choose for themselves. If an answer is essential, ask for it before continuing.
 
 ## Quick test
 

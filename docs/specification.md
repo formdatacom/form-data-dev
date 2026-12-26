@@ -28,9 +28,20 @@ These fields live under `check` in every rule.
 | `observe` | How to obtain the fact |
 | `decision` | The full decision, in words |
 | `issue` | The message for a failure |
+| `procedure` | How to test by hand or with an agent |
 | `fix` | The recommended repair |
 
+The catalog generates `procedure` and `fix` from the rule's agent instructions and guide.
+
 When a value has an `outcome`, a scanner can use it directly. When it has none, the markup matters too, and `decision` explains how to combine them. A target excluded by the markup stays `na` even when evidence is supplied.
+
+## Exceptions
+
+A rule may list `exceptions`: legitimate cases where its advice does not apply, in plain words. Check them before reporting a failure. A target that falls under one is not a failure.
+
+## Behaviour scenarios
+
+A rule about behaviour, such as blocked paste, may carry Gherkin `scenarios`. They describe what to do on a safe copy of the form and what should happen. Run them with any tool, or follow them by hand. Never run them against a live form. If you cannot interact with the form, report `untested`.
 
 ## Targets
 

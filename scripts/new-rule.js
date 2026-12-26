@@ -11,11 +11,12 @@ const { values: o, positionals: [slug] } = parseArgs({
     target: { type: 'string', default: 'Field' },
     mode: { type: 'string', default: 'context' },
     dir: { type: 'string', default: join(ROOT, 'rules') },
+    interaction: { type: 'boolean', default: false },
   },
 });
 const stop = (message) => { console.error(message); process.exit(1); };
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug || ''))
-  stop('Usage: yarn new-rule <slug> [--title "Use an instruction"] [--target Field] [--mode context]\nThe slug uses lowercase words joined by hyphens.');
+  stop('Usage: yarn new-rule <slug> [--title "Use an instruction"] [--target Field] [--mode context] [--interaction]\nThe slug uses lowercase words joined by hyphens.');
 if (!(o.target in vocabulary.targets)) stop(`Unknown target ${o.target}. Use ${Object.keys(vocabulary.targets).join(', ')}.`);
 if (!(o.mode in vocabulary.modes)) stop(`Unknown mode ${o.mode}. Use ${Object.keys(vocabulary.modes).join(', ')}.`);
 const dir = join(o.dir, slug);
@@ -40,8 +41,9 @@ const rule = {
   categories: ['Usability'], topic: 'TODO', formTypes: [], keywords: ['TODO'], related: [],
   sources: [{ title: 'TODO', url: 'https://example.com/TODO' }],
   guidance: { type: 'recommendation', note: 'TODO Say what this advice rests on and where it stops.', references: [] },
+  exceptions: ['TODO Name a case where the advice does not apply.'],
   check: {
-    target: o.target, mode: o.mode, capabilities: [isStatic ? 'markup' : 'owner-context'],
+    target: o.target, mode: o.mode, capabilities: [isStatic ? 'markup' : 'owner-context', ...(o.interaction ? ['browser-interaction'] : [])],
     applies: 'TODO Which elements are in scope',
     observe: 'TODO How to find out what is true for one element',
     ...(isStatic ? {} : {
@@ -53,9 +55,7 @@ const rule = {
       },
     }),
     issue: 'TODO State the confirmed problem.',
-    procedure: 'TODO Describe how a person or tool collects the evidence.',
     decision: 'TODO Say when to return na, untested, fail, pass and review.',
-    fix: 'TODO State the recommended repair.',
   },
   verification: Object.fromEntries(['source', 'browser', 'agent'].map((m) => [m, { support: 'partial', note: 'TODO What this method can establish.' }])),
 };
@@ -68,12 +68,18 @@ const cases = [
 
 const files = {
   'rule.json': JSON.stringify(rule, null, 2),
-  'guide.md': headings(['Why', 'How to fix it', 'Exception', 'Quick test']),
+  'guide.md': headings(['Why', 'How to fix it', 'Quick test']),
   'agent.md': headings(['Test', 'Evidence', 'Repair', 'Preserve', 'Verify', 'Escalate']),
   'visual/bad.html': '<form><label for="a">TODO</label><input id="a"></form>',
   'visual/good.html': '<form><label for="a">TODO</label><input id="a"></form>',
   'tests/cases.json': JSON.stringify(cases, null, 2),
   ...Object.fromEntries(cases.map((c) => [c.file, '<form><!-- TODO --></form>'])),
+  ...(o.interaction ? {
+    'tests/interaction/scenarios.feature': 'Feature: TODO\n\nScenario: TODO\n  Given TODO\n  When TODO\n  Then TODO',
+    'tests/interaction/steps.js': "// One Playwright action or assertion for each sentence in scenarios.feature.\nexport default {\n  TODO: async (page) => {},\n};",
+    'tests/interaction/good.html': '<form><!-- TODO --></form>',
+    'tests/interaction/bad.html': '<form><!-- TODO --></form>',
+  } : {}),
   ...(o.mode === 'manual' ? {} : {
     'check.js': `export function visit${o.target}(node${isStatic ? '' : ', { fact }'}) {\n  // TODO Follow the decision in rule.json.\n  ${isStatic ? "return 'na';" : "return fact ? 'review' : 'untested';"}\n}`,
   }),

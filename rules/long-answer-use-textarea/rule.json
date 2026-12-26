@@ -34,6 +34,9 @@
     "keep-labels-visible",
     "show-date-format"
   ],
+  "exceptions": [
+    "A short answer like a gate code fits comfortably on one line."
+  ],
   "check": {
     "target": "Field",
     "mode": "context",
@@ -53,9 +56,7 @@
       }
     },
     "issue": "Long prose is expected but the control accepts one line.",
-    "procedure": "Look for a single-line text control with a prompt that invites a long answer. Exclude short identifiers, subject lines and prompts that ask for a short answer. Confirm the expected length before reporting a failure.",
-    "decision": "Return na when the answer is short. Pass a textarea. Fail a single-line text input when a long answer is confirmed. With no evidence, and only in English or undeclared content: return na when the label asks for a short answer such as a name, subject or code, and fail with medium confidence when it asks for instructions, comments, feedback, a description, a message, notes or details. Anything else is untested.",
-    "fix": "Replace the single-line input with a textarea and keep its name and label."
+    "decision": "Return na when the answer is short. Pass a textarea. Fail a single-line text input when a long answer is confirmed. With no evidence, and only in English or undeclared content: return na when the label asks for a short answer such as a name, subject or code, and fail with medium confidence when it asks for instructions, comments, feedback, a description, a message, notes or details. Anything else is untested."
   },
   "verification": {
     "source": {

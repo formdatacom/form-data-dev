@@ -6,7 +6,7 @@
 
 - [ ] It covers one mistake and does not duplicate an existing rule
 - [ ] A source supports the advice, and the page makes no unsupported claims
-- [ ] The exception is real, and I described likely false positives below
+- [ ] The exceptions are real, and I described likely false positives below
 - [ ] Both examples differ only in the lesson and use fictional data
 - [ ] The decision, the cases and the detector agree
 - [ ] Authority, impact, weight, priority and verification support are honest
@@ -17,7 +17,7 @@
 ## Checks
 
 - [ ] I have the right to share this under the project's licences (MIT for rules, code, tests and docs; CC BY 4.0 for original artwork and editorial)
-- [ ] `yarn validate`, `yarn test` and `yarn build` pass
+- [ ] `yarn validate`, `yarn test` and `yarn build` pass, plus `yarn test:e2e` if I added scenarios
 
 ## Likely false positives and language limits
 

@@ -6,9 +6,6 @@ A label finds its field by ID. When an ID appears twice, the browser uses the fi
 
 Give each field a different ID and update the `for` attribute of its label. Check repeated components first, because they often repeat IDs.
 
-## Exception
-
-A field inside its label does not need an ID at all.
 
 ## Quick test
 

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "form",
+    "facts": {
+      "submission": "imitated"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "form",
+    "facts": {
+      "submission": "native"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "form",
+    "facts": {
+      "submission": "no-submission"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "form",
+    "facts": {},
+    "expected": "untested"
+  }
+]

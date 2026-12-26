@@ -24,7 +24,7 @@ export const MODE_LABELS = {
 };
 
 export function catalogRule(entry, project, share) {
-  const { rule, guide, agent, detector } = entry;
+  const { rule, guide, agent, detector, interaction } = entry;
   const { $schema, check, ...rest } = rule;
   const values = check.values || {};
   return {
@@ -38,6 +38,7 @@ export function catalogRule(entry, project, share) {
     },
     url: share.canonical,
     guide, agent,
+    ...(interaction ? { scenarios: interaction.feature } : {}),
     prompt: buildPrompt(entry, project),
     referenceVisitor: !!detector,
     share: {
@@ -57,6 +58,10 @@ export const conformanceCases = ({ rule, cases }) =>
     name: c.name, ...(c.note ? { note: c.note } : {}), file: c.file, html: c.html,
     selector: c.selector, facts: c.facts, expected: c.expected, ...(c.also ? { also: c.also } : {}),
   }));
+
+const exceptionSection = ({ exceptions = [] }) =>
+  exceptions.length > 1 ? [['Exceptions', exceptions.map((x) => `- ${x}`).join('\n')]] : exceptions.map((x) => ['Exception', x]);
+const exceptionsMarkdown = (rule) => exceptionSection(rule).map(([title, body]) => `\n## ${title}\n\n${body}\n`).join('');
 
 function loadDocs(context) {
   const dir = join(ROOT, 'docs');
@@ -113,10 +118,16 @@ export async function generate({ rulesDir, toolsDir, outDir = join(ROOT, 'genera
   for (const e of entries) {
     const at = `rules/${e.rule.id}/`;
     const r = rules.find((x) => x.id === e.rule.id);
-    put(`${at}agent.md`, `# ${r.title}\n\nRule: ${r.id}\n\n${r.agent}`);
+    put(`${at}agent.md`, `# ${r.title}\n\nRule: ${r.id}\n\n${r.agent.trim()}\n${exceptionsMarkdown(r)}`);
     put(`${at}prompt.md`, r.prompt);
     put(`${at}rule.json`, stringify(r));
     put(`${at}conformance.json`, stringify(conformanceCases(e)));
+    if (e.interaction) {
+      // The pages run scripts, so they travel as data for a tool to load in its own sandbox.
+      const { feature, good, bad } = e.interaction;
+      put(`${at}scenarios.feature`, feature);
+      if (good) put(`${at}interaction.json`, stringify({ feature, good, bad }));
+    }
     put(`share/${e.rule.id}/index.html`, sharePage(e, shares.get(e.rule.id), project));
   }
 
@@ -194,7 +205,10 @@ export async function generate({ rulesDir, toolsDir, outDir = join(ROOT, 'genera
     const i = live.indexOf(e);
     data[`rules/${rule.id}.json`] = {
       ...summary(e), search: undefined, sides: { bad: renderVisual(e.visual.bad, 'bad'), good: renderVisual(e.visual.good, 'good') }, status: r.status,
-      guide: Object.entries(g).map(([title, body]) => ({ title, html: renderMarkdown(body).html })),
+      // Exceptions come from the contract and read as part of the lesson, before the quick test.
+      guide: Object.entries(g).flatMap(([title, body]) => [...(title === 'Quick test' ? exceptionSection(rule) : []), [title, body]])
+        .map(([title, body]) => ({ title, html: renderMarkdown(body).html })),
+      scenarios: e.interaction?.feature,
       agentHtml: renderMarkdown(e.agent).html, prompt: r.prompt,
       sources: rule.sources, guidance: rule.guidance, check: rule.check, impact: rule.impact, verification: rule.verification,
       reference: !!e.detector,

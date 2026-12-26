@@ -4,11 +4,7 @@
 
 ## How to fix it
 
-If the form knows the specific problem, put the correction next to the field. Keep the answer in place so the visitor can edit it.
-
-## Exception
-
-During sign-in, avoid revealing whether an account exists. Offer a safe next step such as password recovery.
+Say what is wrong and how to fix it next to the field, such as “Enter the 6 characters from your email”. Keep the answer in place.
 
 ## Quick test
 

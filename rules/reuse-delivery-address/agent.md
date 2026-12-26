@@ -6,7 +6,7 @@
 
 ## Evidence
 
-Record `reuse: repeat-required` when the same address must be typed again, and `offered` when any reuse path exists. Use `distinct` when the group asks about someone else. Name the steps you followed. If you could not reach a step, report it as untested.
+Name the steps you followed. If you could not reach a step, report it as untested.
 
 ## Repair
 

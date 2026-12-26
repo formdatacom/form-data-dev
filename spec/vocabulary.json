@@ -49,6 +49,7 @@
     "source-code": "Read the handler, validation or configuration code.",
     "rendered-state": "See the form as rendered, including after it is filled.",
     "keyboard-interaction": "Move real keyboard focus and compare what changes.",
+    "browser-interaction": "Type, paste and click in a safe copy of the form, then observe what it does.",
     "error-state": "Show the form in an error state inside a safe test environment.",
     "multi-step-flow": "Follow an authorized test flow across more than one step."
   },

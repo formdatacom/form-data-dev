@@ -6,7 +6,7 @@
 
 ## Evidence
 
-Record `session: fresh-decision` only after checking a clean session. Use `saved` when the choice was restored from an earlier answer, and `meaningful-default` for harmless preferences such as sort order. Name the code path that sets the checked state.
+Check a clean session before you record an answer. Name the code path that sets the checked state.
 
 ## Repair
 

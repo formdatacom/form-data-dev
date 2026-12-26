@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../../spec/schemas/rule.schema.json",
+  "id": "clear-resolved-errors",
+  "title": "Remove errors once they are fixed",
+  "summary": "A message that stays after a correction makes people doubt the answer. Clear it when the value is valid.",
+  "alt": "A corrected email address still shows an error on one side and none on the other.",
+  "priority": 100,
+  "impact": "high",
+  "weight": 3,
+  "categories": [
+    "Validation"
+  ],
+  "topic": "Errors",
+  "formTypes": [],
+  "keywords": [
+    "stale error",
+    "aria-invalid"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Baymard on inline validation",
+      "url": "https://baymard.com/research-articles/inline-form-validation"
+    }
+  ],
+  "guidance": {
+    "type": "research",
+    "note": "Checkout research. It does not cover every kind of form.",
+    "references": [
+      {
+        "name": "Baymard on inline validation",
+        "url": "https://baymard.com/research-articles/inline-form-validation"
+      }
+    ]
+  },
+  "exceptions": [
+    "A check that runs on the server can show that it is pending, but not the old error."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "manual",
+    "capabilities": [
+      "browser-interaction",
+      "error-state"
+    ],
+    "applies": "Fields that can show a validation error",
+    "observe": "Cause an error, correct it and let validation run.",
+    "fact": "errorAfterFix",
+    "values": {
+      "remains": {
+        "means": "The error is still shown after a valid correction.",
+        "outcome": "fail"
+      },
+      "clears": {
+        "means": "The message and invalid state are gone.",
+        "outcome": "pass"
+      },
+      "no-error": {
+        "means": "The field cannot show an error.",
+        "outcome": "na"
+      }
+    },
+    "issue": "The error stays after the value is corrected.",
+    "decision": "Fail remains and pass clears. Return na for fields that cannot show an error. Without evidence, leave the field untested."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Validation code may show when errors clear."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Corrects the value and watches the error."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Runs the scenario on a safe copy."
+    }
+  }
+}

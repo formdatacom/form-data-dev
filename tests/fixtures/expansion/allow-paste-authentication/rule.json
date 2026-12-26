@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../../spec/schemas/rule.schema.json",
+  "id": "allow-paste-authentication",
+  "title": "Let people paste passwords and codes",
+  "summary": "Blocking paste makes people retype long secrets by hand. Let password managers and paste work.",
+  "alt": "Pasting leaves one password field empty and fills the other.",
+  "priority": 100,
+  "impact": "high",
+  "weight": 3,
+  "categories": [
+    "Usability",
+    "Security"
+  ],
+  "topic": "Passwords",
+  "formTypes": [],
+  "keywords": [
+    "clipboard",
+    "password manager",
+    "otp"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: accessible authentication",
+      "url": "https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "WCAG asks for an alternative to memory tests. Another method can also satisfy it.",
+    "references": [
+      {
+        "name": "WCAG 2.2: accessible authentication",
+        "url": "https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum"
+      }
+    ]
+  },
+  "exceptions": [
+    "Tidying pasted text, such as trimming spaces from a code, is not blocking."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "manual",
+    "capabilities": [
+      "browser-interaction"
+    ],
+    "applies": "Password and verification code fields",
+    "observe": "Paste a made-up value and read the field.",
+    "fact": "paste",
+    "values": {
+      "blocked": {
+        "means": "The pasted value does not arrive.",
+        "outcome": "fail"
+      },
+      "accepted": {
+        "means": "The whole value arrives.",
+        "outcome": "pass"
+      },
+      "not-secret": {
+        "means": "The field takes no password or code.",
+        "outcome": "na"
+      }
+    },
+    "issue": "Paste is blocked on a password or code.",
+    "decision": "Fail blocked and pass accepted. Return na for other fields. Without evidence, leave the field untested."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Finds paste handlers, but cannot show what they do."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Pastes a made-up value and reads the field."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Runs the scenario on a safe copy."
+    }
+  }
+}

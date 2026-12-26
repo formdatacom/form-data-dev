@@ -38,6 +38,9 @@
     "explain-errors-in-words",
     "show-date-format"
   ],
+  "exceptions": [
+    "During sign-in, avoid revealing whether an account exists. Offer a safe next step such as password recovery."
+  ],
   "check": {
     "target": "Field",
     "mode": "context",
@@ -58,9 +61,7 @@
       }
     },
     "issue": "Linked feedback matches a generic error phrase despite a known safe correction.",
-    "procedure": "Compare the message with the constraint that failed. Report a generic message only when a more precise and safe one is possible. Never submit a live form to provoke an error.",
-    "decision": "Return na for fields not marked aria-invalid and for sensitive errors. Compare each linked message, ignoring case and a final full stop or exclamation mark. If the only message is Invalid, Invalid code, Invalid value or Error, fail when a safe correction is known. With no evidence, fail it with medium confidence when the field declares minlength, maxlength, min or max, and otherwise review. If a generic message sits beside other linked text, review. With a known safe correction, pass a message of three or more words that contains a declared limit. Anything else is untested. The phrase check runs only on English or undeclared content.",
-    "fix": "Say what is wrong and how to fix it, for example “Enter the 6 characters from your booking email”."
+    "decision": "Return na for fields not marked aria-invalid and for sensitive errors. Compare each linked message, ignoring case and a final full stop or exclamation mark. If the only message is Invalid, Invalid code, Invalid value or Error, fail when a safe correction is known. With no evidence, fail it with medium confidence when the field declares minlength, maxlength, min or max, and otherwise review. If a generic message sits beside other linked text, review. With a known safe correction, pass a message of three or more words that contains a declared limit. Anything else is untested. The phrase check runs only on English or undeclared content."
   },
   "verification": {
     "source": {

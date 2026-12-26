@@ -6,7 +6,7 @@
 
 ## Evidence
 
-Record `constraint: safe-known` when the failed rule is known and harmless to reveal. Record `sensitive` for sign-in, account recovery, payment and fraud checks. Produce error states only in a local fixture. Never submit a live form to trigger one.
+Sensitive errors include sign-in, account recovery, payment and fraud checks. Produce error states only in a local fixture. Never submit a live form to trigger one.
 
 ## Repair
 

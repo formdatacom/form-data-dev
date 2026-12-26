@@ -6,7 +6,7 @@
 
 ## Evidence
 
-Record `effect: order` when the code places an order or takes a payment, and `effect: next-step` when nothing is committed. Cite the handler. A caption, a `type="submit"` or a URL is not enough.
+Cite the handler. A caption, a `type="submit"` or a URL is not enough.
 
 ## Repair
 

@@ -38,6 +38,9 @@
     "explain-errors-in-words",
     "keep-labels-visible"
   ],
+  "exceptions": [
+    "A border or background change can also identify focus if the change is easy to see."
+  ],
   "check": {
     "target": "Field",
     "mode": "observation",
@@ -66,9 +69,7 @@
       }
     },
     "issue": "Keyboard focus has no visible indication.",
-    "procedure": "Compare screenshots with and without verified keyboard focus. Account for shadows, wrapper styles, browser indicators and focus-visible. Do not fail a field only because its CSS removes the default outline.",
-    "decision": "Return na for disabled fields, fields with a negative tabindex and fields that cannot be reached. Fail identical stable pixels after verified Tab focus. Review changed pixels. Pass only a confirmed clear indicator.",
-    "fix": "Keep a focus style that is clearly different from the resting state."
+    "decision": "Return na for disabled fields, fields with a negative tabindex and fields that cannot be reached. Fail identical stable pixels after verified Tab focus. Review changed pixels. Pass only a confirmed clear indicator."
   },
   "verification": {
     "source": {

@@ -4,11 +4,7 @@ Someone expecting one last review may place an order by accident. Someone worrie
 
 ## How to fix it
 
-Name the action the button actually performs. If it places the order, say so.
-
-## Exception
-
-It can be clear enough when the button simply moves to another step and nothing is committed.
+Name what the button does. If it places the order, say so, such as “Place order” or “Pay £48”.
 
 ## Quick test
 

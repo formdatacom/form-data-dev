@@ -4,11 +4,7 @@ You’ve just written directions to your front door. Did you say left or right? 
 
 ## How to fix it
 
-Give people a multiline text box when you expect a description, message or explanation.
-
-## Exception
-
-A short answer like a gate code fits comfortably on one line.
+Use a textarea when you expect a description, message or explanation. Keep its name and label.
 
 ## Quick test
 

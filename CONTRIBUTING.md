@@ -10,7 +10,7 @@ A rule is one folder. You do not need to register it, add a route or edit a list
 
 Pick one mistake that people can see and act on. Check [the rules](/rules/) for something similar. Find a source for the advice, preferably a standard, public design guidance or published research.
 
-Good rules have a clear exception. If you cannot name a case where the advice does not apply, the rule may be too broad.
+Good rules have clear exceptions. If you cannot name a case where the advice does not apply, the rule may be too broad.
 
 ## Create the folder
 
@@ -23,12 +23,23 @@ The slug is the rule's permanent ID, so choose a descriptive one. The command cr
 
 | File | What you write |
 | --- | --- |
-| `rule.json` | The title, summary, categories, sources and contract |
-| `guide.md` | Why it matters, the fix, an exception and a quick test |
+| `rule.json` | The title, summary, categories, sources, exceptions and contract |
+| `guide.md` | Why it matters, how to fix it and a quick test |
 | `agent.md` | How an agent tests, fixes and verifies it |
 | `visual/bad.html`, `visual/good.html` | The comparison |
 | `tests/cases.json`, `tests/*.html` | Expected results |
 | `check.js` | A detector, if code can do part of the check |
+| `tests/interaction/` | Scenarios, only for rules about behaviour |
+
+Write each thing once. The catalog copies the rest to where it is needed:
+
+| You write it in | It also becomes |
+| --- | --- |
+| `exceptions` in `rule.json` | The exception on the rule page, in `agent.md` downloads and in agent prompts |
+| “How to fix it” in `guide.md` | `check.fix`, so keep it under 200 characters |
+| “Test” in `agent.md` | `check.procedure` |
+
+In `agent.md`, the Test, Repair, Preserve, Verify and Escalate sections are required. Add Evidence only if there is something to say beyond the meaning of each value in `rule.json`.
 
 ## Write the title and summary
 
@@ -40,7 +51,7 @@ Use a direct instruction, such as “Keep field labels visible”. Then use one 
 - `impact` and `weight`: what happens when the rule is broken. This is separate from how strong the evidence is.
 - `priority`: lower numbers appear first in directories.
 - `verification`: what source, browser and agent methods can establish, as `full`, `partial`, `detection` or `none`.
-- `check.fix`: the repair in a sentence or two.
+- `exceptions`: legitimate cases where the advice does not apply, one plain sentence each.
 
 ## Draw the comparison
 
@@ -61,9 +72,34 @@ A detector may judge from clear wording or structure. It then returns `{ status,
 
 Say what each evidence value means. Add an `outcome` when the value alone decides. Write `decision` so that someone can implement it without reading your code.
 
+## Test behaviour
+
+Some mistakes only show when you use the form: paste is blocked, or an error stays after you fix it. Add `browser-interaction` to `capabilities` and describe the behaviour in `tests/interaction/scenarios.feature`:
+
+```gherkin
+Feature: Errors clear once they are fixed
+
+Scenario: Correcting an invalid email address
+  Given a field displaying a validation error
+  When the user enters a valid email address
+  And validation completes
+  Then the error message disappears
+  And the field is no longer marked as invalid
+```
+
+The scenarios are optional. They use `Feature`, `Scenario`, `Given`, `When`, `Then`, `And`, `But` and `#` comments, and each scenario needs a `Then`. Write sentences that someone can follow by hand.
+
+To make them run, add all three of these:
+
+- `steps.js`: a default export that maps each sentence to a [Playwright](https://playwright.dev/) action or assertion.
+- `good.html`: a small page that passes every scenario.
+- `bad.html`: the same page with the mistake. It must fail on a `Then` step.
+
+These pages may contain inline scripts, but cannot load anything from outside. `yarn new-rule <slug> --interaction` creates the four files. Run them with `yarn test:e2e`. The folders in `tests/fixtures/expansion/` are complete examples.
+
 ## Add test cases
 
-Cover a pass, a fail, an exception and missing evidence. A static rule can skip the last one. Add cases for other languages, several targets or unusual markup when they matter. Each selector must match one element. Fixtures cannot contain scripts or links to other sites.
+Cover a pass, a fail, an exception and missing evidence. A static rule can skip the last one. Add cases for other languages, several targets or unusual markup when they matter. Each selector must match one element. These fixtures cannot contain scripts or links to other sites.
 
 ## Check your work
 
@@ -83,7 +119,7 @@ The pull request is the review. Once it is merged, the rule counts as reviewed a
 
 By contributing, you agree to publish your work under the project's [licences](/docs/licence/): MIT for rules, checks, tests, prompts, docs and code; CC BY 4.0 for original artwork and editorial that is not part of the specification. Only submit work you have the right to share.
 
-Workflows for pull requests run without secrets. Maintainers read `check.js` as code before running it.
+Workflows for pull requests run without secrets. Maintainers read `check.js` and `steps.js` as code before running them.
 
 ## Three ways to contribute
 

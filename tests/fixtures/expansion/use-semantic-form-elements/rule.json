@@ -1,0 +1,83 @@
+{
+  "$schema": "../../../../spec/schemas/rule.schema.json",
+  "id": "use-semantic-form-elements",
+  "title": "Submit with a form and a button",
+  "summary": "A clickable box ignores the Enter key and is not announced as a button. Use a form and a real button.",
+  "alt": "Two identical sign-up forms. Only the one with a real button submits when Enter is pressed.",
+  "priority": 100,
+  "impact": "high",
+  "weight": 3,
+  "categories": [
+    "Web standards",
+    "Accessibility"
+  ],
+  "topic": "Buttons",
+  "formTypes": [],
+  "keywords": [
+    "div button",
+    "enter key",
+    "semantic html"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Standard: implicit submission",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "HTML describes how forms submit. It does not forbid other scripted actions.",
+    "references": [
+      {
+        "name": "HTML Standard: implicit submission",
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission"
+      }
+    ]
+  },
+  "exceptions": [
+    "Actions that do not submit a form, such as opening a menu, can use a button without one.",
+    "A scripted flow is fine when it uses real buttons and supports the Enter key in the same way."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "manual",
+    "capabilities": [
+      "browser-interaction",
+      "source-code"
+    ],
+    "applies": "Interactions that send what someone entered",
+    "observe": "Fill the form and press Enter in a single-line field.",
+    "fact": "submission",
+    "values": {
+      "imitated": {
+        "means": "A non-button element or missing form breaks native submission.",
+        "outcome": "fail"
+      },
+      "native": {
+        "means": "A form and a real button submit it.",
+        "outcome": "pass"
+      },
+      "no-submission": {
+        "means": "Nothing is sent from this form.",
+        "outcome": "na"
+      }
+    },
+    "issue": "Submission is imitated without native form elements.",
+    "decision": "Fail imitated and pass native. Return na when nothing is sent. Without evidence, leave the form untested."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Sees clickable elements, not every framework binding."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Presses Enter and watches for submission."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Reads the handlers and runs the scenario."
+    }
+  }
+}

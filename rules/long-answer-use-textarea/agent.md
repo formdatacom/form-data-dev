@@ -6,7 +6,7 @@
 
 ## Evidence
 
-Record `answer: long` when the product accepts prose, or `answer: short` for names, codes and subject lines. Cite the file, requirement or person that told you. If nobody can say, leave it unanswered and report the field as untested.
+Cite the file, requirement or person that told you. If nobody can say, report the field as untested.
 
 ## Repair
 

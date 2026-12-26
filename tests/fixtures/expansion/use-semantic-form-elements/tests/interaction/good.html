@@ -1,0 +1,8 @@
+<!doctype html>
+<form><label for="name">Name</label><input id="name"><label for="email">Email</label><input id="email" type="email"><button>Sign up</button></form>
+<p role="status"></p>
+<script>
+  const done = () => { document.querySelector('[role=status]').textContent = 'Sent'; };
+  document.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); done(); });
+  document.querySelector('.fake')?.addEventListener('click', done);
+</script>

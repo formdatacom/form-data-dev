@@ -53,6 +53,8 @@ function forMethod(method, entries, rules) {
     return {
       id: r.id, title: r.title, summary: r.summary, url: r.url,
       authority: r.guidance.type, impact: r.impact, weight: r.weight,
+      ...(r.exceptions ? { exceptions: r.exceptions } : {}),
+      ...(r.scenarios && method !== 'source' ? { scenarios: r.scenarios } : {}),
       check: { target, mode, capabilities, applies, observe, issue, fix, procedure, decision, ...(fact ? { fact, values: evidence } : {}) },
       support: r.verification[method],
       // There is no declarative check format yet. A detector is code that ships with a tool.
