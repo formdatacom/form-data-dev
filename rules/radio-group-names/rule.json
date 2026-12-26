@@ -2,10 +2,10 @@
   "id": "radio-group-names",
   "title": "Use one name for a single radio question",
   "summary": "Radio buttons for the same single-choice question need one shared, nonempty name so the browser enforces exclusive selection.",
-  "alt": "Two delivery options are selected with different names on the left; one is selected in a shared-name group on the right.",
+  "alt": "Two delivery options are selected with different names; only one can be selected when they share a name.",
   "priority": 14,
   "impact": "high",
-  "weight": 8,
+  "weight": 5,
   "categories": [
     "Web standards",
     "Usability",
@@ -51,7 +51,7 @@
     "applies": "A group of two or more native radio choices sharing the same form owner.",
     "observe": "Determine whether the choices answer one question; inspect each radio’s name.",
     "issue": "Radios intended as one question do not share a nonempty name.",
-    "decision": "Fail for differing or empty names when one question is established; pass if all names match. Leave ambiguous intent untested.",
+    "decision": "Return na for fewer than two radios, a set with other controls, radios with different form owners and separate questions. For one question, pass radios that all share a non-empty name and fail otherwise. With no evidence, infer one question from an English group label that says only choose one, select one or pick one, unless two or more names each repeat. Judge it the same way with medium confidence. Otherwise return na when all radios share a non-empty name, and leave the rest untested.",
     "fact": "radioGroupIntent",
     "values": {
       "one-question": {

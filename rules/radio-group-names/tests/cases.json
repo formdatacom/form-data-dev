@@ -54,5 +54,17 @@
     "selector": "#target",
     "facts": {},
     "expected": "na"
+  },
+  {
+    "file": "tests/two-questions.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/shared-unlabelled.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
   }
 ]

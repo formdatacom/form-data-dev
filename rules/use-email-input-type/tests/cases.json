@@ -52,5 +52,29 @@
     "selector": "#target",
     "facts": {},
     "expected": "na"
+  },
+  {
+    "file": "tests/search-box.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/required-label.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/contact-token.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/unrelated.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
   }
 ]

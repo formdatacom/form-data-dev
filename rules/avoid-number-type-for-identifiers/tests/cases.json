@@ -54,5 +54,23 @@
     "selector": "#target",
     "facts": {},
     "expected": "na"
+  },
+  {
+    "file": "tests/required-label.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/section-token.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/unrelated-text.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
   }
 ]

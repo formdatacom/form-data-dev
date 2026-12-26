@@ -11,13 +11,16 @@ test('checks pasted HTML, and an answer changes the result', async () => {
   await page.getByLabel('Form HTML').fill('<form><button id="pay">Continue</button></form><img src="https://tracker.test/x.png"><script>window.ran = true</script>');
   await page.getByRole('button', { name: 'Check this HTML' }).click();
   assert.equal(await page.evaluate(() => document.activeElement.id), 'results');
-  assert.equal(await total(page, 'Not tested'), '1');
+  // Other rules may have their own questions about this form, so count from here.
+  const unanswered = Number(await total(page, 'Not tested'));
   await page.getByLabel('Pressing the button places an order').check();
   assert.equal(await total(page, 'Fails'), '1');
+  assert.equal(await total(page, 'Not tested'), String(unanswered - 1));
   await page.getByLabel('The button moves to another step').check();
   assert.equal(await total(page, 'Fails'), '0');
-  await page.getByLabel('I don’t know.').check();
-  assert.equal(await total(page, 'Not tested'), '1');
+  // The same question as the order button's, whichever place it has in the list.
+  await page.locator('fieldset', { has: page.getByLabel('The button moves to another step') }).getByLabel('I don’t know.').check();
+  assert.equal(await total(page, 'Not tested'), String(unanswered));
   // The site may prefetch its own scripts for the links in the report.
   assert.deepEqual(requests.filter((url) => !/^http:\/\/localhost:\d+\/_nuxt\/[\w-]+\.(js|css)$/.test(url)), [], 'nothing from the form is loaded or sent');
   assert.equal(await page.evaluate(() => window.ran), undefined);

@@ -2,10 +2,10 @@
   "id": "avoid-number-type-for-identifiers",
   "title": "Treat numeric identifiers as text",
   "summary": "Postal codes and other digit-based identifiers are not quantities. Use an appropriate text control rather than a number input.",
-  "alt": "The same postal code appears in a number input and a text input.",
+  "alt": "A number input shows the ZIP code as 2108. A text input keeps 02108.",
   "priority": 12,
   "impact": "high",
-  "weight": 7,
+  "weight": 5,
   "categories": [
     "Web standards",
     "Usability",
@@ -52,7 +52,7 @@
     "applies": "Native one-line inputs for digit-based identifiers.",
     "observe": "Determine whether the value identifies something rather than expressing a quantity.",
     "issue": "A number input is used to collect an identifier.",
-    "decision": "Fail if the identifier uses type=number; pass for a text, tel, search or password input. Otherwise leave unresolved intent untested.",
+    "decision": "Return na for controls that are not one-line text or number inputs, and for quantities. For a confirmed identifier, fail a number input and pass any other. With no evidence, treat a field as an identifier when its autocomplete field is postal-code or cc-number, or its English label, without a required marker, names a postal code or a card, account, membership or employee number. Then fail a number input with medium confidence and pass any other. Otherwise leave a number input untested and return na for the rest.",
     "fact": "numericFieldPurpose",
     "values": {
       "identifier": {

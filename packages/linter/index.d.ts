@@ -14,6 +14,8 @@ export interface VisitorContext {
   implicit: boolean;
   text(node: Element | null): string;
   label(node: Element): string;
+  plainLabel(node: Element): string;
+  autofill(node: Element): string;
   visibleLabel(node: Element): string;
   description(node: Element): string;
   descriptions(node: Element): string[];

@@ -6,7 +6,7 @@
   "alt": "Two identical sign-up forms. Only the one with a real button submits when Enter is pressed.",
   "priority": 100,
   "impact": "high",
-  "weight": 3,
+  "weight": 5,
   "categories": [
     "Web standards",
     "Accessibility"

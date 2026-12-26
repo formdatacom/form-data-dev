@@ -163,6 +163,8 @@ export async function loadCatalog(dir = process.env.RULES_DIR || join(ROOT, 'rul
     rule.formTypes.forEach((c, i) => vocabulary.formTypes.includes(c) || at('rule.json', `/formTypes/${i}`, `Unknown form type ${c}.`));
     for (const key of ['related', 'replacedBy'])
       (rule[key] || []).forEach((id, i) => (ids.has(id) && id !== rule.id) || at('rule.json', `/${key}/${i}`, `Unknown rule ${id}.`));
+    const weight = vocabulary.weights[rule.impact];
+    if (rule.weight !== weight) at('rule.json', '/weight', `Use ${weight} for ${rule.impact} impact.`);
     if (rule.guidance.type !== 'recommendation' && !rule.guidance.references?.length)
       at('rule.json', '/guidance/references', 'Name the standard this guidance relies on.');
 
@@ -177,7 +179,9 @@ export async function loadCatalog(dir = process.env.RULES_DIR || join(ROOT, 'rul
     if (rule.check.fix.length > FIX_LENGTH) at('guide.md', 'How to fix it', `Keep it under ${FIX_LENGTH} characters.`);
 
     for (const side of ['bad', 'good']) for (const m of visualProblems(visual[side])) at(`visual/${side}.html`, '', m);
-    if (visual.bad.trim() === visual.good.trim()) at('visual/good.html', '', 'Both sides of the comparison are identical.');
+    // Small text outside a label is a caption. Inside a label it is a hint, and part of the form.
+    const shown = (html) => html.replace(/(<label\b[^]*?<\/label>)|<small\b[^>]*>[^]*?<\/small>/g, (_, label) => label ?? '').replace(/\s+/g, ' ').trim();
+    if (shown(visual.bad) === shown(visual.good)) at('visual/good.html', '', 'Both sides look the same without their captions. Show the mistake.');
 
     if (detector) {
       if (typeof detector[`visit${rule.check.target}`] !== 'function') at('check.js', '', `Export visit${rule.check.target} to match check.target.`);

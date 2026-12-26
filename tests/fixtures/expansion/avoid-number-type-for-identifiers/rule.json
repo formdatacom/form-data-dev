@@ -6,7 +6,7 @@
   "alt": "The number input shows 2134 for the postcode. The text input keeps 02134.",
   "priority": 100,
   "impact": "high",
-  "weight": 3,
+  "weight": 5,
   "categories": [
     "Web standards",
     "Validation"

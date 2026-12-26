@@ -2,10 +2,10 @@
   "id": "use-email-input-type",
   "title": "Use email inputs for email addresses",
   "summary": "An email-only field should use type=email for native format checking and appropriate mobile input assistance.",
-  "alt": "A generic text field and an email field both display the same fictional email address, with their input types explained.",
+  "alt": "A text field accepts an address with no @ sign. An email field says the address is incomplete.",
   "priority": 15,
   "impact": "medium",
-  "weight": 5,
+  "weight": 3,
   "categories": [
     "Web standards",
     "Usability",
@@ -55,7 +55,7 @@
     "applies": "Native one-line inputs accepting ordinary email addresses.",
     "observe": "Determine the accepted input format; inspect the effective input type.",
     "issue": "An ordinary email-only field does not use type=email.",
-    "decision": "Fail if an established email-only field uses a different supported text-entry type; pass for email type. Leave ambiguous intent untested.",
+    "decision": "Return na for controls that are not one-line inputs, and for mixed or other values. For a confirmed email-only field, pass an email input and fail any other. With no evidence, return na for search and password inputs, and for a field with no hint of email when it is an email input or its content is English or undeclared. A hint is the word email in the label, the autocomplete field email or inputmode email. Infer an email-only field from an English label that only names an email address, without a required marker, or from that autocomplete field when there is no label. Pass an inferred email input and fail another with medium confidence, unless it has inputmode email. Anything else is untested.",
     "fact": "emailFieldPurpose",
     "values": {
       "email-only": {

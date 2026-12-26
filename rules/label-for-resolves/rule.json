@@ -2,10 +2,10 @@
   "id": "label-for-resolves",
   "title": "Link explicit labels to real controls",
   "summary": "An explicit label must point to a labelable control in the same tree. Match its for attribute to the control’s ID.",
-  "alt": "A label points to a missing ID on the left and the email control’s actual ID on the right.",
+  "alt": "Clicking the Email address label does nothing on one side and focuses the field on the other.",
   "priority": 11,
   "impact": "high",
-  "weight": 8,
+  "weight": 5,
   "categories": [
     "Web standards",
     "Accessibility",

@@ -2,10 +2,10 @@
   "id": "non-submit-button-type",
   "title": "Give non-submit buttons type=button",
   "summary": "A button inside a form submits by default. Set type=button for helpers that should not submit the form.",
-  "alt": "A Show password helper submits the form on the left and is explicitly a non-submit button on the right.",
+  "alt": "Pressing Show password submits an unfinished form on one side and only shows the password on the other.",
   "priority": 13,
   "impact": "high",
-  "weight": 8,
+  "weight": 5,
   "categories": [
     "Web standards",
     "Reliability & recovery",
@@ -52,7 +52,7 @@
     "applies": "Native buttons with a form owner; exclude reset buttons.",
     "observe": "Determine the intended effect of activating the button and inspect its effective type.",
     "issue": "A non-submit helper has submit behavior by default or by explicit type.",
-    "decision": "Fail if a known non-submit helper has effective type submit. Pass if it has type button; leave ambiguous intent untested.",
+    "decision": "Return na for anything but a native button with a form owner, for reset buttons and for intended submit actions. For a confirmed helper, pass type button and fail a button that submits. With no evidence, treat an English or undeclared Show password or Hide password caption or name as a helper and judge it the same way with medium confidence. Otherwise return na for type button and for an English caption that starts with a sending action such as Send, Submit, Sign in, Save or Pay. Leave other buttons untested.",
     "fact": "buttonIntent",
     "values": {
       "helper": {

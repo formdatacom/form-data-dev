@@ -52,5 +52,23 @@
     "selector": "#target",
     "facts": {},
     "expected": "na"
+  },
+  {
+    "file": "tests/plain-submit.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/plain-helper.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/icon-button.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
   }
 ]
