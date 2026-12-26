@@ -31,7 +31,7 @@
     },
     {
       "title": "HTML Living Standard: constructing the entry list",
-      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list"
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-form-data-set"
     }
   ],
   "guidance": {
@@ -40,7 +40,7 @@
     "references": [
       {
         "name": "HTML Living Standard",
-        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list"
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-form-data-set"
       }
     ]
   },

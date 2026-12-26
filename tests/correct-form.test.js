@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { lintHtml, loadRules } from '../packages/linter/src/node.js';
 
 /** Rules that need an answer even about this form. Add yours only if the answer could change its result. */
-const MAY_ASK = ['describe-final-button-action', 'single-choice-use-radio', 'visible-keyboard-focus'];
+const MAY_ASK = ['describe-final-button-action', 'visible-keyboard-focus'];
 
 const html = readFileSync(new URL('fixtures/correct-form.html', import.meta.url), 'utf8');
 const rules = await loadRules(new URL('../rules', import.meta.url).pathname);
