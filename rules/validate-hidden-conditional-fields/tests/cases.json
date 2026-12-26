@@ -28,5 +28,29 @@
     "selector": "#target",
     "facts": {},
     "expected": "na"
+  },
+  {
+    "file": "tests/hidden-form.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/hidden-panel.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/later-step.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/visible-submit.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
   }
 ]

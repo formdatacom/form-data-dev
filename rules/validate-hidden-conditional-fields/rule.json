@@ -37,7 +37,8 @@
     ]
   },
   "exceptions": [
-    "Disabled hidden controls, valid values and forms using novalidate are outside this failure."
+    "Disabled hidden controls, valid values and forms using novalidate are outside this failure.",
+    "A hidden form, or one whose submit buttons are all hidden, such as an inactive tab or an earlier step, cannot be submitted yet."
   ],
   "check": {
     "target": "Field",
@@ -48,7 +49,7 @@
     "applies": "Form-owned native fields in explicit hidden subtrees.",
     "observe": "Switch away from a conditional branch in a safe copy and check whether fields hidden with the hidden attribute still fail native required validation.",
     "issue": "A hidden missing required value can prevent native submission.",
-    "decision": "Return na unless the field has a form owner, will validate, is hidden itself or by an ancestor (excluding until-found), and neither the form nor an enabled submitter opts out of validation. Fail when required and validity.valueMissing; otherwise pass. CSS-only hiding and custom validation are outside this check."
+    "decision": "Return na unless the field has a form owner, will validate, is hidden itself or by an ancestor (excluding until-found), and neither the form nor an enabled submitter opts out of validation. Return na when the form is hidden, or it has enabled submit buttons and all of them are hidden. Fail when required and validity.valueMissing; otherwise pass. CSS-only hiding and custom validation are outside this check."
   },
   "verification": {
     "source": {
