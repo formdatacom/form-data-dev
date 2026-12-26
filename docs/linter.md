@@ -105,7 +105,7 @@ The linter reads HTML comments, including in a browser while they are still in t
 
 ```js
 import { readFileSync } from 'node:fs';
-import { defaultRules, lintHtml } from '@form-data-dev/linter/node';
+import { defaultRules, lintHtml } from 'fddlint/node';
 
 const rules = await defaultRules();
 const report = lintHtml(readFileSync('form.html', 'utf8'), { rules });
@@ -114,8 +114,8 @@ const report = lintHtml(readFileSync('form.html', 'utf8'), { rules });
 In a browser, pass a document you already have.
 
 ```js
-import { scan } from '@form-data-dev/linter';
-import { rules } from '@form-data-dev/linter/rules';
+import { scan } from 'fddlint';
+import { rules } from 'fddlint/rules';
 
 const report = scan({ document, rules });
 ```
@@ -127,7 +127,7 @@ The core has no dependencies and does not know about jsdom, Playwright or this w
 The Playwright adapter tabs through a page you already opened and compares pixels with and without focus. It never clicks, types or submits.
 
 ```js
-import { collectFocusEvidence } from '@form-data-dev/linter/playwright';
+import { collectFocusEvidence } from 'fddlint/playwright';
 
 const { html, evidence } = await collectFocusEvidence(page);
 ```

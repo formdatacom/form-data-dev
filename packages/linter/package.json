@@ -1,20 +1,62 @@
 {
-  "name": "@form-data-dev/linter",
+  "name": "fddlint",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Reference linter for the form-data.dev rule specification.",
-  "bin": { "fddlint": "bin/fddlint.js" },
+  "description": "FDD Lint: check HTML forms against the form-data.dev rules.",
+  "bin": {
+    "fddlint": "bin/fddlint.js"
+  },
   "exports": {
-    ".": { "types": "./index.d.ts", "default": "./src/index.js" },
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    },
     "./node": "./src/node.js",
     "./playwright": "./src/playwright.js",
     "./rules": "./dist/rules.js"
   },
-  "files": ["bin", "src", "dist", "index.d.ts", "README.md"],
-  "scripts": { "build": "node build.js", "prepack": "node build.js" },
-  "dependencies": { "jsdom": "^26.1.0" },
-  "peerDependencies": { "playwright-core": ">=1.50" },
-  "peerDependenciesMeta": { "playwright-core": { "optional": true } }
+  "files": [
+    "bin",
+    "src",
+    "dist",
+    "index.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "prepack": "node build.js"
+  },
+  "dependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "peerDependencies": {
+    "playwright-core": ">=1.50"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    }
+  },
+  "homepage": "https://form-data.dev/docs/linter/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/formdatacom/form-data-dev.git",
+    "directory": "packages/linter"
+  },
+  "bugs": "https://github.com/formdatacom/form-data-dev/issues",
+  "keywords": [
+    "forms",
+    "lint",
+    "accessibility",
+    "html",
+    "ux"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

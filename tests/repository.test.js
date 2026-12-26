@@ -11,12 +11,27 @@ test('the lockfile points at the public registry', () => {
   execFileSync(process.execPath, ['scripts/lockfile.js', '--check'], { cwd: ROOT });
 });
 
+// Publishing needs an identity and, the first time, a token. Only a person can start it.
+const PUBLISH = 'publish-fddlint.yml';
+
 test('workflows are read-only and use no secrets', () => {
-  for (const f of readdirSync(join(ROOT, '.github/workflows'))) {
+  for (const f of readdirSync(join(ROOT, '.github/workflows')).filter((f) => f !== PUBLISH)) {
     const yml = text(`.github/workflows/${f}`);
     assert.match(yml, /permissions:\n {2}contents: read/);
     assert.doesNotMatch(yml, /secrets\.|pull_request_target|: write/);
   }
+});
+
+test('publishing is manual, holds its rights in one job and waits for approval', () => {
+  const yml = text(`.github/workflows/${PUBLISH}`);
+  assert.match(yml, /\non:\n {2}workflow_dispatch:\n/);
+  assert.doesNotMatch(yml, /pull_request|\n {2}push:|schedule:/);
+  assert.match(yml, /permissions:\n {2}contents: read/);
+  const [build, publish] = yml.split('\n  stage:\n');
+  assert.doesNotMatch(build, /secrets\.|: write/);
+  assert.deepEqual(publish.match(/secrets\.\w+|[\w-]+: write/g), ['id-token: write', 'secrets.NPM_TOKEN']);
+  // The job with those rights runs no code from the repository, and only stages.
+  assert.doesNotMatch(publish, /actions\/checkout|yarn|npm publish/);
 });
 
 test('documented commands and paths exist', () => {
