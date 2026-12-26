@@ -92,3 +92,10 @@ test('the site follows its own rules', async () => {
     assert.ok(evidence.observations.every((o) => o.facts.focusComparison === 'changed'), 'focus is visible on every field');
   }
 });
+
+test('a rule page names the listed tools that check it', async () => {
+  const page = await open('/rules/keep-labels-visible/');
+  const section = page.locator('#checked-by + ul');
+  assert.match(await section.textContent(), /FDD Lint: .* support, conformant, self-declared/);
+  assert.deepEqual(page.problems, []);
+});

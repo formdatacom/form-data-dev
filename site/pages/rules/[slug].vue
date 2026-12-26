@@ -40,6 +40,10 @@ const override = `<!-- fddlint-disable-next ${rule.id} -- reason -->`;
           <tbody><tr v-for="(label, k) in METHOD" :key="k"><th scope="row">{{ label }}</th><td>{{ SUPPORT[rule.verification[k].support] }}</td><td>{{ rule.verification[k].note }}</td></tr></tbody>
         </table>
       </div>
+      <h3 id="checked-by" class="sub">Tools that check it</h3>
+      <ul v-if="rule.tools.length" class="links"><li v-for="t in rule.tools" :key="t.name"><a :href="t.url">{{ t.name }}</a>: {{ SUPPORT[t.support].toLowerCase() }} support, {{ t.integration }}, {{ t.verification }}</li></ul>
+      <p v-else>No listed scanner checks this rule yet.</p>
+      <p>A coding agent can also follow this rule’s instructions, with the <NuxtLink to="/agents/">review skill</NuxtLink> or the fix prompt. <NuxtLink to="/tools/">About the listed tools</NuxtLink>.</p>
       <p>If the rule does not fit one place, put this comment before it. The finding is then listed as suppressed, not as passing.</p>
       <p class="snippet"><code>{{ override }}</code><CopyButton :text="override" label="Copy comment" /></p>
     </section>

@@ -284,3 +284,4 @@ select.input { appearance: none; padding-right: 40px; text-overflow: ellipsis; b
   .card .fx-pair { height: 220px; } .card .fx-stage { padding-inline: 10px; }
 }
 @media (forced-colors: active) { .chips input:checked + span { outline: 3px solid Highlight; } }
+.sub { margin-top: 28px; }
