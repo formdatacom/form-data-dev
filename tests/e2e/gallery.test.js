@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
+import { loadCatalog } from '../../packages/catalog/src/index.js';
 import { test } from 'node:test';
 import { open } from './setup.js';
 
 const cards = (page) => page.locator('.card').evaluateAll((all) => all.map((n) => n.dataset.rule));
 const moreFilters = (page) => page.getByText('More filters').click();
 const settle = (page) => page.waitForTimeout(350);
+const { entries } = await loadCatalog();
+const usabilityButtons = entries.map((e) => e.rule).filter((r) => r.categories.includes('Usability') && r.topic === 'Buttons').map((r) => r.id).sort();
 
 test('search finds a rule by instruction, synonym, ID, topic and category', async () => {
   const page = await open('/rules/');
@@ -23,12 +26,12 @@ test('filters combine, are announced, can be shared and can be cleared', async (
   await moreFilters(page);
   await page.getByLabel('Topic').selectOption('Buttons');
   await settle(page);
-  assert.deepEqual(await cards(page), ['describe-final-button-action']);
-  assert.match(await page.locator('.result-bar [role=status]').textContent(), /^1 of \d+ rules$/);
+  assert.deepEqual((await cards(page)).sort(), usabilityButtons);
+  assert.match(await page.locator('.result-bar [role=status]').textContent(), new RegExp(`^${usabilityButtons.length} of \\d+ rules$`));
   const url = new URL(page.url());
   assert.deepEqual(Object.fromEntries(url.searchParams), { category: 'Usability', topic: 'Buttons' });
   const shared = await open(url.pathname + url.search);
-  assert.deepEqual(await cards(shared), ['describe-final-button-action']);
+  assert.deepEqual((await cards(shared)).sort(), usabilityButtons);
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await settle(page);
   assert.ok((await cards(page)).length > 1);

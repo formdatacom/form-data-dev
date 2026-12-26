@@ -70,6 +70,12 @@
     "medium": "Adds friction or confusion.",
     "low": "A minor quality problem."
   },
+  "weights": {
+    "critical": 8,
+    "high": 5,
+    "medium": 3,
+    "low": 1
+  },
   "support": {
     "full": "Can judge the rule when it has the needed access.",
     "partial": "Judges some cases and leaves the rest untested.",

@@ -6,7 +6,7 @@
   "alt": "Pasting leaves one password field empty and fills the other.",
   "priority": 100,
   "impact": "high",
-  "weight": 3,
+  "weight": 5,
   "categories": [
     "Usability",
     "Security"

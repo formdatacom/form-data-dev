@@ -37,7 +37,9 @@ The document is walked once, in order. For one element, `visitElement` runs firs
 | `form`, `group` | The form owner and the nearest group |
 | `implicit` | True when a group has no group element |
 | `label(n)` | Name candidate from ARIA, labels or a legend |
-| `visibleLabel(n)` | The same, without `aria-label` |
+| `plainLabel(n)` | `label(n)` without a required marker or closing colon. Use it to match words |
+| `autofill(n)` | The field named by `autocomplete`, without `shipping`, `work` and similar prefixes |
+| `visibleLabel(n)` | The same as `label(n)`, without `aria-label` |
 | `description(n)`, `descriptions(n)` | Linked messages, joined or as a list |
 | `caption(n)` | Written text on a button |
 | `choices(n)`, `radios(n)` | Checkboxes and radios that belong to a group |

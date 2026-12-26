@@ -6,7 +6,7 @@
   "alt": "A corrected email address still shows an error on one side and none on the other.",
   "priority": 100,
   "impact": "high",
-  "weight": 3,
+  "weight": 5,
   "categories": [
     "Validation"
   ],

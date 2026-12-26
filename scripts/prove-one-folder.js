@@ -28,9 +28,9 @@ try {
   run('build');
   const dist = (path) => readFileSync(join(ROOT, 'site/dist', path), 'utf8');
   const has = (name, path, ...texts) => check(`${name}: /${path.replace(/index\.html$/, '')}`, existsSync(join(ROOT, 'site/dist', path)) && texts.every((t) => dist(path).includes(t)));
-  has('Lesson page', `rules/${SLUG}/index.html`, `<h1>${TITLE}</h1>`, 'Automatic', 'Copy agent prompt');
-  has('Gallery card', 'rules/index.html', TITLE, '11 rules');
-  has('Project prompt', 'agents/prompt.md', ID);
+  has('Lesson page', `rules/${SLUG}/index.html`, `<h1>${TITLE}</h1>`, 'Automatic', 'Copy fix prompt');
+  has('Gallery card', 'rules/index.html', TITLE, `${readdirSync(join(ROOT, 'rules')).length} rules`);
+  has('Rules for the project prompt', 'api/rules/agent.json', `"${ID}"`);
   has('Coverage table in the docs', 'docs/specification/index.html', ID);
   has('Catalog', 'api/catalog.json', `"${ID}"`);
   has('Conformance cases', 'api/conformance.json', `"${ID}/bad"`);

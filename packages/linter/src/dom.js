@@ -50,6 +50,13 @@ export const label = (n) =>
 export const visibleLabel = (n) =>
   referenced(n, 'aria-labelledby').join(' ') || [...(n.labels || [])].map(text).filter(Boolean).join(' ');
 
+/** The label without a required marker or a closing colon, for matching what a field is called. */
+export const plainLabel = (n) => label(n).replace(/(\s*(\*|\(required\)|:))+$/i, '');
+
+/** The field named by autocomplete, without section, shipping or contact prefixes. Empty when there is none. */
+export const autofill = (n) =>
+  (n.getAttribute('autocomplete') || '').toLowerCase().split(/\s+/).filter((t) => t && t !== 'webauthn').at(-1) ?? '';
+
 /** Linked messages, one entry per referenced element. aria-errormessage wins when present. */
 export function descriptions(n) {
   const errors = referenced(n, 'aria-errormessage');
@@ -136,5 +143,5 @@ export function gapReason(n) {
 }
 
 export const helpers = {
-  text, label, visibleLabel, description, descriptions, caption, isText, isTextEntry, language, isEnglish,
+  text, label, plainLabel, autofill, visibleLabel, description, descriptions, caption, isText, isTextEntry, language, isEnglish,
 };

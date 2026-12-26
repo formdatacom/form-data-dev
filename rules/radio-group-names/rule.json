@@ -1,0 +1,79 @@
+{
+  "id": "radio-group-names",
+  "title": "Use one name for a single radio question",
+  "summary": "Radio buttons for the same single-choice question need one shared, nonempty name so the browser enforces exclusive selection.",
+  "alt": "Two delivery options are selected with different names; only one can be selected when they share a name.",
+  "priority": 14,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Web standards",
+    "Usability",
+    "Reliability & recovery"
+  ],
+  "topic": "Radio buttons",
+  "formTypes": [],
+  "keywords": [
+    "radio group",
+    "name",
+    "mutual exclusion",
+    "single choice"
+  ],
+  "related": [
+    "single-choice-use-radio"
+  ],
+  "sources": [
+    {
+      "title": "HTML Living Standard: radio button state",
+      "url": "https://html.spec.whatwg.org/multipage/input.html#radio-button-state-(type=radio)"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "HTML defines radio exclusivity by shared nonempty name, tree and form owner; the intended question is contextual.",
+    "references": [
+      {
+        "name": "HTML Living Standard",
+        "url": "https://html.spec.whatwg.org/multipage/input.html#radio-button-state-(type=radio)"
+      }
+    ]
+  },
+  "exceptions": [
+    "Independent radio questions need separate names, even if placed within a common fieldset."
+  ],
+  "check": {
+    "target": "Group",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "A group of two or more native radio choices sharing the same form owner.",
+    "observe": "Determine whether the choices answer one question; inspect each radio’s name.",
+    "issue": "Radios intended as one question do not share a nonempty name.",
+    "decision": "Return na for fewer than two radios, a set with other controls, radios with different form owners and separate questions. For one question, pass radios that all share a non-empty name and fail otherwise. With no evidence, infer one question from an English group label that says only choose one, select one or pick one, unless two or more names each repeat. Judge it the same way with medium confidence. Otherwise return na when all radios share a non-empty name, and leave the rest untested.",
+    "fact": "radioGroupIntent",
+    "values": {
+      "one-question": {
+        "means": "All radio choices answer one single-choice question."
+      },
+      "separate-questions": {
+        "means": "The container holds separate questions or is otherwise outside scope."
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect group intent and names in templates and requirements."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Inspect group names and form ownership; clear group wording supplies limited intent evidence."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Read the intent and confirm the rendered markup."
+    }
+  }
+}

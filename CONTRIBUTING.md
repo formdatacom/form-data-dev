@@ -48,14 +48,14 @@ Use a direct instruction, such as “Keep field labels visible”. Then use one 
 ## Classify the rule
 
 - `guidance.type`: `standard`, `standard-related`, `research` or `recommendation`. Label what the sources really support.
-- `impact` and `weight`: what happens when the rule is broken. This is separate from how strong the evidence is.
+- `impact`: what happens when the rule is broken. This is separate from how strong the evidence is. `weight` follows it: 8 for critical, 5 for high, 3 for medium and 1 for low.
 - `priority`: lower numbers appear first in directories.
 - `verification`: what source, browser and agent methods can establish, as `full`, `partial`, `detection` or `none`.
 - `exceptions`: legitimate cases where the advice does not apply, one plain sentence each.
 
 ## Draw the comparison
 
-Write plain form HTML. The shared stylesheet does the rest. Both sides use the same fictional data and differ only in the lesson. Scripts, custom styles and images are not allowed.
+Write plain form HTML. The shared stylesheet does the rest. Both sides use the same fictional data and differ only in the lesson. Show the mistake itself: a lost zero, a missing error, two radios selected at once. A `<small>` caption outside a label can explain it, but cannot be the only difference. Scripts, custom styles and images are not allowed.
 
 Three classes help with states that HTML cannot show: `ring` draws a focus outline, `silent` marks a focused field with no outline, and `end` shows the end of a long value.
 
@@ -70,7 +70,9 @@ Choose a `mode`.
 
 A detector may judge from clear wording or structure. It then returns `{ status, confidence, inferred }` and says what it inferred. Add cases for wording that must not trigger.
 
-Say what each evidence value means. Add an `outcome` when the value alone decides. Write `decision` so that someone can implement it without reading your code.
+Say what each evidence value means. Add an `outcome` when the value alone decides. Write `decision` so that someone can implement it without reading your code. It must explain every expected result in your cases, including what you infer from a label or an `autocomplete` value.
+
+Ask only when the answer could change what someone should do. Return `untested` for a number input that might hold a code, but `na` for a text input that is already right. To match what a field is called, use the [`plainLabel` and `autofill` helpers](/docs/visitors/#context), which handle required markers and prefixes such as `shipping`.
 
 ## Test behaviour
 
@@ -99,7 +101,7 @@ These pages may contain inline scripts, but cannot load anything from outside. `
 
 ## Add test cases
 
-Cover a pass, a fail, an exception and missing evidence. A static rule can skip the last one. Add cases for other languages, several targets or unusual markup when they matter. Each selector must match one element. These fixtures cannot contain scripts or links to other sites.
+Cover a pass, a fail, an exception and missing evidence. A static rule can skip the last one. Add cases for other languages, several targets or unusual markup when they matter. When a detector reads labels, include a label ending in `*`. Each selector must match one element. These fixtures cannot contain scripts or links to other sites.
 
 ## Check your work
 
@@ -109,7 +111,7 @@ yarn test
 yarn dev
 ```
 
-Errors name the rule, file and field. In the browser, check your lesson on a narrow screen. To see the share images, run `yarn preview:share your-slug`.
+Errors name the rule, file and field. `yarn test` also runs every rule on a correct form, `tests/fixtures/correct-form.html`,, which no rule may fail or ask about. If your rule has to ask, and the answer could change its result, add it to the list in `tests/correct-form.test.js` and say why in the pull request. In the browser, check your lesson on a narrow screen. To see the share images, run `yarn preview:share your-slug`.
 
 ## Open a pull request
 

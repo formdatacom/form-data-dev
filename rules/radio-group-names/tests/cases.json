@@ -1,0 +1,70 @@
+[
+  {
+    "file": "tests/different.html",
+    "selector": "#target",
+    "facts": {
+      "radioGroupIntent": "one-question"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/same.html",
+    "selector": "#target",
+    "facts": {
+      "radioGroupIntent": "one-question"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/independent.html",
+    "selector": "#target",
+    "facts": {
+      "radioGroupIntent": "separate-questions"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/ambiguous.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/missing.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/checkboxes.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/implicit.html",
+    "selector": "#target",
+    "facts": {
+      "radioGroupIntent": "one-question"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/foreign-owner.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/two-questions.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/shared-unlabelled.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]
