@@ -4,9 +4,8 @@
 # Otherwise the package is *staged*: nobody can install it until a maintainer approves it
 # on npmjs.com with two-factor authentication.
 #
-# Authentication: the first time, add an npm granular access token that can stage, as the
-# NPM_TOKEN secret. Once the package exists, set this workflow as its trusted publisher on
-# npmjs.com and delete the secret.
+# Authentication: this workflow is the package's trusted publisher on npmjs.com, so there is
+# no npm token. npm matches it by file name: renaming this file breaks publishing.
 #
 # To publish again, raise "version" in packages/linter/package.json first.
 name: Publish fddlint
@@ -84,5 +83,3 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: Stage for approval
         run: npx -y npm@^11.15.0 stage publish ./*.tgz --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
