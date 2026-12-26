@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "preserve-values-on-validation-error",
+  "title": "Keep valid answers after a rejected submission",
+  "summary": "Clearing valid answers after an error makes users repeat work. Retain non-sensitive answers while they correct mistakes.",
+  "alt": "The valid name disappears after the same postcode rejection on the left but survives on the right.",
+  "priority": 40,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Reliability & recovery",
+    "Validation"
+  ],
+  "topic": "Validation recovery",
+  "formTypes": [],
+  "keywords": [
+    "preserve",
+    "values",
+    "on",
+    "validation",
+    "error"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WAI: user notification",
+      "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "After one field fails validation, clearing unrelated valid answers makes correction costly and can cause abandonment.",
+    "references": [
+      {
+        "name": "WAI: user notification",
+        "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+      }
+    ]
+  },
+  "exceptions": [
+    "Passwords, card security codes and other secrets may intentionally be cleared after rejection."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Forms with rejected submissions are assessed from evidence; ask only for forms with an aria-invalid=true descendant.",
+    "observe": "In a safe local form, submit one valid and one invalid fictional answer; simulate rejection and inspect the valid answer afterward.",
+    "issue": "A rejected submission clears an unrelated valid non-sensitive answer.",
+    "decision": "Forms with rejected submissions are assessed from evidence; ask only for forms with an aria-invalid=true descendant. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "preserveValuesOnValidationErrorResult",
+    "values": {
+      "violation": {
+        "means": "A rejected submission clears an unrelated valid non-sensitive answer.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The valid non-sensitive answer survives rejection.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Only intentionally cleared secret data is involved.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "In a safe local form, submit one valid and one invalid fictional answer; simulate rejection and inspect the valid answer afterward."
+    },
+    "agent": {
+      "support": "full",
+      "note": "In a safe local form, submit one valid and one invalid fictional answer; simulate rejection and inspect the valid answer afterward."
+    }
+  }
+}

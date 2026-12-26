@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-premature-errors",
+  "title": "Wait until users can finish entering a value",
+  "summary": "Showing a format error during an unfinished first attempt can be distracting. Validate at a meaningful time.",
+  "alt": "An incomplete email is marked invalid before the user finishes on the left and left alone on the right.",
+  "priority": 34,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Validation",
+    "Usability"
+  ],
+  "topic": "Errors",
+  "formTypes": [],
+  "keywords": [
+    "avoid",
+    "premature",
+    "errors"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Baymard: inline form validation",
+      "url": "https://baymard.com/research-articles/inline-form-validation"
+    }
+  ],
+  "guidance": {
+    "type": "research",
+    "note": "Checkout research found premature inline errors can interrupt users before a value is complete.",
+    "references": [
+      {
+        "name": "Baymard: inline form validation",
+        "url": "https://baymard.com/research-articles/inline-form-validation"
+      }
+    ]
+  },
+  "exceptions": [
+    "Immediate feedback is useful for an impossible character or a constraint the user cannot satisfy later."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Editable native fields with format validation may be assessed using evidence; ask only for email inputs currently marked aria-invalid=true.",
+    "observe": "On a pristine field, type an incomplete but plausible start of a valid value and inspect whether an error appears before the field is finished.",
+    "issue": "A first incomplete but plausible attempt is shown as an error before the user can finish.",
+    "decision": "Editable native fields with format validation may be assessed using evidence; ask only for email inputs currently marked aria-invalid=true. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "avoidPrematureErrorsResult",
+    "values": {
+      "violation": {
+        "means": "A first incomplete but plausible attempt is shown as an error before the user can finish.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The first attempt does not show an error while the user is still typing a plausible prefix.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The value is already impossible or the user previously attempted validation.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "On a pristine field, type an incomplete but plausible start of a valid value and inspect whether an error appears before the field is finished."
+    },
+    "agent": {
+      "support": "full",
+      "note": "On a pristine field, type an incomplete but plausible start of a valid value and inspect whether an error appears before the field is finished."
+    }
+  }
+}

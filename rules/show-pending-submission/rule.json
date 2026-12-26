@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "show-pending-submission",
+  "title": "Show when a submission is in progress",
+  "summary": "A slow response can look like an ignored click. Show a pending state while waiting for the result.",
+  "alt": "The first form remains unchanged after activation; the second shows Sending and a disabled action.",
+  "priority": 37,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Reliability & recovery",
+    "Usability"
+  ],
+  "topic": "Submission",
+  "formTypes": [],
+  "keywords": [
+    "show",
+    "pending",
+    "submission"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "Clear status feedback helps users distinguish a pending request from an ignored action. WCAG 4.1.3 applies to programmatic exposure of status messages.",
+    "references": [
+      {
+        "name": "WCAG 2.2",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "exceptions": [
+    "A submission that completes immediately may not need a separate pending state."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Forms with a pending submission can be assessed with evidence; without it request evidence only on forms marked aria-busy=true.",
+    "observe": "Use a mocked delayed response; activate submission and inspect the visible state while the request is pending.",
+    "issue": "A pending request gives no perceivable progress feedback.",
+    "decision": "Forms with a pending submission can be assessed with evidence; without it request evidence only on forms marked aria-busy=true. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "showPendingSubmissionResult",
+    "values": {
+      "violation": {
+        "means": "A pending request gives no perceivable progress feedback.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The user can tell the request is in progress until its outcome is known.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "No meaningful pending state occurs.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Use a mocked delayed response; activate submission and inspect the visible state while the request is pending."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Use a mocked delayed response; activate submission and inspect the visible state while the request is pending."
+    }
+  }
+}

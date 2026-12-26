@@ -1,0 +1,77 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "submit-named-controls",
+  "title": "Give submitted native fields a name",
+  "summary": "An unnamed field is omitted from native form data. Name controls whose answers must be submitted.",
+  "alt": "Company is missing from the first payload but present in the second.",
+  "priority": 28,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Web standards",
+    "Reliability & recovery"
+  ],
+  "topic": "Submission",
+  "formTypes": [],
+  "keywords": [
+    "submit",
+    "named",
+    "controls"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "Native serialization uses names as keys. Unnamed fields are omitted; some applications intentionally serialize values separately.",
+    "references": [
+      {
+        "name": "HTML Living Standard: form control infrastructure",
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "JavaScript-managed fields and display-only controls need not have native submission names."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Enabled form-owned native fields with confirmed native serialization.",
+    "observe": "Inspect the intended native submission path and compare expected answers with synthetic FormData.",
+    "issue": "An intended native answer has no submission name.",
+    "decision": "Return na for disabled or ownerless fields or custom-or-display evidence. With native-answer evidence fail if name absent or empty and pass otherwise. Without evidence pass named fields for this naming criterion; ask about unnamed fields only when form explicitly declares method=get or method=post. Other unnamed fields are not automatic candidates.",
+    "fact": "nativeFieldPayload",
+    "values": {
+      "native-answer": {
+        "means": "This answer must be included in native serialization."
+      },
+      "custom-or-display": {
+        "means": "The answer is handled outside native serialization or is not submitted.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect the intended native submission path and compare expected answers with synthetic FormData."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect the intended native submission path and compare expected answers with synthetic FormData."
+    }
+  }
+}

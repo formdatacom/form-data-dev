@@ -1,0 +1,83 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "recover-from-submission-failure",
+  "title": "Offer recovery after a failed submission",
+  "summary": "A failed request should not leave a form stuck. Explain the failure and provide a safe next action.",
+  "alt": "The failed request remains stuck on the left; on the right the message explains failure and offers a retry.",
+  "priority": 39,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Reliability & recovery",
+    "Usability"
+  ],
+  "topic": "Submission",
+  "formTypes": [],
+  "keywords": [
+    "recover",
+    "from",
+    "submission",
+    "failure"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WAI: user notification",
+      "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "When an operation fails, users need to know what happened and whether and how they can recover.",
+    "references": [
+      {
+        "name": "WAI: user notification",
+        "url": "https://www.w3.org/WAI/tutorials/forms/notifications/"
+      }
+    ]
+  },
+  "exceptions": [
+    "When the outcome is unknown, checking the transaction status may be safer than offering immediate retry."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Forms with a failed submission are assessed with evidence; ask only for a form explicitly marked aria-busy=true.",
+    "observe": "Force a mocked network or server rejection; inspect feedback, pending state and recovery action without making a real submission.",
+    "issue": "A failed request leaves the user stuck or with no usable recovery path.",
+    "decision": "Forms with a failed submission are assessed with evidence; ask only for a form explicitly marked aria-busy=true. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "recoverFromSubmissionFailureResult",
+    "values": {
+      "violation": {
+        "means": "A failed request leaves the user stuck or with no usable recovery path.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "Failure is clear and a safe recovery action is available.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The form is not submitting or failure recovery is not applicable.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Force a mocked network or server rejection; inspect feedback, pending state and recovery action without making a real submission."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Force a mocked network or server rejection; inspect feedback, pending state and recovery action without making a real submission."
+    }
+  }
+}

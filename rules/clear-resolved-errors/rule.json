@@ -1,0 +1,81 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "clear-resolved-errors",
+  "title": "Remove errors once they are fixed",
+  "summary": "An error that stays after a correction makes users doubt a valid answer. Clear the error when validation succeeds.",
+  "alt": "The corrected address is still marked invalid on one side; the better state removes the error.",
+  "priority": 33,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Validation"
+  ],
+  "topic": "Errors",
+  "formTypes": [],
+  "keywords": [
+    "clear",
+    "resolved",
+    "errors"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Baymard: inline form validation",
+      "url": "https://baymard.com/research-articles/inline-form-validation"
+    }
+  ],
+  "guidance": {
+    "type": "research",
+    "note": "Checkout usability research supports clearing validation feedback once it is resolved.",
+    "references": [
+      {
+        "name": "Baymard: inline form validation",
+        "url": "https://baymard.com/research-articles/inline-form-validation"
+      }
+    ]
+  },
+  "exceptions": [
+    "A remotely validated correction may show a pending state until its result is known."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Enabled editable native fields can be assessed with evidence; without evidence ask only when aria-invalid is true.",
+    "observe": "Trigger an error, correct the value, allow validation to complete and check the message and invalid state.",
+    "issue": "The previous validation error remains after a valid correction and completed validation.",
+    "decision": "Enabled editable native fields can be assessed with evidence; without evidence ask only when aria-invalid is true. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "clearResolvedErrorsResult",
+    "values": {
+      "violation": {
+        "means": "The previous validation error remains after a valid correction and completed validation.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The resolved message and invalid state are removed.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The control has no applicable validation-error state.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Trigger an error, correct the value, allow validation to complete and check the message and invalid state."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Trigger an error, correct the value, allow validation to complete and check the message and invalid state."
+    }
+  }
+}

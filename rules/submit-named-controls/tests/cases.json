@@ -1,0 +1,44 @@
+[
+  {
+    "file": "tests/missing.html",
+    "selector": "#target",
+    "facts": {
+      "nativeFieldPayload": "native-answer"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/named.html",
+    "selector": "#target",
+    "facts": {
+      "nativeFieldPayload": "native-answer"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/js.html",
+    "selector": "#target",
+    "facts": {
+      "nativeFieldPayload": "custom-or-display"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/ordinary.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/disabled.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

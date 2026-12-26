@@ -1,0 +1,50 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "#target",
+    "facts": {
+      "acceptInternationalPersonalNamesResult": "violation"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "#target",
+    "facts": {
+      "acceptInternationalPersonalNamesResult": "compliant"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "#target",
+    "facts": {
+      "acceptInternationalPersonalNamesResult": "excluded"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/marker.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/foreign.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/prefix.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "field-accessible-name",
+  "title": "Give native fields an accessible name",
+  "summary": "An unnamed control is difficult to identify with assistive technology. Provide a meaningful accessible name.",
+  "alt": "The blank input is announced without a name on the left and with Email on the right.",
+  "priority": 44,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility",
+    "AI readiness"
+  ],
+  "topic": "Labels",
+  "formTypes": [],
+  "keywords": [
+    "field",
+    "accessible",
+    "name"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "WCAG 4.1.2 requires programmatically determinable names for user interface components. An input needs enough context to identify what answer is expected.",
+    "references": [
+      {
+        "name": "WCAG 2.2",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "exceptions": [
+    "Hidden or disabled controls outside the task are excluded from this editable-field check."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "rendered-state"
+    ],
+    "applies": "Enabled editable native fields.",
+    "observe": "Inspect the computed accessible name of editable native fields, including naming references and fallback behavior.",
+    "issue": "An applicable control has no meaningful computed accessible name.",
+    "decision": "Exclude disabled, readonly and explicitly hidden controls. Ask only about remaining fields without a label candidate, title or placeholder; these may still be named by another mechanism. Evidence can assess any remaining field. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "fieldComputedName",
+    "values": {
+      "violation": {
+        "means": "The active native control has no meaningful computed accessible name.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The control has a meaningful computed accessible name.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The control is outside the active task.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect the computed accessible name of editable native fields, including naming references and fallback behavior."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect the computed accessible name of editable native fields, including naming references and fallback behavior."
+    }
+  }
+}

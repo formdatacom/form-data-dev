@@ -1,0 +1,44 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "#target",
+    "facts": {
+      "passwordUrlExposure": "violation"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "#target",
+    "facts": {
+      "passwordUrlExposure": "compliant"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "#target",
+    "facts": {
+      "passwordUrlExposure": "excluded"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/post.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/unnamed.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

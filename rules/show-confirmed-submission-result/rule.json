@@ -1,0 +1,83 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "show-confirmed-submission-result",
+  "title": "Confirm when a submission succeeds",
+  "summary": "Leaving people unsure whether their request arrived encourages repeat submissions. Show a confirmed outcome after success.",
+  "alt": "The first form simply clears; the second clearly confirms the successful send.",
+  "priority": 38,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Reliability & recovery",
+    "Content & clarity"
+  ],
+  "topic": "Submission",
+  "formTypes": [],
+  "keywords": [
+    "show",
+    "confirmed",
+    "submission",
+    "result"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: confirmation pages",
+      "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A confirmation tells people that the transaction or request completed, rather than leaving them to infer it from an empty form.",
+    "references": [
+      {
+        "name": "GOV.UK: confirmation pages",
+        "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/"
+      }
+    ]
+  },
+  "exceptions": [
+    "An equivalent clear success state or navigation to a confirmed receipt can replace a separate confirmation page."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Submitted forms can be assessed from observed outcomes; request evidence only when the form is explicitly marked aria-busy=true.",
+    "observe": "Use a mocked successful response and check that the user sees an explicit confirmation after it arrives.",
+    "issue": "The receiving service confirms success but the user cannot tell the submission succeeded.",
+    "decision": "Submitted forms can be assessed from observed outcomes; request evidence only when the form is explicitly marked aria-busy=true. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "showConfirmedSubmissionResultResult",
+    "values": {
+      "violation": {
+        "means": "The receiving service confirms success but the user cannot tell the submission succeeded.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "A success confirmation or equivalent receipt appears after the service confirms success.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "No submission or success state is applicable.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Use a mocked successful response and check that the user sees an explicit confirmation after it arrives."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Use a mocked successful response and check that the user sees an explicit confirmation after it arrives."
+    }
+  }
+}

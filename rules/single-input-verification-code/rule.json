@@ -1,0 +1,83 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "single-input-verification-code",
+  "title": "Let users fill a segmented code in one operation",
+  "summary": "Separate code boxes can force people to enter digits one by one. Accept the complete verification code in one operation.",
+  "alt": "Only the first digit is accepted in the segmented example; the better entry contains the whole code.",
+  "priority": 32,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Usability",
+    "Accessibility"
+  ],
+  "topic": "Verification codes",
+  "formTypes": [],
+  "keywords": [
+    "single",
+    "input",
+    "verification",
+    "code"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "web.dev: SMS OTP form best practices",
+      "url": "https://web.dev/articles/sms-otp-form"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Copying a complete code is easier than switching repeatedly between applications to enter individual digits.",
+    "references": [
+      {
+        "name": "web.dev: SMS OTP form best practices",
+        "url": "https://web.dev/articles/sms-otp-form"
+      }
+    ]
+  },
+  "exceptions": [
+    "Segmented visuals are acceptable if a full code can be inserted in one operation."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Only an editable one-character input explicitly marked one-time-code is a candidate; test its entire widget. Exclude other controls.",
+    "observe": "In a safe local copy, paste a fictional complete code into the first box of a segmented verification widget and check the whole resulting code.",
+    "issue": "A full valid code cannot be filled in one operation.",
+    "decision": "Only an editable one-character input explicitly marked one-time-code is a candidate; test its entire widget. Exclude other controls. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "singleInputVerificationCodeResult",
+    "values": {
+      "violation": {
+        "means": "A full valid code cannot be filled in one operation.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The complete code is filled by one paste operation.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The target is not segmented verification entry.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "In a safe local copy, paste a fictional complete code into the first box of a segmented verification widget and check the whole resulting code."
+    },
+    "agent": {
+      "support": "full",
+      "note": "In a safe local copy, paste a fictional complete code into the first box of a segmented verification widget and check the whole resulting code."
+    }
+  }
+}

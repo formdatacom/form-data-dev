@@ -1,0 +1,83 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "accept-supported-phone-formats",
+  "title": "Accept realistic supported phone formats",
+  "summary": "Rigid phone validation can reject valid numbers with spaces or country prefixes. Accept and normalize supported formats.",
+  "alt": "The international number is rejected by a fixed ten-digit pattern but accepted by the better field.",
+  "priority": 48,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Internationalization",
+    "Validation"
+  ],
+  "topic": "Telephone",
+  "formTypes": [],
+  "keywords": [
+    "accept",
+    "supported",
+    "phone",
+    "formats"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: phone numbers",
+      "url": "https://design-system.service.gov.uk/patterns/phone-numbers/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "People commonly enter phone numbers with formatting, international prefixes and country-dependent lengths.",
+    "references": [
+      {
+        "name": "GOV.UK: phone numbers",
+        "url": "https://design-system.service.gov.uk/patterns/phone-numbers/"
+      }
+    ]
+  },
+  "exceptions": [
+    "A service limited to a documented local number plan may use appropriate country-specific validation."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Editable tel and text fields can be assessed with evidence; ask only when patterned and type tel, autocomplete tel or an exact English/undeclared Phone, Phone number, Telephone or Telephone number label.",
+    "observe": "Test a fictional supported international or formatted number and compare native, custom and receiving validation.",
+    "issue": "A valid supported number is rejected solely because of legitimate formatting or numbering plan.",
+    "decision": "Editable tel and text fields can be assessed with evidence; ask only when patterned and type tel, autocomplete tel or an exact English/undeclared Phone, Phone number, Telephone or Telephone number label. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "acceptSupportedPhoneFormatsResult",
+    "values": {
+      "violation": {
+        "means": "A valid supported number is rejected solely because of legitimate formatting or numbering plan.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "Supported number formats are accepted and normalized without losing meaningful digits.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The restriction correctly matches a documented local plan.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Test a fictional supported international or formatted number and compare native, custom and receiving validation."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Test a fictional supported international or formatted number and compare native, custom and receiving validation."
+    }
+  }
+}

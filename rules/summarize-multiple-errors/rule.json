@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "summarize-multiple-errors",
+  "title": "Help users locate multiple validation errors",
+  "summary": "Errors scattered across a long form can be difficult to find. Provide a useful summary when multiple errors block progress.",
+  "alt": "A generic error notice on the left is replaced by two actionable field-specific entries on the right.",
+  "priority": 36,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Validation",
+    "Accessibility"
+  ],
+  "topic": "Errors",
+  "formTypes": [],
+  "keywords": [
+    "summarize",
+    "multiple",
+    "errors"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: error summary",
+      "url": "https://design-system.service.gov.uk/components/error-summary/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A summary with references to invalid fields helps people locate and resolve multiple problems.",
+    "references": [
+      {
+        "name": "GOV.UK: error summary",
+        "url": "https://design-system.service.gov.uk/components/error-summary/"
+      }
+    ]
+  },
+  "exceptions": [
+    "A short form with all errors immediately visible and accessible may not require a separate summary."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Forms with multiple blocking errors may be assessed with evidence; request evidence only when at least two descendants are marked aria-invalid=true.",
+    "observe": "Trigger multiple errors in a local copy and verify the summary identifies each one and helps users reach the affected fields.",
+    "issue": "Multiple errors are difficult to locate and the form gives no useful overview or navigation.",
+    "decision": "Forms with multiple blocking errors may be assessed with evidence; request evidence only when at least two descendants are marked aria-invalid=true. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "summarizeMultipleErrorsResult",
+    "values": {
+      "violation": {
+        "means": "Multiple errors are difficult to locate and the form gives no useful overview or navigation.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "An overview identifies the affected fields and provides useful navigation or an equivalent easily located set of errors.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A short form already exposes all errors without needing a summary.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Trigger multiple errors in a local copy and verify the summary identifies each one and helps users reach the affected fields."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Trigger multiple errors in a local copy and verify the summary identifies each one and helps users reach the affected fields."
+    }
+  }
+}

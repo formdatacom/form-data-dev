@@ -1,0 +1,26 @@
+[
+  {
+    "file": "tests/wrong.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/right.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "pass"
+  },
+  {
+    "file": "tests/empty.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/ordinary.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

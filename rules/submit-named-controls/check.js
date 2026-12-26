@@ -1,0 +1,1 @@
+export function visitField(node,{fact}){if(node.matches(':disabled')||!node.form||fact==='custom-or-display')return 'na';if(fact==='native-answer')return node.name?'pass':'fail';if(node.name)return 'pass';return /^(get|post)$/i.test(node.form.getAttribute('method')||'')?'untested':'na';}

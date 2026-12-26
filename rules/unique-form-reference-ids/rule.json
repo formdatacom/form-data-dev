@@ -1,0 +1,67 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "unique-form-reference-ids",
+  "title": "Give referenced form IDs unique values",
+  "summary": "Duplicate IDs make a label or form reference ambiguous. Give each referenced element a unique ID.",
+  "alt": "The wrong email input is focused on the left and the intended one on the right.",
+  "priority": 21,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Web standards",
+    "Accessibility"
+  ],
+  "topic": "Labels",
+  "formTypes": [],
+  "keywords": [
+    "unique",
+    "form",
+    "reference",
+    "ids"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "A label that points to a repeated ID can activate the wrong field.",
+    "references": [
+      {
+        "name": "HTML Living Standard: form control infrastructure",
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Identical IDs in independent document or shadow trees are not duplicates here."
+  ],
+  "check": {
+    "target": "Element",
+    "mode": "static",
+    "capabilities": [
+      "markup"
+    ],
+    "applies": "Explicit label and form attributes on native controls.",
+    "observe": "Inspect explicit label and form-control references. Count elements with each referenced ID.",
+    "issue": "A reference resolves to a repeated ID.",
+    "decision": "Return na for targets without a nonempty relevant reference or for unresolved references (covered separately). Count exact matching IDs in the same root; fail above one and pass at one."
+  },
+  "verification": {
+    "source": {
+      "support": "full",
+      "note": "Inspect complete native markup."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect the active native DOM."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect explicit label and form-control references. Count elements with each referenced ID."
+    }
+  }
+}

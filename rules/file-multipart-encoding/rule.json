@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "file-multipart-encoding",
+  "title": "Use multipart encoding for native file uploads",
+  "summary": "Native file submission needs multipart encoding to carry file contents. Check the effective method and encoding.",
+  "alt": "A selected file arrives without bytes on one side and with content on the other.",
+  "priority": 27,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Web standards",
+    "Reliability & recovery"
+  ],
+  "topic": "File uploads",
+  "formTypes": [],
+  "keywords": [
+    "file",
+    "multipart",
+    "encoding"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "A native URL-encoded request does not transfer the selected file bytes as a multipart file.",
+    "references": [
+      {
+        "name": "HTML Living Standard: form control infrastructure",
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "JavaScript FormData, direct upload and locally selected files can be legitimate alternatives."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Enabled named native file inputs with a form owner.",
+    "observe": "Trace the selected-file request, including submitter overrides, and inspect its synthetic payload.",
+    "issue": "The effective native request does not transfer the file bytes.",
+    "decision": "Return na for non-file or disabled inputs, or file inputs without a name or native form owner. Ask about remaining file controls; markup cannot establish the actual submission mechanism. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "fileSubmissionEncoding",
+    "values": {
+      "violation": {
+        "means": "The intended native submission does not send the selected file bytes because of its method or encoding.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The effective native submission uses POST and multipart/form-data.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The file uses a different upload mechanism.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Trace the selected-file request, including submitter overrides, and inspect its synthetic payload."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Trace the selected-file request, including submitter overrides, and inspect its synthetic payload."
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "correct-password-autocomplete",
+  "title": "Distinguish current and new passwords",
+  "summary": "Wrong password autocomplete can suggest an old password when creating a new one. Describe the actual purpose.",
+  "alt": "The left suggests an old password; the right suggests a newly generated one.",
+  "priority": 26,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Web standards",
+    "Security"
+  ],
+  "topic": "Passwords",
+  "formTypes": [],
+  "keywords": [
+    "correct",
+    "password",
+    "autocomplete"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "web.dev: sign-in form best practices",
+      "url": "https://web.dev/articles/sign-in-form-best-practices"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Password managers use password purpose tokens to distinguish authentication from credential creation.",
+    "references": [
+      {
+        "name": "web.dev: sign-in form best practices",
+        "url": "https://web.dev/articles/sign-in-form-best-practices"
+      }
+    ]
+  },
+  "exceptions": [
+    "Verification codes and other non-account secrets can have different purposes."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Enabled editable native password inputs other than one-time-code.",
+    "observe": "Confirm whether the enabled password field expects an existing or newly chosen password and inspect autocomplete.",
+    "issue": "The autocomplete purpose does not match confirmed password use.",
+    "decision": "Return na for non-password, disabled, readonly or one-time-code fields, or fact other. For existing pass only current-password; for new pass only new-password; fail missing or mismatched token. Without evidence leave in-scope password inputs untested.",
+    "fact": "passwordAutocompletePurpose",
+    "values": {
+      "existing": {
+        "means": "An existing account password is requested."
+      },
+      "new": {
+        "means": "A new account password is requested."
+      },
+      "other": {
+        "means": "The field is not account password entry.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Confirm whether the enabled password field expects an existing or newly chosen password and inspect autocomplete."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm whether the enabled password field expects an existing or newly chosen password and inspect autocomplete."
+    }
+  }
+}

@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Local rule example</title>
+<form id="target"><label>Email<input id="email" type="email" value="alex@" aria-invalid="true"></label><label>Postcode<input id="postcode" aria-invalid="true"></label><button type="button" id="go">Continue</button><div id="errors" hidden></div></form><script>go.onclick=()=>{errors.hidden=false;errors.innerHTML=`<a href="#email">Email: enter valid address</a><br><a href="#postcode">Postcode: enter postcode</a>`}</script>
+</html>
