@@ -1,0 +1,83 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "use-telephone-input-type",
+  "title": "Use a telephone input for phone entry",
+  "summary": "Telephone entry needs a suitable keyboard. Use a telephone input or equivalent modality for conventional phone numbers.",
+  "alt": "An alphabetic keyboard on the left and telephone keypad on the right accompany the same number.",
+  "priority": 25,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Web standards",
+    "Usability"
+  ],
+  "topic": "Telephone",
+  "formTypes": [],
+  "keywords": [
+    "use",
+    "telephone",
+    "input",
+    "type"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: phone numbers",
+      "url": "https://design-system.service.gov.uk/patterns/phone-numbers/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "GOV.UK recommends type=tel for conventional phone entry; number inputs are covered by the identifier rule.",
+    "references": [
+      {
+        "name": "GOV.UK: phone numbers",
+        "url": "https://design-system.service.gov.uk/patterns/phone-numbers/"
+      }
+    ]
+  },
+  "exceptions": [
+    "Mixed username/phone entry may require text input and is not a conventional telephone-only field."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Editable native text and tel fields used for phone entry.",
+    "observe": "Inspect a confirmed telephone-only field and its input type and keyboard modality.",
+    "issue": "A conventional phone field does not offer a telephone input modality.",
+    "decision": "Exclude non-inputs, non-text/tel, disabled or readonly fields. With no evidence, pass tel or text with inputmode tel. Ask about other text inputs only if autocomplete is tel or tel-* or exact English/undeclared Phone, Phone number, Telephone, Telephone number or Mobile number label. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "telephoneInputModality",
+    "values": {
+      "violation": {
+        "means": "Confirmed telephone-only field lacks a telephone input modality.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The conventional field has a suitable telephone input modality.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The field is not conventional telephone-only entry.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect a confirmed telephone-only field and its input type and keyboard modality."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect a confirmed telephone-only field and its input type and keyboard modality."
+    }
+  }
+}

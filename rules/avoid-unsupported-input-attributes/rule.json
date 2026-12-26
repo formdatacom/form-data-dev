@@ -1,0 +1,67 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-unsupported-input-attributes",
+  "title": "Use constraints that apply to the input type",
+  "summary": "Some constraints do nothing on the wrong input type. Use an applicable constraint and test its effect.",
+  "alt": "A three-digit quantity is accepted by an ineffective text constraint but rejected by a numeric maximum.",
+  "priority": 22,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Validation",
+    "Web standards"
+  ],
+  "topic": "Constraints",
+  "formTypes": [],
+  "keywords": [
+    "avoid",
+    "unsupported",
+    "input",
+    "attributes"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: input element",
+      "url": "https://html.spec.whatwg.org/multipage/input.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "For number inputs, maxlength and pattern do not restrict entry as they do on text inputs.",
+    "references": [
+      {
+        "name": "HTML Living Standard: input element",
+        "url": "https://html.spec.whatwg.org/multipage/input.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "This check covers number inputs only; custom components need evaluation after rendering."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "static",
+    "capabilities": [
+      "markup"
+    ],
+    "applies": "Native number inputs.",
+    "observe": "Inspect number inputs for maxlength, minlength or pattern and test their intended constraints.",
+    "issue": "A number input uses a text-only constraint.",
+    "decision": "Return na for non-number controls. Fail a number input with maxlength, minlength or pattern present, even if empty. Pass other number inputs."
+  },
+  "verification": {
+    "source": {
+      "support": "full",
+      "note": "Inspect complete native markup."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect the active native DOM."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect number inputs for maxlength, minlength or pattern and test their intended constraints."
+    }
+  }
+}

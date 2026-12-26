@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "preserve-values-between-steps",
+  "title": "Keep valid answers between form steps",
+  "summary": "Going back should not erase valid answers. Preserve progress when navigating between steps.",
+  "alt": "Returning to the same step erases the name in the first example but retains it in the second.",
+  "priority": 50,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Reliability & recovery"
+  ],
+  "topic": "Multi-step forms",
+  "formTypes": [],
+  "keywords": [
+    "preserve",
+    "values",
+    "between",
+    "steps"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WAI: multi-page forms",
+      "url": "https://www.w3.org/WAI/tutorials/forms/multi-page/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Multi-page forms are easier to correct when a person can revisit a previous question and continue without re-entering unrelated answers.",
+    "references": [
+      {
+        "name": "WAI: multi-page forms",
+        "url": "https://www.w3.org/WAI/tutorials/forms/multi-page/"
+      }
+    ]
+  },
+  "exceptions": [
+    "A previous value may need re-entry after a security timeout or a change that invalidates it."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Forms in multi-step flows can be assessed with evidence; ask only when a descendant is marked aria-current=step.",
+    "observe": "In an authorized local wizard, enter a fictional answer, go forward then back, and inspect the previous value.",
+    "issue": "Back or forward navigation unnecessarily discards a valid non-sensitive answer.",
+    "decision": "Forms in multi-step flows can be assessed with evidence; ask only when a descendant is marked aria-current=step. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "preserveValuesBetweenStepsResult",
+    "values": {
+      "violation": {
+        "means": "Back or forward navigation unnecessarily discards a valid non-sensitive answer.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The valid answer is available after step navigation.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The answer is sensitive or was invalidated by a material change.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "In an authorized local wizard, enter a fictional answer, go forward then back, and inspect the previous value."
+    },
+    "agent": {
+      "support": "full",
+      "note": "In an authorized local wizard, enter a fictional answer, go forward then back, and inspect the previous value."
+    }
+  }
+}

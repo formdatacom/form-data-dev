@@ -1,0 +1,1 @@
+export function visitField(node,{fact,autofill}){if(node.localName!=='input'||node.type!=='password'||node.matches(':disabled')||node.readOnly||autofill(node)==='one-time-code'||fact==='other')return 'na';if(!fact)return 'untested';return autofill(node)===(fact==='existing'?'current-password':'new-password')?'pass':'fail';}

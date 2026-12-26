@@ -1,0 +1,32 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "#target",
+    "facts": {
+      "recoverFromSubmissionFailureResult": "violation"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "#target",
+    "facts": {
+      "recoverFromSubmissionFailureResult": "compliant"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "#target",
+    "facts": {
+      "recoverFromSubmissionFailureResult": "excluded"
+    },
+    "expected": "na"
+  }
+]

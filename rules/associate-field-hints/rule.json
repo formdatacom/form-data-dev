@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "associate-field-hints",
+  "title": "Connect essential hints to their fields",
+  "summary": "Important instructions may be missed by assistive technology when unrelated to a control. Expose that relationship.",
+  "alt": "The same password hint is absent from the first field announcement and present in the second.",
+  "priority": 45,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility",
+    "AI readiness"
+  ],
+  "topic": "Hints",
+  "formTypes": [],
+  "keywords": [
+    "associate",
+    "field",
+    "hints"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WAI: form instructions",
+      "url": "https://www.w3.org/WAI/tutorials/forms/instructions/"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "When a hint conveys necessary input instructions, the programmatic relationship helps people encounter it at the relevant field.",
+    "references": [
+      {
+        "name": "WAI: form instructions",
+        "url": "https://www.w3.org/WAI/tutorials/forms/instructions/"
+      }
+    ]
+  },
+  "exceptions": [
+    "Optional general guidance or information already conveyed adequately in the accessible name needs no redundant description."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "rendered-state"
+    ],
+    "applies": "Enabled editable native fields with essential visible input hints.",
+    "observe": "Check the visible hint and the computed name or description of the control; verify the necessary information is conveyed at entry.",
+    "issue": "An essential visible hint has no equivalent accessible relationship to the field.",
+    "decision": "Exclude disabled, readonly and hidden controls; only ask automatically about fields with minlength and no aria-describedby, because a necessary visible length hint may exist. Evidence may assess any active field. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "essentialHintRelationship",
+    "values": {
+      "violation": {
+        "means": "A necessary visible hint is not programmatically associated or otherwise conveyed.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The essential hint is conveyed through a meaningful accessible name or description.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "No essential field-specific hint is needed.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Check the visible hint and the computed name or description of the control; verify the necessary information is conveyed at entry."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Check the visible hint and the computed name or description of the control; verify the necessary information is conveyed at entry."
+    }
+  }
+}

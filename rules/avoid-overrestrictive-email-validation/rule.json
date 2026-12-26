@@ -1,0 +1,83 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-overrestrictive-email-validation",
+  "title": "Accept supported valid email formats",
+  "summary": "An unnecessarily narrow email validator can reject real addresses. Accept address formats the service actually supports.",
+  "alt": "A plus-address is rejected in one example but accepted in the other.",
+  "priority": 46,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Validation",
+    "Internationalization"
+  ],
+  "topic": "Email",
+  "formTypes": [],
+  "keywords": [
+    "avoid",
+    "overrestrictive",
+    "email",
+    "validation"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: email addresses",
+      "url": "https://design-system.service.gov.uk/patterns/email-addresses/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Real email addresses may contain plus addresses, subdomains and longer domain suffixes. Overly restrictive validation can reject otherwise supported addresses.",
+    "references": [
+      {
+        "name": "GOV.UK: email addresses",
+        "url": "https://design-system.service.gov.uk/patterns/email-addresses/"
+      }
+    ]
+  },
+  "exceptions": [
+    "An explicitly justified restricted organizational address domain can be legitimate."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Enabled editable native email inputs are in scope; ask only if they declare a pattern. Other validators need supplied evidence.",
+    "observe": "Test a synthetic supported plus-address and a normal address against client and receiving validation, without sending mail.",
+    "issue": "A valid address supported by the receiving service is rejected by unnecessarily restrictive validation.",
+    "decision": "Enabled editable native email inputs are in scope; ask only if they declare a pattern. Other validators need supplied evidence. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "avoidOverrestrictiveEmailValidationResult",
+    "values": {
+      "violation": {
+        "means": "A valid address supported by the receiving service is rejected by unnecessarily restrictive validation.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "Supported email formats including a synthetic plus-address are accepted.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The restriction is a justified documented domain or address requirement.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Test a synthetic supported plus-address and a normal address against client and receiving validation, without sending mail."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Test a synthetic supported plus-address and a normal address against client and receiving validation, without sending mail."
+    }
+  }
+}

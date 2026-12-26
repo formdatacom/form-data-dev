@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "prevent-duplicate-submissions",
+  "title": "Prevent duplicate consequential submissions",
+  "summary": "Repeated activation can create duplicate requests or transactions. Ensure the same intended action is processed safely once.",
+  "alt": "Two orders are created from one repeated activation on the left; only one on the right.",
+  "priority": 49,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Reliability & recovery",
+    "Security"
+  ],
+  "topic": "Submission",
+  "formTypes": [],
+  "keywords": [
+    "prevent",
+    "duplicate",
+    "submissions"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A slow response or repeated click can result in duplicate consequential requests. A pending UI and receiving-side duplicate protection can help.",
+    "references": [
+      {
+        "name": "HTML Living Standard: form control infrastructure",
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Repeated independent submissions may be intentional; do not deduplicate unrelated actions."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Consequential forms can be assessed with observed evidence; ask only when the form is marked aria-busy=true.",
+    "observe": "In a mocked transaction, activate the action twice in quick succession and count committed effects, not just click events.",
+    "issue": "Repeated activation during one intended operation commits more than one effect.",
+    "decision": "Consequential forms can be assessed with observed evidence; ask only when the form is marked aria-busy=true. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "preventDuplicateSubmissionsResult",
+    "values": {
+      "violation": {
+        "means": "Repeated activation during one intended operation commits more than one effect.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "Repeated activation during one operation results in at most one committed effect.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The repeated actions are intended independent transactions.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "In a mocked transaction, activate the action twice in quick succession and count committed effects, not just click events."
+    },
+    "agent": {
+      "support": "full",
+      "note": "In a mocked transaction, activate the action twice in quick succession and count committed effects, not just click events."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "tests/missing.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "fail"
+  },
+  {
+    "file": "tests/filled.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "pass"
+  },
+  {
+    "file": "tests/disabled.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/visible.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/override.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

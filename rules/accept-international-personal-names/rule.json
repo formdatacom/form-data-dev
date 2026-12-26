@@ -1,0 +1,83 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "accept-international-personal-names",
+  "title": "Accept supported name characters",
+  "summary": "ASCII-only name validation rejects real names. Accept the writing systems and punctuation the service supports.",
+  "alt": "The same name is rejected by an ASCII-only pattern on the left and retained on the right.",
+  "priority": 47,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Internationalization",
+    "Validation"
+  ],
+  "topic": "Names",
+  "formTypes": [],
+  "keywords": [
+    "accept",
+    "international",
+    "personal",
+    "names"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: names",
+      "url": "https://design-system.service.gov.uk/patterns/names/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "Names commonly include accented characters, apostrophes, hyphens and spaces. An ASCII-only pattern excludes legitimate users.",
+    "references": [
+      {
+        "name": "GOV.UK: names",
+        "url": "https://design-system.service.gov.uk/patterns/names/"
+      }
+    ]
+  },
+  "exceptions": [
+    "A documented receiving system with restricted character support may require a clear alternative entry path."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Editable text inputs may be tested as names with supplied evidence. Ask only if a pattern is present and autocomplete denotes name, given-name, family-name or additional-name, or the exact English/undeclared label is Name, Full name, First name, Last name or Surname.",
+    "observe": "Test fictional names with accents, apostrophes and hyphens against the supported audience and receiving contract.",
+    "issue": "A legitimate supported name is rejected due to its writing system or punctuation.",
+    "decision": "Editable text inputs may be tested as names with supplied evidence. Ask only if a pattern is present and autocomplete denotes name, given-name, family-name or additional-name, or the exact English/undeclared label is Name, Full name, First name, Last name or Surname. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "acceptInternationalPersonalNamesResult",
+    "values": {
+      "violation": {
+        "means": "A legitimate supported name is rejected due to its writing system or punctuation.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "Representative supported names are accepted without unnecessary transformation.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A documented restriction has a clear appropriate alternative.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Test fictional names with accents, apostrophes and hyphens against the supported audience and receiving contract."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Test fictional names with accents, apostrophes and hyphens against the supported audience and receiving contract."
+    }
+  }
+}

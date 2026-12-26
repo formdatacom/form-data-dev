@@ -1,0 +1,62 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "#target",
+    "facts": {
+      "telephoneInputModality": "violation"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "#target",
+    "facts": {
+      "telephoneInputModality": "compliant"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "#target",
+    "facts": {
+      "telephoneInputModality": "excluded"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/token.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/correct.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "pass"
+  },
+  {
+    "file": "tests/equivalent.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "pass"
+  },
+  {
+    "file": "tests/foreign.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/name.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

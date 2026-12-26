@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "label-in-accessible-name",
+  "title": "Keep visible wording in the accessible name",
+  "summary": "A mismatched accessible name makes voice commands hard to use. Include the visible control label in its accessible name.",
+  "alt": "The visible Send message button has an inconsistent voice command on the left but matching wording on the right.",
+  "priority": 43,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Labels",
+  "formTypes": [],
+  "keywords": [
+    "label",
+    "in",
+    "accessible",
+    "name"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "WCAG 2.5.3 requires the accessible name of applicable control labels to contain their visible text. Voice input users may speak the wording they see.",
+    "references": [
+      {
+        "name": "WCAG 2.2",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "exceptions": [
+    "Icon-only controls and purely symbolic labels may fall outside the text-label criterion."
+  ],
+  "check": {
+    "target": "Button",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "rendered-state"
+    ],
+    "applies": "Buttons with visible textual labels.",
+    "observe": "Compare the visible label with the computed accessible name of the same control, including accessible-name precedence.",
+    "issue": "The computed accessible name omits the applicable visible label.",
+    "decision": "With no evidence ask only about enabled native buttons with nonempty text or input value and explicit aria-label or aria-labelledby. Evidence can assess any enabled textual button. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "buttonLabelNameMatch",
+    "values": {
+      "violation": {
+        "means": "The computed accessible name does not contain the applicable visible text label.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The computed accessible name contains the visible wording.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The target does not have an applicable visible text label.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Compare the visible label with the computed accessible name of the same control, including accessible-name precedence."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Compare the visible label with the computed accessible name of the same control, including accessible-name precedence."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "connect-field-to-form",
+  "title": "Resolve explicit form ownership",
+  "summary": "A broken form reference excludes a field from native submission. Link the control to its intended form.",
+  "alt": "The email is missing from one submission and included in the other.",
+  "priority": 24,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Web standards",
+    "AI readiness"
+  ],
+  "topic": "Form ownership",
+  "formTypes": [],
+  "keywords": [
+    "connect",
+    "field",
+    "to",
+    "form"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "A native field outside a form can use the form attribute. A broken reference disconnects the field even if it appears inside a form.",
+    "references": [
+      {
+        "name": "HTML Living Standard: form control infrastructure",
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Standalone controls without an explicit form reference are outside this check."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "static",
+    "capabilities": [
+      "markup"
+    ],
+    "applies": "Native fields with explicit form attributes.",
+    "observe": "Inspect native fields with explicit form attributes and compare their effective form owners.",
+    "issue": "The explicit form attribute does not resolve to a native form owner.",
+    "decision": "Return na for fields without a form attribute. Pass if node.form exists and fail otherwise, including an empty explicit reference. Ambiguous IDs are a separate rule."
+  },
+  "verification": {
+    "source": {
+      "support": "full",
+      "note": "Inspect complete native markup."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect the active native DOM."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect native fields with explicit form attributes and compare their effective form owners."
+    }
+  }
+}

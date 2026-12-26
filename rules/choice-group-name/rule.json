@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "choice-group-name",
+  "title": "Name the question for related choices",
+  "summary": "Individual options can be clear while their shared question is missing. Give the related group a meaningful question.",
+  "alt": "A question is missing on the left and appears above the same choices on the right.",
+  "priority": 30,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility",
+    "AI readiness"
+  ],
+  "topic": "Choice groups",
+  "formTypes": [],
+  "keywords": [
+    "choice",
+    "group",
+    "name"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WAI: grouping controls",
+      "url": "https://www.w3.org/WAI/tutorials/forms/grouping/"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "A named group gives context to options such as Yes and No.",
+    "references": [
+      {
+        "name": "WAI: grouping controls",
+        "url": "https://www.w3.org/WAI/tutorials/forms/grouping/"
+      }
+    ]
+  },
+  "exceptions": [
+    "Self-explanatory options or an equivalent accessible relationship may make a separate name unnecessary."
+  ],
+  "check": {
+    "target": "Group",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Groups of at least two native radios whose question may need accessible context.",
+    "observe": "Inspect a related radio group and confirm its question is exposed to assistive technology.",
+    "issue": "Related choices lack the necessary accessible group question.",
+    "decision": "Exclude groups with fewer than two native radio choices. Without evidence ask only when no name candidate exists in markup; a name candidate by itself does not certify the name. Evidence can assess any in-scope group. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "radioQuestionContext",
+    "values": {
+      "violation": {
+        "means": "The options need a shared question but no accessible relationship communicates it.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The group question is exposed through an accessible relationship.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The options are self-explanatory or do not form one related question.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect a related radio group and confirm its question is exposed to assistive technology."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect a related radio group and confirm its question is exposed to assistive technology."
+    }
+  }
+}

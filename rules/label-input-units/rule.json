@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "label-input-units",
+  "title": "State the units for numeric answers",
+  "summary": "A number can be interpreted in different units. State the expected unit whenever it is not obvious.",
+  "alt": "The weight field lacks kg or lb on the left and specifies kg on the right.",
+  "priority": 42,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Content & clarity",
+    "Validation"
+  ],
+  "topic": "Numeric inputs",
+  "formTypes": [],
+  "keywords": [
+    "label",
+    "input",
+    "units"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "Ambiguous units can cause valid-looking but incorrect data. WCAG 3.3.2 requires labels or instructions when input is needed; the particular unit depends on the task.",
+    "references": [
+      {
+        "name": "WCAG 2.2",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  },
+  "exceptions": [
+    "Counts, percentages with an obvious percent sign and contextually unambiguous units do not need redundant labels."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Editable number inputs where units may be ambiguous.",
+    "observe": "Read the numeric field label and required units from the actual receiving contract; confirm whether a user can determine the unit before entry.",
+    "issue": "A necessary unit is not apparent before entry.",
+    "decision": "Exclude non-number, readonly and disabled controls. Ask only for exact English or undeclared labels Weight, Height, Length, Distance, Temperature or Volume, after stripping required markers. Evidence can assess other numeric fields. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "numericUnitClarity",
+    "values": {
+      "violation": {
+        "means": "The numeric value has an ambiguous unit that affects interpretation and no clarification is offered.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The intended unit is clear or selectable before entry.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "The numeric answer has no ambiguous unit.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Read the numeric field label and required units from the actual receiving contract; confirm whether a user can determine the unit before entry."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Read the numeric field label and required units from the actual receiving contract; confirm whether a user can determine the unit before entry."
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-sensitive-values-in-urls",
+  "title": "Keep passwords out of submission URLs",
+  "summary": "Passwords in URLs may reach browsing history or logs. Send credentials through a protected request body.",
+  "alt": "The fictional password is in the first URL but absent from the second.",
+  "priority": 29,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Privacy",
+    "Security"
+  ],
+  "topic": "Confidential data",
+  "formTypes": [],
+  "keywords": [
+    "avoid",
+    "sensitive",
+    "values",
+    "in",
+    "urls"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "web.dev: form security and privacy",
+      "url": "https://web.dev/learn/forms/security-privacy"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "GET submission puts native form values in the URL; secrets should not enter URLs kept outside the form.",
+    "references": [
+      {
+        "name": "web.dev: form security and privacy",
+        "url": "https://web.dev/learn/forms/security-privacy"
+      }
+    ]
+  },
+  "exceptions": [
+    "Local values or custom requests that keep credentials out of URLs are not violations."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Enabled editable named password fields with a native form owner.",
+    "observe": "Trace the actual submission in a safe test environment and inspect whether fictional credentials enter the URL.",
+    "issue": "Actual submission places a secret password in the URL.",
+    "decision": "Exclude non-password, disabled, readonly, unnamed and ownerless controls. Ask about remaining fields if form method is GET or an owned submitter declares GET; other paths can be judged with supplied evidence. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "passwordUrlExposure",
+    "values": {
+      "violation": {
+        "means": "The actual submission places the fictional secret in the URL.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "The credential is submitted without entering the URL.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "This field does not submit a credential.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Trace the actual submission in a safe test environment and inspect whether fictional credentials enter the URL."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Trace the actual submission in a safe test environment and inspect whether fictional credentials enter the URL."
+    }
+  }
+}

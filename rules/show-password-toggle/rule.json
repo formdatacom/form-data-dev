@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "show-password-toggle",
+  "title": "Let people reveal a password while typing",
+  "summary": "Mask passwords initially, but provide an optional way to check typing without changing the value.",
+  "alt": "The left masks the password with no reveal action; the right shows a deliberate reveal.",
+  "priority": 31,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Usability",
+    "Accessibility"
+  ],
+  "topic": "Passwords",
+  "formTypes": [],
+  "keywords": [
+    "show",
+    "password",
+    "toggle"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: password input",
+      "url": "https://design-system.service.gov.uk/components/password-input/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A user-controlled reveal can help people catch typing errors while retaining default masking.",
+    "references": [
+      {
+        "name": "GOV.UK: password input",
+        "url": "https://design-system.service.gov.uk/components/password-input/"
+      }
+    ]
+  },
+  "exceptions": [
+    "A controlled shared-screen or high-security setting may intentionally prohibit reveal."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "markup",
+      "browser-interaction"
+    ],
+    "applies": "Enabled editable native password inputs other than one-time-code are candidates; exclude other controls.",
+    "observe": "Type a fictional password in the initial masked state; use the reveal and hide actions and check that the value survives.",
+    "issue": "The user cannot reveal and hide a password although reveal is appropriate.",
+    "decision": "Enabled editable native password inputs other than one-time-code are candidates; exclude other controls. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "showPasswordToggleResult",
+    "values": {
+      "violation": {
+        "means": "The user cannot reveal and hide a password although reveal is appropriate.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "A keyboard-operable reveal and hide action preserves the value.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A reveal action is deliberately inappropriate.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Type a fictional password in the initial masked state; use the reveal and hide actions and check that the value survives."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Type a fictional password in the initial masked state; use the reveal and hide actions and check that the value survives."
+    }
+  }
+}

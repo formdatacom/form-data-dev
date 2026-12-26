@@ -1,0 +1,38 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "#target",
+    "facts": {
+      "radioQuestionContext": "violation"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "#target",
+    "facts": {
+      "radioQuestionContext": "compliant"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "#target",
+    "facts": {
+      "radioQuestionContext": "excluded"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/named.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

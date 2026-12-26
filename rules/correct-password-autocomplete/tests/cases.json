@@ -1,0 +1,46 @@
+[
+  {
+    "file": "tests/mismatch.html",
+    "selector": "#target",
+    "facts": {
+      "passwordAutocompletePurpose": "new"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/new.html",
+    "selector": "#target",
+    "facts": {
+      "passwordAutocompletePurpose": "new"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/existing.html",
+    "selector": "#target",
+    "facts": {
+      "passwordAutocompletePurpose": "existing"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/absent.html",
+    "selector": "#target",
+    "facts": {
+      "passwordAutocompletePurpose": "existing"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/code.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

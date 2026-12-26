@@ -1,0 +1,67 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "validate-hidden-conditional-fields",
+  "title": "Do not let hidden fields block submission",
+  "summary": "An irrelevant hidden field can block submission. Disable its constraints while it is inactive.",
+  "alt": "An unchecked delivery branch blocks Continue on one side and is correctly inactive on the other.",
+  "priority": 23,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Validation",
+    "Reliability & recovery"
+  ],
+  "topic": "Conditional fields",
+  "formTypes": [],
+  "keywords": [
+    "validate",
+    "hidden",
+    "conditional",
+    "fields"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: form control infrastructure",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "Native constraint validation may still include a field hidden using the hidden attribute. Users cannot correct a field they cannot reach.",
+    "references": [
+      {
+        "name": "HTML Living Standard: form control infrastructure",
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Disabled hidden controls, valid values and forms using novalidate are outside this failure."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "static",
+    "capabilities": [
+      "markup"
+    ],
+    "applies": "Form-owned native fields in explicit hidden subtrees.",
+    "observe": "Switch away from a conditional branch in a safe copy and check whether fields hidden with the hidden attribute still fail native required validation.",
+    "issue": "A hidden missing required value can prevent native submission.",
+    "decision": "Return na unless the field has a form owner, will validate, is hidden itself or by an ancestor (excluding until-found), and neither the form nor an enabled submitter opts out of validation. Fail when required and validity.valueMissing; otherwise pass. CSS-only hiding and custom validation are outside this check."
+  },
+  "verification": {
+    "source": {
+      "support": "full",
+      "note": "Inspect complete native markup."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Inspect the active native DOM."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Switch away from a conditional branch in a safe copy and check whether fields hidden with the hidden attribute still fail native required validation."
+    }
+  }
+}

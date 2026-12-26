@@ -1,0 +1,83 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "state-expected-file-requirements",
+  "title": "Explain upload limits before file selection",
+  "summary": "Unexpected file limits make people repeat an upload. State the permitted types and size before they choose.",
+  "alt": "A file is rejected by a previously hidden restriction on one side; the other shows the restriction before choosing.",
+  "priority": 41,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Content & clarity",
+    "Validation"
+  ],
+  "topic": "File uploads",
+  "formTypes": [],
+  "keywords": [
+    "state",
+    "expected",
+    "file",
+    "requirements"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: file upload",
+      "url": "https://design-system.service.gov.uk/components/file-upload/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "People can select the right file when they know the actual restrictions before opening a file picker.",
+    "references": [
+      {
+        "name": "GOV.UK: file upload",
+        "url": "https://design-system.service.gov.uk/components/file-upload/"
+      }
+    ]
+  },
+  "exceptions": [
+    "An unrestricted upload need not invent a limit to display."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup",
+      "owner-context"
+    ],
+    "applies": "Enabled native file inputs with actual file limits.",
+    "observe": "Review the actual upload restrictions and the instructions visible before selecting a file.",
+    "issue": "A non-obvious actual upload restriction is not explained before selection.",
+    "decision": "Exclude non-file and disabled fields. Without evidence ask about enabled file controls, because accepted formats and server size limits may differ. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "fact": "fileRequirementsDisclosure",
+    "values": {
+      "violation": {
+        "means": "An actual material upload restriction is absent from the preselection instructions.",
+        "outcome": "fail"
+      },
+      "compliant": {
+        "means": "Applicable material restrictions are stated accurately before selection.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "There are no material restrictions to communicate.",
+        "outcome": "na"
+      }
+    }
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and implementation; confirm the stated evidence before judging."
+    },
+    "browser": {
+      "support": "full",
+      "note": "Review the actual upload restrictions and the instructions visible before selecting a file."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Review the actual upload restrictions and the instructions visible before selecting a file."
+    }
+  }
+}
