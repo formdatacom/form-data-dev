@@ -38,7 +38,7 @@ Each blank answer lists its possible values. Add your name and the date under `o
 The same button can be untested, failed or out of scope. It depends on what it does.
 
 ```sh
-F=rules/unclear-final-button/tests
+F=rules/describe-final-button-action/tests
 {{lint}} $F/bad.html
 {{lint}} $F/bad.html --unbound-evidence --evidence examples/order.json
 {{lint}} $F/bad.html --unbound-evidence --evidence examples/next-step.json

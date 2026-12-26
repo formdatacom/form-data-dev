@@ -11,7 +11,7 @@ Every rule has instructions an agent can follow: how to test, what evidence to r
 Open a lesson and choose **Copy agent prompt**, or fetch it directly.
 
 ```sh
-curl {{siteUrl}}/rules/unclear-final-button/prompt.md
+curl {{siteUrl}}/rules/describe-final-button-action/prompt.md
 ```
 
 From a checkout, `{{lint}} explain describe-final-button-action` prints the same guidance.
