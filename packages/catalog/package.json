@@ -7,7 +7,7 @@
   "description": "Loads and validates rule folders, then generates the catalog, conformance pack, share templates and site data.",
   "exports": { ".": "./src/index.js" },
   "dependencies": {
-    "@formdata/fddlint": "0.1.1",
+    "@formdata/fddlint": "0.1.2",
     "ajv": "^8.20.0",
     "jsdom": "^26.1.0",
     "marked": "^16.0.0"
