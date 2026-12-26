@@ -48,7 +48,9 @@ jobs:
           fi
       - name: Pack
         working-directory: packages/linter
-        run: npm pack --pack-destination "$RUNNER_TEMP/package"
+        run: |
+          mkdir -p "$RUNNER_TEMP/package"
+          npm pack --pack-destination "$RUNNER_TEMP/package"
       - name: Install the package in an empty folder and run it
         run: |
           mkdir "$RUNNER_TEMP/try" && cd "$RUNNER_TEMP/try"
