@@ -56,7 +56,7 @@
       }
     },
     "issue": "Multiple checkboxes represent a single allowed choice.",
-    "decision": "Return na for fewer than two choices or when several answers are allowed. For one answer, fail a set made only of checkboxes, and pass radios that share one non-empty name and one form owner. Leave mixed or differently named controls untested. With no evidence, fail with medium confidence a checkbox set whose English prompt says choose one, select one or pick one, but not one or more. Anything else is untested."
+    "decision": "Return na for fewer than two choices or when several answers are allowed. For one answer, fail a set made only of checkboxes, and pass radios that share one non-empty name and one form owner. Leave mixed or differently named controls untested. With no evidence, fail with medium confidence a checkbox set whose English prompt says choose one, select one or pick one, but not one or more. With no evidence, also return na for radios that share one non-empty name and one form owner. Anything else is untested."
   },
   "verification": {
     "source": {

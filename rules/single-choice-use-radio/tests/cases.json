@@ -57,5 +57,19 @@
     "facts": {},
     "expected": "untested",
     "note": "The prompt allows several answers."
+  },
+  {
+    "file": "tests/radios-shared-name.html",
+    "selector": "fieldset",
+    "facts": {},
+    "expected": "na",
+    "note": "Already one answer, so there is nothing to ask."
+  },
+  {
+    "file": "tests/radios-different-names.html",
+    "selector": "fieldset",
+    "facts": {},
+    "expected": "untested",
+    "note": "Could be one question split by mistake, or two questions."
   }
 ]
