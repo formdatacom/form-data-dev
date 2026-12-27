@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "protect-persisted-sensitive-drafts",
+  "title": "Protect sensitive answers in saved drafts",
+  "summary": "A draft can leave confidential answers in unsuitable client storage. Avoid persisting secrets or use an approved storage approach.",
+  "alt": "Avoid: The reviewed draft lifecycle retains a synthetic sensitive value in storage inappropriate for that sensitivity or retention requirement. Better: The reviewed draft lifecycle excludes the protected value or uses an authorized appropriate storage and retention approach.",
+  "priority": 118,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Privacy"
+  ],
+  "topic": "Draft storage",
+  "formTypes": [],
+  "keywords": [
+    "draft storage",
+    "protect persisted sensitive drafts"
+  ],
+  "related": [
+    "avoid-logging-form-secrets",
+    "warn-before-losing-unsaved-progress"
+  ],
+  "sources": [
+    {
+      "title": "OWASP: Draft storage",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Authorized non-sensitive draft answers or a documented appropriate protected storage system are not inherently a violation."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "source-code",
+      "owner-context"
+    ],
+    "applies": "Forms persisting draft or recovery values that include credentials or other sensitive information.",
+    "observe": "Trace authorized local draft storage and restoration using fictional values; inspect what is retained, where it is retained, for how long, and whether the storage approach is appropriate.",
+    "fact": "protectPersistedSensitiveDraftsEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "The reviewed draft lifecycle retains a synthetic sensitive value in storage inappropriate for that sensitivity or retention requirement.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The reviewed draft lifecycle excludes the protected value or uses an authorized appropriate storage and retention approach.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Authorized non-sensitive draft answers or a documented appropriate protected storage system are not inherently a violation.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "The reviewed draft lifecycle retains a synthetic sensitive value in storage inappropriate for that sensitivity or retention requirement.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Review relevant source and scope; markup alone does not prove the observed outcome."
+    },
+    "browser": {
+      "support": "none",
+      "note": "Browser markup alone cannot verify private receiving code or data handling."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Trace authorized local draft storage and restoration using fictional values; inspect what is retained, where it is retained, for how long, and whether the storage approach is appropriate."
+    }
+  }
+}

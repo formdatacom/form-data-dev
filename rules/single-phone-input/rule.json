@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "single-phone-input",
+  "title": "Let people enter a phone number in one field",
+  "summary": "Splitting a phone number into mandatory segments can break paste and autofill. Accept the complete number in one field.",
+  "alt": "Avoid: The service accepts a complete number but requires mandatory segments that prevent one-operation entry of the supported number, without a justified need. Better: A supported complete number can be entered and retained in one operation, or segmentation has a documented legitimate need.",
+  "priority": 98,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Telephone",
+  "formTypes": [],
+  "keywords": [
+    "telephone",
+    "single phone input"
+  ],
+  "related": [
+    "use-telephone-input-type",
+    "accept-supported-phone-formats"
+  ],
+  "sources": [
+    {
+      "title": "Related guidance: Telephone",
+      "url": "https://design-system.service.gov.uk/patterns/phone-numbers/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "A separate optional extension or segments required by a particular supported local workflow may be appropriate."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "browser-interaction",
+      "owner-context"
+    ],
+    "applies": "Telephone entry with separate mandatory segments where the service accepts a complete number.",
+    "observe": "Paste a representative fictional phone number in one operation and inspect the recorded value. Check whether segmentation is genuinely necessary for the supported numbering plan.",
+    "fact": "singlePhoneInputEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "The service accepts a complete number but requires mandatory segments that prevent one-operation entry of the supported number, without a justified need.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "A supported complete number can be entered and retained in one operation, or segmentation has a documented legitimate need.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A separate optional extension or segments required by a particular supported local workflow may be appropriate.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "The service accepts a complete number but requires mandatory segments that prevent one-operation entry of the supported number, without a justified need.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return untested only for both explicit tel-area-code and tel-local autocomplete suffixes in one native form; otherwise return na (no identified candidate, not proof of compliance). No violation or pass is inferred from this markup signal."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Review relevant source and scope; markup alone does not prove the observed outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Paste a representative fictional phone number in one operation and inspect the recorded value. Check whether segmentation is genuinely necessary for the supported numbering plan."
+    }
+  }
+}

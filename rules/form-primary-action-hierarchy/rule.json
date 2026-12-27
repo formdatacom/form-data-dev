@@ -1,0 +1,82 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "form-primary-action-hierarchy",
+  "title": "Distinguish primary and secondary form actions",
+  "summary": "Equally prominent submit and discard actions make the next step harder to recognize. Give the primary action a clear visual hierarchy.",
+  "alt": "Avoid: The primary progression action and a distinct secondary or discard action have confusingly equal prominence in the confirmed task. Better: The actual primary action is visually distinguished without making a necessary secondary action inaccessible.",
+  "priority": 109,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Layout & visual design"
+  ],
+  "topic": "Actions",
+  "formTypes": [],
+  "keywords": [
+    "actions",
+    "form primary action hierarchy"
+  ],
+  "related": [
+    "describe-final-button-action"
+  ],
+  "sources": [
+    {
+      "title": "Related guidance: Actions",
+      "url": "https://design-system.service.gov.uk/components/button/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "A choice screen where two alternatives are genuinely equal may appropriately have no primary action."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Forms where a primary progression or submission action is meaningfully different from a secondary action.",
+    "observe": "Confirm the actual task and primary action, then compare the rendered emphasis of submit, back and discard controls at supported viewports.",
+    "fact": "formPrimaryActionHierarchyEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "The primary progression action and a distinct secondary or discard action have confusingly equal prominence in the confirmed task.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The actual primary action is visually distinguished without making a necessary secondary action inaccessible.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A choice screen where two alternatives are genuinely equal may appropriately have no primary action.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "The primary progression action and a distinct secondary or discard action have confusingly equal prominence in the confirmed task.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "none",
+      "note": "A source snapshot cannot establish the rendered or task-dependent result."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm the actual task and primary action, then compare the rendered emphasis of submit, back and discard controls at supported viewports."
+    }
+  }
+}

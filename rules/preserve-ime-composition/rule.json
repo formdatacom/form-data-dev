@@ -1,0 +1,81 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "preserve-ime-composition",
+  "title": "Preserve input method composition",
+  "summary": "Transforming intermediate composition text can break international input. Wait for composition to complete before destructive changes.",
+  "alt": "Avoid: A supported real IME test or confirmed implementation analysis establishes that a destructive transformation interrupts active composition and corrupts entry. Better: A supported IME test establishes the intended committed text survives; transformations, if present, preserve composition.",
+  "priority": 124,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Internationalization"
+  ],
+  "topic": "Input methods",
+  "formTypes": [],
+  "keywords": [
+    "input methods",
+    "preserve ime composition"
+  ],
+  "related": [
+    "accept-international-personal-names"
+  ],
+  "sources": [
+    {
+      "title": "Related guidance: Input methods",
+      "url": "https://www.w3.org/TR/uievents/#events-compositionevents"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Fields with no input transformation, or a documented transformation proven to preserve composition, do not have this defect."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "browser-interaction",
+      "source-code"
+    ],
+    "applies": "Fields with transformations or validation during text entry that support input method editors.",
+    "observe": "Inspect input event handlers, then enter representative fictional text using a real supported IME. Verify the committed string and distinguish synthetic event tests from actual IME behavior.",
+    "fact": "preserveImeCompositionEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "A supported real IME test or confirmed implementation analysis establishes that a destructive transformation interrupts active composition and corrupts entry.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "A supported IME test establishes the intended committed text survives; transformations, if present, preserve composition.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Fields with no input transformation, or a documented transformation proven to preserve composition, do not have this defect.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "A supported real IME test or confirmed implementation analysis establishes that a destructive transformation interrupts active composition and corrupts entry.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Review relevant source and scope; markup alone does not prove the observed outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect input event handlers, then enter representative fictional text using a real supported IME. Verify the committed string and distinguish synthetic event tests from actual IME behavior."
+    }
+  }
+}

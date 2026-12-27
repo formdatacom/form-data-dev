@@ -1,0 +1,85 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "limit-remote-validation-requests",
+  "title": "Avoid unnecessary requests during typing",
+  "summary": "Unnecessary network calls on every keystroke can waste work and create stale feedback. Coordinate remote checks with the input behavior.",
+  "alt": "Avoid: A local typing trace records redundant remote checks for obsolete intermediate values that are not necessary to the task. Better: Observed requests are coordinated so redundant obsolete checks are avoided or appropriately cancelled without losing needed feedback.",
+  "priority": 115,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Performance"
+  ],
+  "topic": "Remote validation",
+  "formTypes": [],
+  "keywords": [
+    "remote validation",
+    "limit remote validation requests"
+  ],
+  "related": [
+    "recover-from-async-validation"
+  ],
+  "sources": [
+    {
+      "title": "Related guidance: Debouncing",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce"
+    },
+    {
+      "title": "Related guidance: Cancelling requests",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "An immediate necessary and lightweight request or an explicit search interaction may legitimately make frequent requests; no fixed debounce duration applies."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "observation",
+    "capabilities": [
+      "source-code",
+      "browser-interaction"
+    ],
+    "applies": "Forms with remote validation on value changes where repeated requests can be unnecessary or disruptive.",
+    "observe": "In an isolated fixture with mock requests, type representative bursts and inspect request count, timing and response handling; decide which requests were unnecessary for the task.",
+    "fact": "limitRemoteValidationRequestsEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "A local typing trace records redundant remote checks for obsolete intermediate values that are not necessary to the task.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "Observed requests are coordinated so redundant obsolete checks are avoided or appropriately cancelled without losing needed feedback.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "An immediate necessary and lightweight request or an explicit search interaction may legitimately make frequent requests; no fixed debounce duration applies.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "A local typing trace records redundant remote checks for obsolete intermediate values that are not necessary to the task.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Review relevant source and scope; markup alone does not prove the observed outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "In an isolated fixture with mock requests, type representative bursts and inspect request count, timing and response handling; decide which requests were unnecessary for the task."
+    }
+  }
+}

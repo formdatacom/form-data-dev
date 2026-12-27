@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { loadCatalog } from '../../packages/catalog/src/index.js';
 import { test } from 'node:test';
 import { open } from './setup.js';
@@ -7,6 +8,7 @@ const cards = (page) => page.locator('.card').evaluateAll((all) => all.map((n) =
 const moreFilters = (page) => page.getByText('More filters').click();
 const settle = (page) => page.waitForTimeout(350);
 const { entries } = await loadCatalog();
+const vocabulary = JSON.parse(await readFile(new URL('../../spec/vocabulary.json', import.meta.url), 'utf8'));
 const usabilityButtons = entries.map((e) => e.rule).filter((r) => r.categories.includes('Usability') && r.topic === 'Buttons').map((r) => r.id).sort();
 
 test('search finds a rule by instruction, synonym, ID, topic and category', async () => {
@@ -41,7 +43,10 @@ test('filters combine, are announced, can be shared and can be cleared', async (
 
 test('empty categories are hidden and no results explains what to do', async () => {
   const page = await open('/rules/');
-  assert.equal(await page.getByRole('radio', { name: /Performance/ }).count(), 0);
+  const used = new Set(entries.flatMap((e) => e.rule.categories));
+  for (const name of Object.keys(vocabulary.categories)) {
+    assert.equal(await page.getByRole('radio', { name: new RegExp(`^${name}`) }).count(), used.has(name) ? 1 : 0, name);
+  }
   await page.getByLabel('Search rules').fill('zzzz');
   await page.getByRole('heading', { name: 'No rules match' }).waitFor();
 });

@@ -1,0 +1,83 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "keep-labels-near-fields",
+  "title": "Keep labels near their own fields",
+  "summary": "A label placed closer to another input can suggest the wrong field. Use alignment and grouping to make the relationship clear.",
+  "alt": "Avoid: Rendered alignment or proximity makes a visible label appear to belong to a different control even though the intended relationship is known. Better: The rendered grouping or alignment identifies the correct field unambiguously.",
+  "priority": 108,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Layout & visual design"
+  ],
+  "topic": "Labels",
+  "formTypes": [],
+  "keywords": [
+    "labels",
+    "keep labels near fields"
+  ],
+  "related": [
+    "keep-labels-visible",
+    "label-for-resolves"
+  ],
+  "sources": [
+    {
+      "title": "Related guidance: Labels",
+      "url": "https://web.dev/learn/forms/design-basics"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Consistent side labels, grids or other clear visual grouping can be usable without placing every label above its input."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Forms where spacing or alignment could make a visible label appear to belong to another field.",
+    "observe": "Inspect real rendered spacing at relevant viewports. Determine whether a reasonable visual reading associates every label with the same field as the intended task.",
+    "fact": "keepLabelsNearFieldsEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "Rendered alignment or proximity makes a visible label appear to belong to a different control even though the intended relationship is known.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The rendered grouping or alignment identifies the correct field unambiguously.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Consistent side labels, grids or other clear visual grouping can be usable without placing every label above its input.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "Rendered alignment or proximity makes a visible label appear to belong to a different control even though the intended relationship is known.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "none",
+      "note": "A source snapshot cannot establish the rendered or task-dependent result."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect real rendered spacing at relevant viewports. Determine whether a reasonable visual reading associates every label with the same field as the intended task."
+    }
+  }
+}

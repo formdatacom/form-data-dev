@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "form-target-size",
+  "title": "Make small form targets easier to activate",
+  "summary": "Tiny adjacent controls can cause accidental activation. Provide adequate target size or separation.",
+  "alt": "Avoid: The actual pointer target is smaller than 24 CSS pixels in at least one dimension, fails the spacing alternative and does not qualify for an exception. Better: The actual target is at least 24 by 24 CSS pixels or meets an applicable alternative.",
+  "priority": 95,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Pointer targets",
+  "formTypes": [],
+  "keywords": [
+    "pointer targets",
+    "form target size"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "W3C WCAG 2.2: Pointer targets",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "Target geometry can only be established from the rendered page; size alone does not decide, because the criterion has spacing and other exceptions.",
+    "references": [
+      {
+        "name": "W3C WCAG 2.2: Pointer targets",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Equivalent compliant controls, inline targets, unmodified user-agent target size, essential size or the criterion’s spacing exception may apply."
+  ],
+  "check": {
+    "target": "Element",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Pointer-operated form targets where WCAG 2.5.8 applies.",
+    "observe": "Measure actual clickable target bounds, including associated labels. For undersized targets test whether 24 CSS pixel circles centered on their bounding boxes intersect another target or undersized target circle.",
+    "fact": "formTargetSizeEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "The actual pointer target is smaller than 24 CSS pixels in at least one dimension, fails the spacing alternative and does not qualify for an exception.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The actual target is at least 24 by 24 CSS pixels or meets an applicable alternative.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Equivalent compliant controls, inline targets, unmodified user-agent target size, essential size or the criterion’s spacing exception may apply.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "The actual pointer target is smaller than 24 CSS pixels in at least one dimension, fails the spacing alternative and does not qualify for an exception.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "none",
+      "note": "A source snapshot cannot establish the rendered or task-dependent result."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Measure actual clickable target bounds, including associated labels. For undersized targets test whether 24 CSS pixel circles centered on their bounding boxes intersect another target or undersized target circle."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "validate-submissions-on-server",
+  "title": "Validate essential constraints on the server",
+  "summary": "Client-side validation alone cannot protect essential receiving constraints. Enforce them independently on the receiving system.",
+  "alt": "Avoid: Authorized receiving code or unit tests establish that an essential documented invalid value can be committed because the receiver lacks independent validation. Better: Authorized receiving code and relevant synthetic validation tests establish that the essential invalid value is rejected before commitment.",
+  "priority": 119,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Security"
+  ],
+  "topic": "Receiving validation",
+  "formTypes": [],
+  "keywords": [
+    "receiving validation",
+    "validate submissions on server"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "OWASP: Receiving validation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Answers that are used only in the browser, such as a local filter, and never reach a receiving system have no server constraint to enforce."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "source-code",
+      "owner-context"
+    ],
+    "applies": "Submitted answers subject to essential integrity or business constraints on a receiving service.",
+    "observe": "Inspect the local receiving handler or schema and use existing authorized synthetic invalid-input unit tests. Verify that essential invalid values are rejected before data is committed.",
+    "fact": "validateSubmissionsOnServerEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "Authorized receiving code or unit tests establish that an essential documented invalid value can be committed because the receiver lacks independent validation.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "Authorized receiving code and relevant synthetic validation tests establish that the essential invalid value is rejected before commitment.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Answers that are used only in the browser, such as a local filter, and never reach a receiving system have no server constraint to enforce.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "Authorized receiving code or unit tests establish that an essential documented invalid value can be committed because the receiver lacks independent validation.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Review relevant source and scope; markup alone does not prove the observed outcome."
+    },
+    "browser": {
+      "support": "none",
+      "note": "Browser markup alone cannot verify private receiving code or data handling."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect the local receiving handler or schema and use existing authorized synthetic invalid-input unit tests. Verify that essential invalid values are rejected before data is committed."
+    }
+  }
+}

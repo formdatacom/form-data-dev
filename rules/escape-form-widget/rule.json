@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "escape-form-widget",
+  "title": "Let keyboard users leave form widgets",
+  "summary": "A keyboard user can become trapped in a widget. Provide a working keyboard route out.",
+  "alt": "Avoid: The widget receives keyboard focus but the user cannot leave it with the keyboard by any available exit method. Better: The user can use the documented keyboard exit to reach the intended next control or restore focus.",
+  "priority": 96,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Keyboard",
+  "formTypes": [],
+  "keywords": [
+    "keyboard",
+    "escape form widget"
+  ],
+  "related": [
+    "visible-keyboard-focus"
+  ],
+  "sources": [
+    {
+      "title": "W3C WCAG 2.2: Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The WCAG criterion applies only within its stated scope and exceptions.",
+    "references": [
+      {
+        "name": "W3C WCAG 2.2: Keyboard",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A modal dialog may contain focus while open if a keyboard-operable close or other exit restores focus appropriately."
+  ],
+  "check": {
+    "target": "Element",
+    "mode": "observation",
+    "capabilities": [
+      "keyboard-interaction",
+      "browser-interaction"
+    ],
+    "applies": "Form widgets that can receive keyboard focus and may contain or cycle focus.",
+    "observe": "Open and operate the widget with the keyboard, then use the documented exit and verify focus can reach the next intended control.",
+    "fact": "escapeFormWidgetEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "The widget receives keyboard focus but the user cannot leave it with the keyboard by any available exit method.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The user can use the documented keyboard exit to reach the intended next control or restore focus.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A modal dialog may contain focus while open if a keyboard-operable close or other exit restores focus appropriately.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "The widget receives keyboard focus but the user cannot leave it with the keyboard by any available exit method.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return untested only for a custom dialog or combobox contained in a native form; otherwise return na (no identified candidate, not proof of compliance). No violation or pass is inferred from this markup signal."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Review relevant source and scope; markup alone does not prove the observed outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Open and operate the widget with the keyboard, then use the documented exit and verify focus can reach the next intended control."
+    }
+  }
+}

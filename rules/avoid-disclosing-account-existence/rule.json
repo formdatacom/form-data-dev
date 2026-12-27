@@ -1,0 +1,81 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-disclosing-account-existence",
+  "title": "Avoid revealing private account existence",
+  "summary": "Different recovery responses can disclose whether someone has an account. Use consistent safe responses within the relevant privacy scope.",
+  "alt": "Avoid: The authorized existing versus non-existing synthetic account tests reveal private existence through distinguishable outcomes or material observable discrepancy. Better: The reviewed responses and relevant observable behavior are consistent for the synthetic accounts, within the confirmed privacy model.",
+  "priority": 122,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Security"
+  ],
+  "topic": "Authentication",
+  "formTypes": [],
+  "keywords": [
+    "authentication",
+    "avoid disclosing account existence"
+  ],
+  "related": [
+    "use-password-input-type"
+  ],
+  "sources": [
+    {
+      "title": "OWASP: Authentication",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "A narrower form-specific application of the linked guidance; the proposed design is not a general conformance claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Public usernames, explicitly authorized administrative account lookup, or a documented and accepted different privacy model may be outside this rule."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "source-code",
+      "owner-context"
+    ],
+    "applies": "Authentication or recovery workflows where existence of an account is private.",
+    "observe": "Review authorized source and local tests with synthetic existing and non-existing accounts. Compare visible response, status and relevant observable behavior for avoidable disclosure.",
+    "fact": "avoidDisclosingAccountExistenceEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "The authorized existing versus non-existing synthetic account tests reveal private existence through distinguishable outcomes or material observable discrepancy.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The reviewed responses and relevant observable behavior are consistent for the synthetic accounts, within the confirmed privacy model.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Public usernames, explicitly authorized administrative account lookup, or a documented and accepted different privacy model may be outside this rule.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "The authorized existing versus non-existing synthetic account tests reveal private existence through distinguishable outcomes or material observable discrepancy.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Review relevant source and scope; markup alone does not prove the observed outcome."
+    },
+    "browser": {
+      "support": "none",
+      "note": "Browser markup alone cannot verify private receiving code or data handling."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Review authorized source and local tests with synthetic existing and non-existing accounts. Compare visible response, status and relevant observable behavior for avoidable disclosure."
+    }
+  }
+}

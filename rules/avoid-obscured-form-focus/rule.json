@@ -1,0 +1,87 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-obscured-form-focus",
+  "title": "Keep keyboard-focused controls visible",
+  "summary": "A sticky banner or overlay can hide the focused field. Keep at least part of it visible when users navigate by keyboard.",
+  "alt": "Avoid: Verified keyboard focus is entirely covered by author-created content in a required state, and no criterion exception applies. Better: The applicable focused component remains at least partially visible in all tested states.",
+  "priority": 92,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Keyboard",
+  "formTypes": [],
+  "keywords": [
+    "keyboard",
+    "avoid obscured form focus"
+  ],
+  "related": [
+    "visible-keyboard-focus"
+  ],
+  "sources": [
+    {
+      "title": "W3C WCAG 2.2: Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The WCAG criterion applies only within its stated scope and exceptions.",
+    "references": [
+      {
+        "name": "W3C WCAG 2.2: Keyboard",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Content opened by the user may obscure focus if they can reveal the focused component without advancing keyboard focus."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "keyboard-interaction",
+      "browser-interaction"
+    ],
+    "applies": "Keyboard-focused form controls that can be obscured by site-created content at supported viewport sizes.",
+    "observe": "Tab through the form at supported viewport sizes. Check whether the focused component is entirely hidden by author-created content, accounting for initial user-movable panels and user-opened content.",
+    "fact": "avoidObscuredFormFocusEvidence",
+    "values": {
+      "confirmed-violation": {
+        "means": "Verified keyboard focus is entirely covered by author-created content in a required state, and no criterion exception applies.",
+        "outcome": "fail"
+      },
+      "confirmed-satisfied": {
+        "means": "The applicable focused component remains at least partially visible in all tested states.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Content opened by the user may obscure focus if they can reveal the focused component without advancing keyboard focus.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target was identified as potentially relevant, but the observations, scope or exceptions necessary for a judgment could not be established.",
+        "outcome": "untested"
+      }
+    },
+    "issue": "Verified keyboard focus is entirely covered by author-created content in a required state, and no criterion exception applies.",
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "none",
+      "note": "A source snapshot cannot establish the rendered or task-dependent result."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form and collect confirmed evidence, including exceptions."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Tab through the form at supported viewport sizes. Check whether the focused component is entirely hidden by author-created content, accounting for initial user-movable panels and user-opened content."
+    }
+  }
+}

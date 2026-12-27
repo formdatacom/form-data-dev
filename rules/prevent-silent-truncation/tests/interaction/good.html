@@ -1,0 +1,1 @@
+<!doctype html><meta charset="utf-8"><title>Local form fixture</title><form><label>Message<textarea id="message" maxlength="18"></textarea></label><p id="feedback"></p></form><script>document.querySelector("#message").onbeforeinput=e=>{if(e.data&&e.data.length>18){document.querySelector("#feedback").textContent="Message exceeds the 18 character limit";}}</script>
