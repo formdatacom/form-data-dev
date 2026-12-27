@@ -25,7 +25,7 @@
   ],
   "guidance": {
     "type": "standard",
-    "note": "Target geometry is measured in the browser comparison; the shared HTML illustration uses labelled actions to show the remedy.",
+    "note": "Target geometry can only be established from the rendered page; size alone does not decide, because the criterion has spacing and other exceptions.",
     "references": [
       {
         "name": "W3C WCAG 2.2: Pointer targets",

@@ -8,7 +8,9 @@ Validate essential input and business constraints independently on the authorize
 
 ## Preserve
 
-If the receiving service cannot be inspected or tested with authorization, leave the rule untested; a documented server-side validation provider may satisfy it. Preserve unrelated valid answers, semantics and intended actions.
+Answers that are used only in the browser, such as a local filter, and never reach a receiving system have no server constraint to enforce. Preserve unrelated valid answers, semantics and intended actions.
+
+A documented server-side validation provider may perform the check. If the receiving service cannot be inspected or tested with authorization, record insufficient evidence.
 
 ## Verify
 

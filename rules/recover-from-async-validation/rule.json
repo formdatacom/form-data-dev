@@ -21,8 +21,8 @@
   ],
   "sources": [
     {
-      "title": "Related guidance: Asynchronous validation",
-      "url": "https://baymard.com/research-articles/inline-form-validation"
+      "title": "MDN: AbortController, for cancelling obsolete requests",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
     }
   ],
   "guidance": {

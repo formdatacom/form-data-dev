@@ -21,8 +21,8 @@
   ],
   "sources": [
     {
-      "title": "Related guidance: Form readiness",
-      "url": "https://web.dev/learn/forms/"
+      "title": "Related guidance: Input before hydration",
+      "url": "https://web.dev/articles/rendering-on-the-web"
     }
   ],
   "guidance": {

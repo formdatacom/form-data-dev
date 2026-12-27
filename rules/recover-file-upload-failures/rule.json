@@ -3,7 +3,7 @@
   "id": "recover-file-upload-failures",
   "title": "Let people retry or replace failed uploads",
   "summary": "A failed upload can block progress or erase unrelated answers. Provide recovery without unnecessary re-entry.",
-  "alt": "Avoid: A mocked upload failure prevents safe retry or replacement, or unnecessarily discards unrelated valid entries. Better: After the mocked failure a user can recover through safe retry or replacement and retains unrelated compatible answers.",
+  "alt": "Avoid: A mocked upload failure prevents safe retry or replacement, or unnecessarily discards unrelated valid entries. Better: After the mocked failure a user can recover through safe retry or replacement, is told if the file must be selected again, and keeps unrelated compatible answers.",
   "priority": 128,
   "impact": "high",
   "weight": 5,
@@ -32,7 +32,7 @@
     "references": []
   },
   "exceptions": [
-    "Browser security may require reselecting the file; if re-selection is necessary, explain it without clearing unrelated valid answers."
+    "A file that is only read in the browser and never uploaded has no upload failure to recover from."
   ],
   "check": {
     "target": "Form",
@@ -50,11 +50,11 @@
         "outcome": "fail"
       },
       "confirmed-satisfied": {
-        "means": "After the mocked failure a user can recover through safe retry or replacement and retains unrelated compatible answers.",
+        "means": "After the mocked failure a user can recover through safe retry or replacement, is told if the file must be selected again, and keeps unrelated compatible answers.",
         "outcome": "pass"
       },
       "excluded": {
-        "means": "Browser security may require reselecting the file; if re-selection is necessary, explain it without clearing unrelated valid answers.",
+        "means": "A file that is only read in the browser and never uploaded has no upload failure to recover from.",
         "outcome": "na"
       },
       "insufficient": {

@@ -29,7 +29,7 @@
     "references": []
   },
   "exceptions": [
-    "Fixed-length codes with an obvious expected length or a valid complete value that fits the limit do not need extra truncation feedback."
+    "Fixed-length codes with an obvious expected length, where a complete valid value always fits, do not need extra truncation feedback."
   ],
   "check": {
     "target": "Field",
@@ -51,7 +51,7 @@
         "outcome": "pass"
       },
       "excluded": {
-        "means": "Fixed-length codes with an obvious expected length or a valid complete value that fits the limit do not need extra truncation feedback.",
+        "means": "Fixed-length codes with an obvious expected length, where a complete valid value always fits, do not need extra truncation feedback.",
         "outcome": "na"
       },
       "insufficient": {

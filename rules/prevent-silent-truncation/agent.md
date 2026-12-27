@@ -8,7 +8,7 @@ Explain meaningful text length limits before entry, and give clear feedback when
 
 ## Preserve
 
-Fixed-length codes with an obvious expected length or a valid complete value that fits the limit do not need extra truncation feedback. Preserve unrelated valid answers, semantics and intended actions.
+Fixed-length codes with an obvious expected length, where a complete valid value always fits, do not need extra truncation feedback. Preserve unrelated valid answers, semantics and intended actions.
 
 ## Verify
 

@@ -29,7 +29,7 @@
     "references": []
   },
   "exceptions": [
-    "If the receiving service cannot be inspected or tested with authorization, leave the rule untested; a documented server-side validation provider may satisfy it."
+    "Answers that are used only in the browser, such as a local filter, and never reach a receiving system have no server constraint to enforce."
   ],
   "check": {
     "target": "Form",
@@ -51,7 +51,7 @@
         "outcome": "pass"
       },
       "excluded": {
-        "means": "If the receiving service cannot be inspected or tested with authorization, leave the rule untested; a documented server-side validation provider may satisfy it.",
+        "means": "Answers that are used only in the browser, such as a local filter, and never reach a receiving system have no server constraint to enforce.",
         "outcome": "na"
       },
       "insufficient": {

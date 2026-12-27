@@ -8,7 +8,9 @@ Show a useful failure and a safe retry or replacement action; retain unrelated v
 
 ## Preserve
 
-Browser security may require reselecting the file; if re-selection is necessary, explain it without clearing unrelated valid answers. Preserve unrelated valid answers, semantics and intended actions.
+A file that is only read in the browser and never uploaded has no upload failure to recover from. Preserve unrelated valid answers, semantics and intended actions.
+
+Browser security may require selecting the file again. If so, say so, and keep unrelated valid answers.
 
 ## Verify
 

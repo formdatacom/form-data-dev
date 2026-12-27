@@ -19,17 +19,17 @@
   "related": [],
   "sources": [
     {
-      "title": "Related guidance: Writing direction",
-      "url": "https://web.dev/learn/forms/internationalization/"
+      "title": "W3C: Structural markup and right-to-left text in HTML",
+      "url": "https://www.w3.org/International/questions/qa-html-dir"
     }
   ],
   "guidance": {
     "type": "recommendation",
-    "note": "The visual is an illustrative presentation of a mixed-direction problem; inspect actual browser behavior and locale, not these strings alone.",
+    "note": "The visual uses Unicode isolation characters to stand in for the direction attribute; inspect actual browser behavior and locale, not these strings alone.",
     "references": []
   },
   "exceptions": [
-    "Language-neutral identifiers may intentionally remain left-to-right, and appropriate inherited or automatic direction can already be sufficient."
+    "Language-neutral identifiers, such as product codes, may intentionally remain left-to-right."
   ],
   "check": {
     "target": "Field",
@@ -52,7 +52,7 @@
         "outcome": "pass"
       },
       "excluded": {
-        "means": "Language-neutral identifiers may intentionally remain left-to-right, and appropriate inherited or automatic direction can already be sufficient.",
+        "means": "Language-neutral identifiers, such as product codes, may intentionally remain left-to-right.",
         "outcome": "na"
       },
       "insufficient": {

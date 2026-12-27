@@ -8,7 +8,7 @@ Provide reasonable input dimensions for expected answers, adapting to available 
 
 ## Preserve
 
-Full-width mobile controls and normally scrollable text inputs are acceptable; short structured segments may intentionally be compact. Preserve unrelated valid answers, semantics and intended actions.
+Short structured segments may intentionally be compact. Full-width mobile controls and normally scrollable text inputs are acceptable. Preserve unrelated valid answers, semantics and intended actions.
 
 ## Verify
 

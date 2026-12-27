@@ -31,7 +31,7 @@
     "references": []
   },
   "exceptions": [
-    "Native select typeahead or a well-organized manageable list can already be sufficient; there is no universal option-count cutoff."
+    "A short list that can be taken in at a glance needs no search; there is no universal option-count cutoff."
   ],
   "check": {
     "target": "Form",
@@ -54,7 +54,7 @@
         "outcome": "pass"
       },
       "excluded": {
-        "means": "Native select typeahead or a well-organized manageable list can already be sufficient; there is no universal option-count cutoff.",
+        "means": "A short list that can be taken in at a glance needs no search; there is no universal option-count cutoff.",
         "outcome": "na"
       },
       "insufficient": {

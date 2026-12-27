@@ -21,8 +21,12 @@
   ],
   "sources": [
     {
-      "title": "Related guidance: Remote validation",
-      "url": "https://web.dev/articles/optimize-inp"
+      "title": "Related guidance: Debouncing",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce"
+    },
+    {
+      "title": "Related guidance: Cancelling requests",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
     }
   ],
   "guidance": {

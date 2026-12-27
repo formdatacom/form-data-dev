@@ -32,7 +32,7 @@
     "references": []
   },
   "exceptions": [
-    "A trusted external upload service may perform receiving checks, but inaccessible implementation is insufficient evidence of either compliance or violation."
+    "A file that is processed only in the browser and never sent to a receiving system has no receiving check to enforce."
   ],
   "check": {
     "target": "Form",
@@ -54,7 +54,7 @@
         "outcome": "pass"
       },
       "excluded": {
-        "means": "A trusted external upload service may perform receiving checks, but inaccessible implementation is insufficient evidence of either compliance or violation.",
+        "means": "A file that is processed only in the browser and never sent to a receiving system has no receiving check to enforce.",
         "outcome": "na"
       },
       "insufficient": {

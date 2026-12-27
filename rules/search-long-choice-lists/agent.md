@@ -8,7 +8,9 @@ Provide an effective native typeahead or accessible searchable selection for lon
 
 ## Preserve
 
-Native select typeahead or a well-organized manageable list can already be sufficient; there is no universal option-count cutoff. Preserve unrelated valid answers, semantics and intended actions.
+A short list that can be taken in at a glance needs no search; there is no universal option-count cutoff. Preserve unrelated valid answers, semantics and intended actions.
+
+Native select typeahead or clear organization can already be enough.
 
 ## Verify
 

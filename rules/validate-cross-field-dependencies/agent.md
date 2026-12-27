@@ -8,7 +8,7 @@ Validate dependent values together against the documented rule and give actionab
 
 ## Preserve
 
-Overnight times, different time zones or otherwise permitted combinations should be accepted under the actual task rules. Preserve unrelated valid answers, semantics and intended actions.
+Accept overnight times, different time zones and other combinations that the task rules permit. Preserve unrelated valid answers, semantics and intended actions.
 
 ## Verify
 

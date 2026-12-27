@@ -8,7 +8,9 @@ Validate allowed file content/type and size independently on the receiver, along
 
 ## Preserve
 
-A trusted external upload service may perform receiving checks, but inaccessible implementation is insufficient evidence of either compliance or violation. Preserve unrelated valid answers, semantics and intended actions.
+A file that is processed only in the browser and never sent to a receiving system has no receiving check to enforce. Preserve unrelated valid answers, semantics and intended actions.
+
+A trusted external upload service may perform the receiving checks. An implementation you cannot inspect is insufficient evidence of either compliance or violation.
 
 ## Verify
 

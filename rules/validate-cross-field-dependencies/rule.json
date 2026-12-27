@@ -19,8 +19,8 @@
   "related": [],
   "sources": [
     {
-      "title": "Related guidance: Dependencies",
-      "url": "https://www.w3.org/WAI/tutorials/forms/validation/"
+      "title": "GOV.UK Design System: Date input error messages",
+      "url": "https://design-system.service.gov.uk/components/date-input/"
     }
   ],
   "guidance": {
@@ -29,7 +29,7 @@
     "references": []
   },
   "exceptions": [
-    "Overnight times, different time zones or otherwise permitted combinations should be accepted under the actual task rules."
+    "Answers with no documented relationship between them need no combined check."
   ],
   "check": {
     "target": "Form",
@@ -52,7 +52,7 @@
         "outcome": "pass"
       },
       "excluded": {
-        "means": "Overnight times, different time zones or otherwise permitted combinations should be accepted under the actual task rules.",
+        "means": "Answers with no documented relationship between them need no combined check.",
         "outcome": "na"
       },
       "insufficient": {

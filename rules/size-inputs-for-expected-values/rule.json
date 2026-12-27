@@ -21,8 +21,8 @@
   ],
   "sources": [
     {
-      "title": "Related guidance: Field sizing",
-      "url": "https://baymard.com/blog/input-fields"
+      "title": "GOV.UK Design System: Use appropriately-sized text inputs",
+      "url": "https://design-system.service.gov.uk/components/text-input/"
     }
   ],
   "guidance": {
@@ -31,7 +31,7 @@
     "references": []
   },
   "exceptions": [
-    "Full-width mobile controls and normally scrollable text inputs are acceptable; short structured segments may intentionally be compact."
+    "Short structured segments, such as parts of a code or date, may intentionally be compact."
   ],
   "check": {
     "target": "Field",
@@ -54,7 +54,7 @@
         "outcome": "pass"
       },
       "excluded": {
-        "means": "Full-width mobile controls and normally scrollable text inputs are acceptable; short structured segments may intentionally be compact.",
+        "means": "Short structured segments, such as parts of a code or date, may intentionally be compact.",
         "outcome": "na"
       },
       "insufficient": {
