@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-unnecessary-fields",
+  "title": "Ask only for information needed for the task",
+  "summary": "Unneeded required fields add effort. Remove them or make genuinely useful answers optional.",
+  "alt": "The first example illustrates the problem: A required answer has no task, fulfillment or justified business need. The second illustrates the repair: Remove the unnecessary field or make a truly useful optional answer clearly optional.",
+  "priority": 64,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Field count",
+  "formTypes": [],
+  "keywords": [
+    "field count",
+    "avoid unnecessary fields"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Field count",
+      "url": "https://baymard.com/research-articles/checkout-flow-average-form-fields"
+    }
+  ],
+  "guidance": {
+    "type": "research",
+    "note": "Checkout research supports reducing unnecessary entry in checkout; this is a contextual recommendation in other forms.",
+    "references": [
+      {
+        "name": "Related guidance: Field count",
+        "url": "https://baymard.com/research-articles/checkout-flow-average-form-fields"
+      }
+    ]
+  },
+  "exceptions": [
+    "A required field justified by fulfillment, safety, accessibility needs or a legitimate data contract is not unnecessary."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "User-facing forms where field requirements can be compared with the actual data needed for the task.",
+    "observe": "Trace each required answer to the actual task and data contract; confirm whether it is needed before deleting it.",
+    "issue": "A required answer has no task, fulfillment or justified business need.",
+    "fact": "avoidUnnecessaryFieldsEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A required answer has no task, fulfillment or justified business need. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Remove the unnecessary field or make a truly useful optional answer clearly optional.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A required field justified by fulfillment, safety, accessibility needs or a legitimate data contract is not unnecessary.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Trace each required answer to the actual task and data contract; confirm whether it is needed before deleting it."
+    }
+  }
+}

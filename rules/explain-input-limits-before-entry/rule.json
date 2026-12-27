@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "explain-input-limits-before-entry",
+  "title": "Explain non-obvious constraints before entry",
+  "summary": "A hidden constraint causes avoidable rejection. Show relevant requirements before entry.",
+  "alt": "The first example illustrates the problem: A material constraint is revealed only after a person enters a rejected value. The second illustrates the repair: Show the relevant constraint in a visible, associated hint before entry.",
+  "priority": 67,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Validation"
+  ],
+  "topic": "Instructions",
+  "formTypes": [],
+  "keywords": [
+    "instructions",
+    "explain input limits before entry"
+  ],
+  "related": [
+    "associate-field-hints"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Instructions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Instructions",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Ordinary expected restrictions or details that must remain secret for security need not be disclosed."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Fields with a non-obvious constraint that affects what a person can enter.",
+    "observe": "Compare the initial field instructions against actual validators and local boundary fixtures; identify constraints users could not reasonably anticipate.",
+    "issue": "A material constraint is revealed only after a person enters a rejected value.",
+    "fact": "explainInputLimitsBeforeEntryEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A material constraint is revealed only after a person enters a rejected value. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Show the relevant constraint in a visible, associated hint before entry.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Ordinary expected restrictions or details that must remain secret for security need not be disclosed.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Compare the initial field instructions against actual validators and local boundary fixtures; identify constraints users could not reasonably anticipate."
+    }
+  }
+}

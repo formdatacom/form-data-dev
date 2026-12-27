@@ -1,0 +1,40 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": "#target",
+    "facts": {
+      "explainInputLimitsBeforeEntryEvidence": "violation-confirmed"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": "#target",
+    "facts": {
+      "explainInputLimitsBeforeEntryEvidence": "criterion-met"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": "#target",
+    "facts": {
+      "explainInputLimitsBeforeEntryEvidence": "excluded"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/uncertain.html",
+    "selector": "#target",
+    "facts": {
+      "explainInputLimitsBeforeEntryEvidence": "insufficient"
+    },
+    "expected": "untested"
+  },
+  {
+    "file": "tests/missing.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "explain-sensitive-field-purpose",
+  "title": "Explain unexpected sensitive field requests",
+  "summary": "Unexpected sensitive requests can undermine trust. Explain the actual purpose near the field.",
+  "alt": "The first example illustrates the problem: A required unexpected sensitive answer is requested without a truthful purpose explanation. The second illustrates the repair: Explain why the sensitive information is needed near the field, or remove the request if unnecessary.",
+  "priority": 75,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Privacy"
+  ],
+  "topic": "Data collection",
+  "formTypes": [],
+  "keywords": [
+    "data collection",
+    "explain sensitive field purpose"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Data collection",
+      "url": "https://baymard.com/research-articles/current-state-of-checkout-ux"
+    }
+  ],
+  "guidance": {
+    "type": "research",
+    "note": "Checkout research identifies reluctance to provide telephone numbers; broader unexpected sensitive requests require contextual judgment.",
+    "references": [
+      {
+        "name": "Related guidance: Data collection",
+        "url": "https://baymard.com/research-articles/current-state-of-checkout-ux"
+      }
+    ]
+  },
+  "exceptions": [
+    "An obvious purpose, such as a telephone number explicitly used for an arranged callback, does not need repeated explanation."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "A sensitive or personal field whose purpose is not reasonably apparent in the task.",
+    "observe": "Confirm the real purpose and whether it is obvious in this task; examine visible instructions before entry and avoid inventing privacy assurances.",
+    "issue": "A required unexpected sensitive answer is requested without a truthful purpose explanation.",
+    "fact": "explainSensitiveFieldPurposeEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A required unexpected sensitive answer is requested without a truthful purpose explanation. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Explain why the sensitive information is needed near the field, or remove the request if unnecessary.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "An obvious purpose, such as a telephone number explicitly used for an arranged callback, does not need repeated explanation.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm the real purpose and whether it is obvious in this task; examine visible instructions before entry and avoid inventing privacy assurances."
+    }
+  }
+}

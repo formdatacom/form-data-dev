@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-nested-forms",
+  "title": "Keep native forms from nesting",
+  "summary": "Nested native forms can result in unintended form ownership. Use independent forms or one valid form.",
+  "alt": "The first example illustrates the problem: A native form is nested inside another native form in author markup. The second illustrates the repair: Use independent sibling forms or one form with correctly owned controls and distinct actions.",
+  "priority": 70,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Web standards"
+  ],
+  "topic": "Form ownership",
+  "formTypes": [],
+  "keywords": [
+    "form ownership",
+    "avoid nested forms"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "HTML Living Standard: Form ownership",
+      "url": "https://html.spec.whatwg.org/multipage/forms.html#the-form-element"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "HTML prohibits descendant form elements. The DOM may have repaired invalid source, so this is evidence-driven, not a DOM nesting predicate.",
+    "references": [
+      {
+        "name": "HTML Living Standard: Form ownership",
+        "url": "https://html.spec.whatwg.org/multipage/forms.html#the-form-element"
+      }
+    ]
+  },
+  "exceptions": [
+    "Form-associated custom elements or separate forms with explicit legal ownership are not nested native forms."
+  ],
+  "check": {
+    "target": "Element",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Source markup or component composition that produces native forms.",
+    "observe": "Inspect original source or rendered component composition before HTML parser repair; verify form ownership and intended data with local FormData.",
+    "issue": "A native form is nested inside another native form in author markup.",
+    "fact": "avoidNestedFormsEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A native form is nested inside another native form in author markup. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Use independent sibling forms or one form with correctly owned controls and distinct actions.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Form-associated custom elements or separate forms with explicit legal ownership are not nested native forms.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect original source or rendered component composition before HTML parser repair; verify form ownership and intended data with local FormData."
+    }
+  }
+}

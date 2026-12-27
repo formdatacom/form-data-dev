@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "declare-input-purpose",
+  "title": "Identify personal input purposes",
+  "summary": "A meaningful label may not identify personal input purpose programmatically. Use the appropriate semantic purpose token.",
+  "alt": "The first example illustrates the problem: The confirmed personal-data purpose is not programmatically identifiable. The second illustrates the repair: Use the appropriate autocomplete detail token or another supported programmatic purpose mechanism.",
+  "priority": 55,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Autofill",
+  "formTypes": [],
+  "keywords": [
+    "autofill",
+    "declare input purpose"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Autofill",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "WCAG 1.3.5 applies only to listed purposes collecting information about the user. Both examples ask for the same details; only the repaired one identifies their purpose, so saved values can be filled in.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Autofill",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A search field, a recipient other than the user, or a purpose outside the WCAG taxonomy is excluded."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Fields collecting the user’s own information with a purpose in the WCAG input-purpose taxonomy.",
+    "observe": "Confirm whose information is requested and the exact purpose; inspect the effective programmatic purpose. Do not treat invalid token syntax as a separate purpose defect.",
+    "issue": "The confirmed personal-data purpose is not programmatically identifiable.",
+    "fact": "declareInputPurposeEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The confirmed personal-data purpose is not programmatically identifiable. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Use the appropriate autocomplete detail token or another supported programmatic purpose mechanism.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A search field, a recipient other than the user, or a purpose outside the WCAG taxonomy is excluded.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English field labelled Your given/first/family/last name (ignoring a required marker) with autocomplete explicitly off. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm whose information is requested and the exact purpose; inspect the effective programmatic purpose. Do not treat invalid token syntax as a separate purpose defect."
+    }
+  }
+}

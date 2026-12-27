@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "expose-machine-readable-choice-constraints",
+  "title": "Explain non-obvious choice limits",
+  "summary": "Hidden selection limits lead to trial and error. State the limit in associated group instructions.",
+  "alt": "The first example illustrates the problem: A selection limit is enforced without understandable, associated instructions. The second illustrates the repair: State the selection limit with the choice group and ensure actual behavior matches it.",
+  "priority": 77,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "AI readiness"
+  ],
+  "topic": "Choice constraints",
+  "formTypes": [],
+  "keywords": [
+    "choice constraints",
+    "expose machine readable choice constraints"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Labels or Instructions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Labels or Instructions",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "Ordinary single-choice radio exclusivity and genuinely unlimited selections do not need extra count instructions."
+  ],
+  "check": {
+    "target": "Group",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Choice groups with a non-obvious selection count limit.",
+    "observe": "Select choices up to and beyond the documented limit in a local fixture; inspect visible and programmatically associated group instructions.",
+    "issue": "A selection limit is enforced without understandable, associated instructions.",
+    "fact": "exposeMachineReadableChoiceConstraintsEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "A selection limit is enforced without understandable, associated instructions. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: State the selection limit with the choice group and ensure actual behavior matches it.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Ordinary single-choice radio exclusivity and genuinely unlimited selections do not need extra count instructions.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Select choices up to and beyond the documented limit in a local fixture; inspect visible and programmatically associated group instructions."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "match-client-server-validation",
+  "title": "Keep client and server validation aligned",
+  "summary": "Contradictory client and server rules cause avoidable rejection. Align shared constraints while retaining server validation.",
+  "alt": "The first example illustrates the problem: The client accepts a value that the server always rejects under the same known constraint. The second illustrates the repair: Share or synchronize the documented constraint, while keeping server validation authoritative and recoverable.",
+  "priority": 69,
+  "impact": "high",
+  "weight": 5,
+  "categories": [
+    "Validation"
+  ],
+  "topic": "Constraints",
+  "formTypes": [],
+  "keywords": [
+    "constraints",
+    "match client server validation"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "OWASP: input validation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "An unavailable or expensive server-only check is legitimate if the rejected submission gives clear recovery feedback."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Forms with client and server validation for the same documented constraint.",
+    "observe": "Compare client and server rules over the same synthetic boundary values on an authorized local backend; distinguish server-only checks from inconsistent rules.",
+    "issue": "The client accepts a value that the server always rejects under the same known constraint.",
+    "fact": "matchClientServerValidationEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The client accepts a value that the server always rejects under the same known constraint. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Share or synchronize the documented constraint, while keeping server validation authoritative and recoverable.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "An unavailable or expensive server-only check is legitimate if the rejected submission gives clear recovery feedback.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Compare client and server rules over the same synthetic boundary values on an authorized local backend; distinguish server-only checks from inconsistent rules."
+    }
+  }
+}

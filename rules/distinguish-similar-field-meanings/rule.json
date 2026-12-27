@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "distinguish-similar-field-meanings",
+  "title": "Use distinct labels for different information",
+  "summary": "Ambiguous labels invite incorrect entries. Name distinct field meanings clearly.",
+  "alt": "The first example illustrates the problem: Different field purposes are presented with ambiguous labels lacking clarifying context. The second illustrates the repair: Name each field precisely or supply clear grouping context.",
+  "priority": 82,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Content & clarity"
+  ],
+  "topic": "Labels",
+  "formTypes": [],
+  "keywords": [
+    "labels",
+    "distinguish similar field meanings"
+  ],
+  "related": [
+    "disambiguate-repeated-field-purposes"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Labels",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Labels",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A group heading that makes a concise label unambiguous avoids unnecessary repeated wording."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Fields collecting different information that could be confused by their labels.",
+    "observe": "Confirm the required information for each field, then inspect the visible and accessible label and context.",
+    "issue": "Different field purposes are presented with ambiguous labels lacking clarifying context.",
+    "fact": "distinguishSimilarFieldMeaningsEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "Different field purposes are presented with ambiguous labels lacking clarifying context. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Name each field precisely or supply clear grouping context.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A group heading that makes a concise label unambiguous avoids unnecessary repeated wording.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Confirm the required information for each field, then inspect the visible and accessible label and context."
+    }
+  }
+}

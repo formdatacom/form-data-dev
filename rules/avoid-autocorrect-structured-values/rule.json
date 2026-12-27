@@ -1,0 +1,79 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "avoid-autocorrect-structured-values",
+  "title": "Avoid unwanted changes to structured input",
+  "summary": "Keyboard corrections can alter exact identifiers. Disable unwanted transformations for those fields.",
+  "alt": "The first example illustrates the problem: The effective keyboard changes a structured value without the person intending it. The second illustrates the repair: Disable inappropriate auto-capitalization or correction for the affected field; keep normal prose assistance.",
+  "priority": 72,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Web standards"
+  ],
+  "topic": "Mobile keyboards",
+  "formTypes": [],
+  "keywords": [
+    "mobile keyboards",
+    "avoid autocorrect structured values"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "Related guidance: Mobile keyboards",
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#autocapitalization"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "This is scoped form design guidance, not a general conformance or conversion claim.",
+    "references": []
+  },
+  "exceptions": [
+    "Ordinary prose fields and native controls whose keyboard already avoids inappropriate transformations do not need extra attributes."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "observation",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Structured identifiers where automatic corrections or capitalization would change the intended value.",
+    "observe": "On a supported keyboard, enter a synthetic case-sensitive identifier and compare the intended value with the visible and submitted value.",
+    "issue": "The effective keyboard changes a structured value without the person intending it.",
+    "fact": "avoidAutocorrectStructuredValuesEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The effective keyboard changes a structured value without the person intending it. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Disable inappropriate auto-capitalization or correction for the affected field; keep normal prose assistance.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Ordinary prose fields and native controls whose keyboard already avoids inappropriate transformations do not need extra attributes.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English field labelled Case-sensitive username. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "On a supported keyboard, enter a synthetic case-sensitive identifier and compare the intended value with the visible and submitted value."
+    }
+  }
+}

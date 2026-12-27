@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "clarify-required-optional",
+  "title": "Make required and optional fields clear",
+  "summary": "Unmarked mixed requirements cause guesswork. Clearly identify required and optional fields.",
+  "alt": "The first example illustrates the problem: The presentation does not let users distinguish required from optional answers. The second illustrates the repair: Clearly mark required and optional answers, or state an unambiguous rule covering every field.",
+  "priority": 65,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Required fields",
+  "formTypes": [],
+  "keywords": [
+    "required fields",
+    "clarify required optional"
+  ],
+  "related": [
+    "required-indicator-matches-validation"
+  ],
+  "sources": [
+    {
+      "title": "Related guidance: Required fields",
+      "url": "https://baymard.com/research-articles/required-optional-form-fields"
+    }
+  ],
+  "guidance": {
+    "type": "research",
+    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "references": [
+      {
+        "name": "Related guidance: Required fields",
+        "url": "https://baymard.com/research-articles/required-optional-form-fields"
+      }
+    ]
+  },
+  "exceptions": [
+    "A form that clearly states all fields are required or all are optional does not need individual markers."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "source-code"
+    ],
+    "applies": "Forms with a mixture of mandatory and optional fields.",
+    "observe": "Compare the visible labels and instructions with the actual required fields in each relevant form state.",
+    "issue": "The presentation does not let users distinguish required from optional answers.",
+    "fact": "clarifyRequiredOptionalEvidence",
+    "values": {
+      "violation-confirmed": {
+        "means": "The presentation does not let users distinguish required from optional answers. Applicability and exceptions were checked.",
+        "outcome": "fail"
+      },
+      "criterion-met": {
+        "means": "The confirmed in-scope target was checked using the stated procedure and meets this condition: Clearly mark required and optional answers, or state an unambiguous rule covering every field.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A form that clearly states all fields are required or all are optional does not need individual markers.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target is potentially in scope, but the procedure could not establish the actual condition or exception.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, return na: this reference visitor does not attempt to identify relevant candidates from an HTML snapshot. An agent or other observer must identify the target and supply evidence; this is not proof of compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Read the applicable source and requirements; a snapshot alone does not establish the contextual outcome."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Observe the relevant local form state. Supply confirmed evidence; do not infer a violation from the markup alone."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Compare the visible labels and instructions with the actual required fields in each relevant form state."
+    }
+  }
+}
