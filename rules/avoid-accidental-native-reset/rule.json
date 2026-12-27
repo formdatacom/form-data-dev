@@ -60,7 +60,7 @@
         "outcome": "untested"
       }
     },
-    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: a native form containing a reset input or button. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: a native form that owns a reset input or button, whether inside it or linked with the form attribute. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
   },
   "verification": {
     "source": {

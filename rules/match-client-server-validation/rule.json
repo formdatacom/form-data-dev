@@ -19,7 +19,7 @@
   "related": [],
   "sources": [
     {
-      "title": "Related guidance: Constraints",
+      "title": "OWASP: input validation",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
     }
   ],

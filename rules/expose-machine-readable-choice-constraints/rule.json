@@ -19,7 +19,7 @@
   "related": [],
   "sources": [
     {
-      "title": "WCAG 2.2: Choice constraints",
+      "title": "WCAG 2.2: Labels or Instructions",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
     }
   ],
@@ -28,7 +28,7 @@
     "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
     "references": [
       {
-        "name": "WCAG 2.2: Choice constraints",
+        "name": "WCAG 2.2: Labels or Instructions",
         "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
       }
     ]

@@ -21,7 +21,7 @@
   ],
   "sources": [
     {
-      "title": "WCAG 2.2: Keyboard",
+      "title": "WCAG 2.2: Focus Order",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
     }
   ],
@@ -30,7 +30,7 @@
     "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
     "references": [
       {
-        "name": "WCAG 2.2: Keyboard",
+        "name": "WCAG 2.2: Focus Order",
         "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
       }
     ]

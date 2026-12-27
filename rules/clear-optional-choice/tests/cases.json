@@ -42,5 +42,11 @@
     "selector": "#target",
     "facts": {},
     "expected": "untested"
+  },
+  {
+    "file": "tests/no-preference.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
   }
 ]

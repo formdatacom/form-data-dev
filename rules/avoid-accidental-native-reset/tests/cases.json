@@ -42,5 +42,11 @@
     "selector": "#target",
     "facts": {},
     "expected": "untested"
+  },
+  {
+    "file": "tests/external-reset.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
   }
 ]

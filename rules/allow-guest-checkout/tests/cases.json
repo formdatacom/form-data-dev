@@ -36,5 +36,11 @@
     "selector": "#target",
     "facts": {},
     "expected": "na"
+  },
+  {
+    "file": "tests/guest-route.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
   }
 ]

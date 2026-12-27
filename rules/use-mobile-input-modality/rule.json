@@ -19,7 +19,7 @@
   "related": [],
   "sources": [
     {
-      "title": "HTML Living Standard: Mobile keyboards",
+      "title": "HTML Living Standard: the inputmode attribute",
       "url": "https://html.spec.whatwg.org/multipage/interaction.html#attr-inputmode"
     }
   ],
@@ -60,7 +60,7 @@
         "outcome": "untested"
       }
     },
-    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English field labelled Six-digit code or 6-digit code with no inputmode. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English text, password or search input labelled Six-digit code or 6-digit code (ignoring a required marker) with no inputmode. Number and telephone inputs already offer digits. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
   },
   "verification": {
     "source": {

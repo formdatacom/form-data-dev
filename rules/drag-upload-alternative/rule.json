@@ -25,7 +25,7 @@
   ],
   "guidance": {
     "type": "standard",
-    "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
+    "note": "WCAG 2.5.7 covers functionality operated by dragging. Its explanatory document does not discuss file uploads, so applying it to a drop zone is an interpretation, and a file chooser is not the only valid alternative.",
     "references": [
       {
         "name": "WCAG 2.2: Uploads",

@@ -19,7 +19,7 @@
   "related": [],
   "sources": [
     {
-      "title": "WCAG 2.2: Conditional fields",
+      "title": "WCAG 2.2: Info and Relationships",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
     }
   ],
@@ -28,7 +28,7 @@
     "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
     "references": [
       {
-        "name": "WCAG 2.2: Conditional fields",
+        "name": "WCAG 2.2: Info and Relationships",
         "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
       }
     ]

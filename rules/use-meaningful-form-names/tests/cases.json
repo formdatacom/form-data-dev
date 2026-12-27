@@ -36,5 +36,17 @@
     "selector": "#target",
     "facts": {},
     "expected": "na"
+  },
+  {
+    "file": "tests/unknown.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/titled.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
   }
 ]

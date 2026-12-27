@@ -19,8 +19,8 @@
   "related": [],
   "sources": [
     {
-      "title": "Related guidance: Numbers",
-      "url": "https://web.dev/learn/forms/internationalization/"
+      "title": "Unicode CLDR: number formats by locale",
+      "url": "https://unicode.org/reports/tr35/tr35-numbers.html"
     }
   ],
   "guidance": {

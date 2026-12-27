@@ -20,7 +20,7 @@
   "sources": [
     {
       "title": "Related guidance: Mobile keyboards",
-      "url": "https://web.dev/articles/sign-in-form-best-practices"
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#autocapitalization"
     }
   ],
   "guidance": {

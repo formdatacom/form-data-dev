@@ -19,8 +19,8 @@
   "related": [],
   "sources": [
     {
-      "title": "Related guidance: Choice labels",
-      "url": "https://design-system.service.gov.uk/components/checkboxes/"
+      "title": "W3C: avoid double negatives or nested clauses",
+      "url": "https://www.w3.org/WAI/WCAG2/supplemental/patterns/o3p03-double-negatives/"
     }
   ],
   "guidance": {

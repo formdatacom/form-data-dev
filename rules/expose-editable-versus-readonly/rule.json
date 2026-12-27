@@ -19,7 +19,7 @@
   "related": [],
   "sources": [
     {
-      "title": "WCAG 2.2: Control states",
+      "title": "WCAG 2.2: Name, Role, Value",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
     }
   ],
@@ -28,7 +28,7 @@
     "note": "The source supports the scoped criterion; the proposed technique is not the only valid implementation.",
     "references": [
       {
-        "name": "WCAG 2.2: Control states",
+        "name": "WCAG 2.2: Name, Role, Value",
         "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
       }
     ]
