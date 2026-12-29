@@ -4,6 +4,8 @@
 2. List every radio group with an option already selected.
 3. For each one, find out whether the organisation treats the answer as a deliberate decision.
 
+Business defaults such as project type need their own evidence about audience and consequences. Consent is a separate decision. A saved answer may be restored.
+
 ## Evidence
 
 Check a clean session before you record an answer. Name the code path that sets the checked state.

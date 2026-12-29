@@ -1,0 +1,80 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "cover-applicable-answers",
+  "title": "Offer a truthful choice for each supported answer",
+  "summary": "Offer a truthful choice for each supported situation. Let people explain unlisted answers when the recipient needs the detail.",
+  "alt": "A realistic supported situation has no truthful path, or essential unlisted detail cannot be supplied. Supported answers have a truthful path and any necessary detail can be supplied.",
+  "priority": 129,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Choice controls",
+  "formTypes": [],
+  "keywords": [
+    "cover",
+    "applicable",
+    "answers"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: Radios",
+      "url": "https://design-system.service.gov.uk/components/radios/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "The linked guidance informs this decision. Assess the observed condition in its actual context.",
+    "references": []
+  },
+  "exceptions": [
+    "A controlled list can be exhaustive. If an explanation is unnecessary or can be given in an existing field, avoid demanding another answer."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "markup"
+    ],
+    "applies": "Forms where the stated task and evidence make the check applicable.",
+    "observe": "Compare options with situations the service supports. Check whether none, uncertainty or an unlisted answer is legitimate.",
+    "issue": "A realistic supported situation has no truthful path, or essential unlisted detail cannot be supplied.",
+    "fact": "coverApplicableAnswersEvidence",
+    "values": {
+      "violation": {
+        "means": "A realistic supported situation has no truthful path, or essential unlisted detail cannot be supplied.",
+        "outcome": "fail"
+      },
+      "satisfied": {
+        "means": "Supported answers have a truthful path and any necessary detail can be supplied.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A controlled list can be exhaustive. If an explanation is unnecessary or can be given in an existing field, avoid demanding another answer.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target may apply, but the required evidence is missing.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "Use supplied evidence only after verifying applicability and exceptions. Return its declared outcome. Without evidence, return na for an unassessed target. An unassessed target does not establish compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and determine what context is missing."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Compare options with situations the service supports. Check whether none, uncertainty or an unlisted answer is legitimate."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Compare options with situations the service supports. Check whether none, uncertainty or an unlisted answer is legitimate."
+    }
+  }
+}

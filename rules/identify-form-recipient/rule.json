@@ -1,0 +1,80 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "identify-form-recipient",
+  "title": "Identify who receives the form and how details are used",
+  "summary": "Name the recipient and explain relevant data use where visitors need that information before sharing their details.",
+  "alt": "The recipient or an important use of the data is unclear in a context where it could affect the decision to submit. The recipient and relevant use are clear enough to decide whether to share.",
+  "priority": 131,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Privacy"
+  ],
+  "topic": "Trust",
+  "formTypes": [],
+  "keywords": [
+    "identify",
+    "form",
+    "recipient"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: Collecting personal information",
+      "url": "https://www.gov.uk/service-manual/design/collecting-personal-information-from-users"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "The linked guidance informs this decision. Assess the observed condition in its actual context.",
+    "references": []
+  },
+  "exceptions": [
+    "Clear surrounding branding and existing explanations can suffice. Some anonymous workflows legitimately omit individual identities."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "markup"
+    ],
+    "applies": "Forms where the stated task and evidence make the check applicable.",
+    "observe": "Inspect the form and surrounding page for the responsible recipient and the intended use. Check context where a concise explanation or applicable notice is needed.",
+    "issue": "The recipient or an important use of the data is unclear in a context where it could affect the decision to submit.",
+    "fact": "identifyFormRecipientEvidence",
+    "values": {
+      "violation": {
+        "means": "The recipient or an important use of the data is unclear in a context where it could affect the decision to submit.",
+        "outcome": "fail"
+      },
+      "satisfied": {
+        "means": "The recipient and relevant use are clear enough to decide whether to share.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "Clear surrounding branding and existing explanations can suffice. Some anonymous workflows legitimately omit individual identities.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target may apply, but the required evidence is missing.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "Use supplied evidence only after verifying applicability and exceptions. Return its declared outcome. Without evidence, return na for an unassessed target. An unassessed target does not establish compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and determine what context is missing."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Inspect the form and surrounding page for the responsible recipient and the intended use. Check context where a concise explanation or applicable notice is needed."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Inspect the form and surrounding page for the responsible recipient and the intended use. Check context where a concise explanation or applicable notice is needed."
+    }
+  }
+}

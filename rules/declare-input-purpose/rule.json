@@ -34,7 +34,8 @@
     ]
   },
   "exceptions": [
-    "A search field, a recipient other than the user, or a purpose outside the WCAG taxonomy is excluded."
+    "A search field, a recipient other than the user, or a purpose outside the WCAG taxonomy is excluded.",
+    "Business or third-party details are not automatically the user’s personal information; confirm the actual purpose before a conformance judgment."
   ],
   "check": {
     "target": "Field",
@@ -65,7 +66,7 @@
         "outcome": "untested"
       }
     },
-    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without supplied evidence, return untested only for this markup candidate: an English field labelled Your given/first/family/last name (ignoring a required marker) with autocomplete explicitly off. Otherwise return na (not a compliance assertion). No failure or pass is inferred from candidate markup."
+    "decision": "With supplied evidence, return its declared outcome; insufficient evidence stays untested. Without evidence, an English field clearly labelled as the user’s name or email, or as a phone number or company name without an autocomplete token, or the existing explicit autocomplete-off name candidate, is untested. A missing token alone does not establish whose information is collected or a conformance failure. Other fields return na, not a compliance assertion."
   },
   "verification": {
     "source": {

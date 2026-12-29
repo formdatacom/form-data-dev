@@ -1,0 +1,85 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "allow-browser-magnification",
+  "title": "Allow users to magnify the form",
+  "summary": "Let people enlarge the form through supported browser controls. Verify actual magnification on desktop and mobile.",
+  "alt": "A supported browser cannot enlarge essential form content due to a restriction imposed by the page. The form permits the tested enlargement or provides an equivalent supported way to enlarge text.",
+  "priority": 128,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Magnification",
+  "formTypes": [],
+  "keywords": [
+    "allow",
+    "browser",
+    "magnification"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Resize Text",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "The linked guidance informs this decision. Assess the observed condition in its actual context.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Resize Text",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A browser may override a viewport restriction. Record the device and browser and establish the actual behavior."
+  ],
+  "check": {
+    "target": "Page",
+    "mode": "context",
+    "capabilities": [
+      "rendered-state",
+      "browser-interaction"
+    ],
+    "applies": "Documents containing a form.",
+    "observe": "Try browser text enlargement to 200% on supported browsers. Test mobile pinch zoom separately. Look for viewport settings that could restrict it.",
+    "issue": "A supported browser cannot enlarge essential form content due to a restriction imposed by the page.",
+    "fact": "allowBrowserMagnificationEvidence",
+    "values": {
+      "violation": {
+        "means": "A supported browser cannot enlarge essential form content due to a restriction imposed by the page.",
+        "outcome": "fail"
+      },
+      "satisfied": {
+        "means": "The form permits the tested enlargement or provides an equivalent supported way to enlarge text.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A browser may override a viewport restriction. Record the device and browser and establish the actual behavior.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target may apply, but the required evidence is missing.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "Use supplied evidence only after verifying applicability and exceptions. Return its declared outcome. Without evidence, return na for an unassessed target. An unassessed target does not establish compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and determine what context is missing."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Try browser text enlargement to 200% on supported browsers. Test mobile pinch zoom separately. Look for viewport settings that could restrict it."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Try browser text enlargement to 200% on supported browsers. Test mobile pinch zoom separately. Look for viewport settings that could restrict it."
+    }
+  }
+}

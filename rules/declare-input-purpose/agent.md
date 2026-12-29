@@ -2,6 +2,8 @@
 
 Confirm whose information is requested and the exact purpose; inspect the effective programmatic purpose. Do not treat invalid token syntax as a separate purpose defect.
 
+For contact details, identify the token for the expected answer. Treat autofill convenience separately from WCAG applicability. Confirm whose details are requested, including when the contact belongs to a company or third party.
+
 ## Repair
 
 Use the appropriate autocomplete detail token or another supported programmatic purpose mechanism.

@@ -1,0 +1,46 @@
+[
+  {
+    "file": "tests/bad.html",
+    "selector": ":document",
+    "facts": {
+      "allowBrowserMagnificationEvidence": "violation"
+    },
+    "expected": "fail"
+  },
+  {
+    "file": "tests/good.html",
+    "selector": ":document",
+    "facts": {
+      "allowBrowserMagnificationEvidence": "satisfied"
+    },
+    "expected": "pass"
+  },
+  {
+    "file": "tests/exception.html",
+    "selector": ":document",
+    "facts": {
+      "allowBrowserMagnificationEvidence": "excluded"
+    },
+    "expected": "na"
+  },
+  {
+    "file": "tests/uncertain.html",
+    "selector": ":document",
+    "facts": {
+      "allowBrowserMagnificationEvidence": "insufficient"
+    },
+    "expected": "untested"
+  },
+  {
+    "file": "tests/missing.html",
+    "selector": ":document",
+    "facts": {},
+    "expected": "na"
+  },
+  {
+    "file": "tests/benign.html",
+    "selector": ":document",
+    "facts": {},
+    "expected": "na"
+  }
+]

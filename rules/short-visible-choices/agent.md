@@ -2,6 +2,8 @@
 
 Confirm the task and comparison need. Try choosing among the options at narrow and wide widths, and check whether costs or distinctions can be compared before choosing.
 
+Use a short list to prioritize review only. A familiar project-type dropdown can be appropriate, while choices with different delivery costs and arrival times may call for a visible comparison.
+
 ## Repair
 
 Show a short set of important mutually exclusive options with visible radio controls when comparison matters.
