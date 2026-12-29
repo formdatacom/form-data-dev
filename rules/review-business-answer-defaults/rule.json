@@ -1,0 +1,81 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "review-business-answer-defaults",
+  "title": "Check defaults that answer business questions",
+  "summary": "Review project defaults when an inaccurate answer could affect routing or priority. Keep justified low-risk defaults editable.",
+  "alt": "A default has no suitable basis and an inaccurate answer can materially change what happens next. The visitor chooses deliberately or the editable default is justified for this audience and low-risk.",
+  "priority": 130,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Usability"
+  ],
+  "topic": "Choice controls",
+  "formTypes": [],
+  "keywords": [
+    "review",
+    "business",
+    "answer",
+    "defaults"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "GOV.UK: Radios",
+      "url": "https://design-system.service.gov.uk/components/radios/"
+    }
+  ],
+  "guidance": {
+    "type": "recommendation",
+    "note": "The linked guidance informs this decision. Assess the observed condition in its actual context.",
+    "references": []
+  },
+  "exceptions": [
+    "A saved answer, a neutral placeholder or a justified common default with low consequences can be appropriate. Assess consent and personal answers separately."
+  ],
+  "check": {
+    "target": "Form",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "markup"
+    ],
+    "applies": "Forms where the stated task and evidence make the check applicable.",
+    "observe": "In a fresh session, identify defaults that assert a fact about the project. Check their basis and what happens when visitors leave them unchanged.",
+    "issue": "A default has no suitable basis and an inaccurate answer can materially change what happens next.",
+    "fact": "reviewBusinessAnswerDefaultsEvidence",
+    "values": {
+      "violation": {
+        "means": "A default has no suitable basis and an inaccurate answer can materially change what happens next.",
+        "outcome": "fail"
+      },
+      "satisfied": {
+        "means": "The visitor chooses deliberately or the editable default is justified for this audience and low-risk.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A saved answer, a neutral placeholder or a justified common default with low consequences can be appropriate. Assess consent and personal answers separately.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target may apply, but the required evidence is missing.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "Use supplied evidence only after verifying applicability and exceptions. Return its declared outcome. Without evidence, return na for an unassessed target. An unassessed target does not establish compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and determine what context is missing."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "In a fresh session, identify defaults that assert a fact about the project. Check their basis and what happens when visitors leave them unchanged."
+    },
+    "agent": {
+      "support": "full",
+      "note": "In a fresh session, identify defaults that assert a fact about the project. Check their basis and what happens when visitors leave them unchanged."
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "declare-page-language",
+  "title": "Declare the language of the form page",
+  "summary": "Identify the default language and relevant language changes so assistive technologies can present the form correctly.",
+  "alt": "The page’s default language or a relevant change of language cannot be determined programmatically. The default and relevant language changes are identified accurately.",
+  "priority": 126,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Language",
+  "formTypes": [],
+  "keywords": [
+    "declare",
+    "page",
+    "language"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Language of Page",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html"
+    },
+    {
+      "title": "WCAG 2.2: Language of Parts",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The cited criterion covers the scoped accessibility requirement. Assess the full page in context.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Language of Page",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html"
+      },
+      {
+        "name": "WCAG 2.2: Language of Parts",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "A form component can inherit the language of its containing document. Proper names and established loanwords generally need no local override."
+  ],
+  "check": {
+    "target": "Page",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "markup"
+    ],
+    "applies": "Documents containing a form.",
+    "observe": "Check the default language in the containing document and inspect markup for substantial passages in another language.",
+    "issue": "The page’s default language or a relevant change of language cannot be determined programmatically.",
+    "fact": "declarePageLanguageEvidence",
+    "values": {
+      "violation": {
+        "means": "The page’s default language or a relevant change of language cannot be determined programmatically.",
+        "outcome": "fail"
+      },
+      "satisfied": {
+        "means": "The default and relevant language changes are identified accurately.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "A form component can inherit the language of its containing document. Proper names and established loanwords generally need no local override.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target may apply, but the required evidence is missing.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "Use supplied evidence only after verifying applicability and exceptions. Return its declared outcome. Without evidence, return na for an unassessed target. An unassessed target does not establish compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and determine what context is missing."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Check the default language in the containing document and inspect markup for substantial passages in another language."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Check the default language in the containing document and inspect markup for substantial passages in another language."
+    }
+  }
+}

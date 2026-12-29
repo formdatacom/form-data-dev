@@ -1,0 +1,86 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "describe-form-page-title",
+  "title": "Give standalone form pages a descriptive title",
+  "summary": "Use a browser title that helps people recognize the form when switching tabs or returning from history.",
+  "alt": "The standalone page title is absent or describes a different task or platform without identifying this page. The title identifies the page purpose in context.",
+  "priority": 127,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Accessibility"
+  ],
+  "topic": "Page context",
+  "formTypes": [],
+  "keywords": [
+    "describe",
+    "form",
+    "page",
+    "title"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Page Titled",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard",
+    "note": "The cited criterion covers the scoped accessibility requirement. Assess the full page in context.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Page Titled",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "An embedded form can rely on a descriptive title for the containing page. Equivalent wording is acceptable."
+  ],
+  "check": {
+    "target": "Page",
+    "mode": "context",
+    "capabilities": [
+      "owner-context",
+      "markup"
+    ],
+    "applies": "Documents containing a form.",
+    "observe": "Compare the browser title with the main task and surrounding context. Look for enough specificity to identify the page.",
+    "issue": "The standalone page title is absent or describes a different task or platform without identifying this page.",
+    "fact": "describeFormPageTitleEvidence",
+    "values": {
+      "violation": {
+        "means": "The standalone page title is absent or describes a different task or platform without identifying this page.",
+        "outcome": "fail"
+      },
+      "satisfied": {
+        "means": "The title identifies the page purpose in context.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "An embedded form can rely on a descriptive title for the containing page. Equivalent wording is acceptable.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target may apply, but the required evidence is missing.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "Use supplied evidence only after verifying applicability and exceptions. Return its declared outcome. Without evidence, return na for an unassessed target. An unassessed target does not establish compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and determine what context is missing."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Compare the browser title with the main task and surrounding context. Look for enough specificity to identify the page."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Compare the browser title with the main task and surrounding context. Look for enough specificity to identify the page."
+    }
+  }
+}

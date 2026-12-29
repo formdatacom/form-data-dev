@@ -36,7 +36,8 @@
     ]
   },
   "exceptions": [
-    "A short form with all errors immediately visible and accessible may not require a separate summary."
+    "A short form with all errors immediately visible and accessible may not require a separate summary.",
+    "Moving focus to the first relevant error, with visible and announced feedback, can provide an equivalent path."
   ],
   "check": {
     "target": "Form",
@@ -46,9 +47,9 @@
       "browser-interaction"
     ],
     "applies": "Forms with multiple blocking errors may be assessed with evidence; request evidence only when at least two descendants are marked aria-invalid=true.",
-    "observe": "Trigger multiple errors in a local copy and verify the summary identifies each one and helps users reach the affected fields.",
+    "observe": "Trigger several errors safely. Check which explanations are visible, where keyboard focus goes and how people reach every error. Test announcements with assistive technology.",
     "issue": "Multiple errors are difficult to locate and the form gives no useful overview or navigation.",
-    "decision": "Forms with multiple blocking errors may be assessed with evidence; request evidence only when at least two descendants are marked aria-invalid=true. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "decision": "Forms with multiple blocking errors may be assessed with evidence; request evidence only when at least two descendants are marked aria-invalid=true. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na. A generic alert and unchanged focus support a review when errors are dispersed. Confirm that people cannot readily find the affected fields before failing. Do not infer an announcement from markup or focus alone.",
     "fact": "summarizeMultipleErrorsResult",
     "values": {
       "violation": {

@@ -42,7 +42,7 @@
       "browser-interaction"
     ],
     "applies": "Small important mutually exclusive choice sets where comparison helps users decide.",
-    "observe": "Confirm the task and comparison need. Try choosing among the options at narrow and wide widths, and check whether costs or distinctions can be compared before choosing.",
+    "observe": "Confirm the task and comparison need. Try choosing among the options at narrow and wide widths, and check whether costs or distinctions can be compared before choosing. Treat option count only as a review cue.",
     "fact": "shortVisibleChoicesEvidence",
     "values": {
       "confirmed-violation": {
@@ -63,7 +63,7 @@
       }
     },
     "issue": "A confirmed important small choice set requires comparison but useful differences are hidden until interaction; no compact-layout justification applies.",
-    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance."
+    "decision": "When evidence is supplied for the target, return its declared outcome. Confirmed violation and satisfaction require the specific observed conditions in the evidence definitions; insufficient evidence remains untested. Without evidence, return na because this snapshot visitor has no reliable markup-only candidate selector. An observer must identify applicable targets and provide evidence. This is not proof of compliance. Option count alone cannot establish a comparison need or a violation. Check meaningful differences such as price, timing or commitments."
   },
   "verification": {
     "source": {

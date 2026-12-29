@@ -2,6 +2,8 @@
 
 Confirm the actual downstream process and inspect the pre-submission information for material next-step expectations.
 
+Check the button, nearby copy and confirmation together. Ask for clearer expectations if they affect the decision to submit. Preserve a clear existing explanation and avoid inventing a response time.
+
 ## Repair
 
 Explain the important next step and a truthful timeframe when known before the person commits.

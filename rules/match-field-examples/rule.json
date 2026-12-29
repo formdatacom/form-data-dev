@@ -1,0 +1,84 @@
+{
+  "$schema": "../../spec/schemas/rule.schema.json",
+  "id": "match-field-examples",
+  "title": "Make examples match the question",
+  "summary": "A mismatched example can lead people to enter the wrong kind of answer. Replace the example with a realistic answer to the question, or remove it if the label is sufficient.",
+  "alt": "The visible example clearly describes a different kind of answer. The example fits the field’s confirmed purpose.",
+  "priority": 125,
+  "impact": "medium",
+  "weight": 3,
+  "categories": [
+    "Content & clarity"
+  ],
+  "topic": "Examples",
+  "formTypes": [],
+  "keywords": [
+    "match",
+    "field",
+    "examples"
+  ],
+  "related": [],
+  "sources": [
+    {
+      "title": "WCAG 2.2: Labels or Instructions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+    }
+  ],
+  "guidance": {
+    "type": "standard-related",
+    "note": "The linked guidance informs this decision. Assess the observed condition in its actual context.",
+    "references": [
+      {
+        "name": "WCAG 2.2: Labels or Instructions",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
+      }
+    ]
+  },
+  "exceptions": [
+    "An example with multiple plausible interpretations needs context before it can be judged."
+  ],
+  "check": {
+    "target": "Field",
+    "mode": "context",
+    "capabilities": [
+      "markup"
+    ],
+    "applies": "Visible fields with a supplied example.",
+    "observe": "Compare the visible example with the label, hint and actual purpose. Confirm a clear contradiction.",
+    "issue": "The visible example clearly describes a different kind of answer.",
+    "fact": "matchFieldExamplesEvidence",
+    "values": {
+      "violation": {
+        "means": "The visible example clearly describes a different kind of answer.",
+        "outcome": "fail"
+      },
+      "satisfied": {
+        "means": "The example fits the field’s confirmed purpose.",
+        "outcome": "pass"
+      },
+      "excluded": {
+        "means": "An example with multiple plausible interpretations needs context before it can be judged.",
+        "outcome": "na"
+      },
+      "insufficient": {
+        "means": "The target may apply, but the required evidence is missing.",
+        "outcome": "untested"
+      }
+    },
+    "decision": "Use supplied evidence only after verifying applicability and exceptions. Return its declared outcome. Without evidence, leave an English personal-name input with a project-like placeholder untested for semantic review. Return na for other targets. An unassessed target does not establish compliance."
+  },
+  "verification": {
+    "source": {
+      "support": "partial",
+      "note": "Inspect the relevant markup and determine what context is missing."
+    },
+    "browser": {
+      "support": "partial",
+      "note": "Compare the visible example with the label, hint and actual purpose. Confirm a clear contradiction."
+    },
+    "agent": {
+      "support": "full",
+      "note": "Compare the visible example with the label, hint and actual purpose. Confirm a clear contradiction."
+    }
+  }
+}
