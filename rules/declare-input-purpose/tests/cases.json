@@ -42,5 +42,54 @@
     "selector": "#target",
     "facts": {},
     "expected": "untested"
+  },
+  {
+    "file": "tests/contact-candidates.html",
+    "selector": "#name",
+    "facts": {},
+    "expected": "untested",
+    "name": "contact-name"
+  },
+  {
+    "file": "tests/contact-candidates.html",
+    "selector": "#email",
+    "facts": {},
+    "expected": "untested",
+    "name": "contact-email"
+  },
+  {
+    "file": "tests/contact-candidates.html",
+    "selector": "#correct",
+    "facts": {},
+    "expected": "na",
+    "name": "contact-correct"
+  },
+  {
+    "file": "tests/contact-candidates.html",
+    "selector": "#third-party",
+    "facts": {},
+    "expected": "na",
+    "name": "contact-third-party"
+  },
+  {
+    "file": "tests/contact-candidates.html",
+    "selector": "#project",
+    "facts": {},
+    "expected": "na",
+    "name": "contact-project"
+  },
+  {
+    "name": "contact-phone",
+    "file": "tests/contact-candidates.html",
+    "selector": "#phone",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "name": "contact-company",
+    "file": "tests/contact-candidates.html",
+    "selector": "#company",
+    "facts": {},
+    "expected": "untested"
   }
 ]
