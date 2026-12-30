@@ -34,5 +34,17 @@
     "selector": "#target",
     "facts": {},
     "expected": "na"
+  },
+  {
+    "file": "tests/implicit.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
+  },
+  {
+    "file": "tests/implicit-described.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "na"
   }
 ]
