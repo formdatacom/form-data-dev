@@ -39,7 +39,7 @@
     "file": "tests/implicit.html",
     "selector": "#target",
     "facts": {},
-    "expected": "untested"
+    "expected": "fail"
   },
   {
     "file": "tests/implicit-described.html",
