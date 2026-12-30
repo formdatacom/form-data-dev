@@ -49,7 +49,7 @@
     "applies": "Editable native text and tel fields used for phone entry.",
     "observe": "Inspect a confirmed telephone-only field and its input type and keyboard modality.",
     "issue": "A conventional phone field does not offer a telephone input modality.",
-    "decision": "Exclude non-inputs, non-text/tel, disabled or readonly fields. With no evidence, pass tel or text with inputmode tel. Ask about other text inputs only if autocomplete is tel or tel-* or exact English/undeclared Phone, Phone number, Telephone, Telephone number or Mobile number label. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "decision": "Exclude non-inputs, non-text/tel, disabled or readonly fields. With no evidence, pass tel or text with inputmode tel. Ask about other text inputs only if autocomplete is tel or tel-* or exact English/undeclared Phone, Phone number, Telephone, Telephone number or Mobile number label, taken from the whole name or from the first aria-labelledby reference alone. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
     "fact": "telephoneInputModality",
     "values": {
       "violation": {

@@ -48,7 +48,7 @@
     "applies": "Groups of at least two native radios whose question may need accessible context.",
     "observe": "Inspect a related radio group and confirm its question is exposed to assistive technology.",
     "issue": "Related choices lack the necessary accessible group question.",
-    "decision": "Exclude groups with fewer than two native radio choices. Without evidence ask only when no name candidate exists in markup; a name candidate by itself does not certify the name. Evidence can assess any in-scope group. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
+    "decision": "Exclude groups with fewer than two native radio choices. Without evidence ask only when no name candidate exists in markup; a name candidate by itself does not certify the name. For radios that share a name outside a fieldset, group or radiogroup, an option label or a named wrapper with no role is not a candidate; only text that every radio references with aria-labelledby or aria-describedby is. When such radios have no shared text, fail with medium confidence and say that this is inferred from the markup. Evidence can assess any in-scope group. With applicable evidence, violation returns fail, compliant returns pass, excluded returns na. Without evidence, return untested only for the candidates described above; otherwise na.",
     "fact": "radioQuestionContext",
     "values": {
       "violation": {

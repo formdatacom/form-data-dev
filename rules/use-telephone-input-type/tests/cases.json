@@ -58,5 +58,11 @@
     "selector": "#target",
     "facts": {},
     "expected": "na"
+  },
+  {
+    "file": "tests/hint.html",
+    "selector": "#target",
+    "facts": {},
+    "expected": "untested"
   }
 ]
